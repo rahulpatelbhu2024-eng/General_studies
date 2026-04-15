@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rahul Patel — Study Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e; --paper: #f5f0e8; --accent: #c8472b;
+    --accent2: #2b6cb0; --gold: #b7860b; --green: #276749;
+    --muted: #6b6560; --card-bg: #fffdf7;
+    --border: #d6cfc4; --border-light: #e8e2d8;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--paper); color: var(--ink); font-family: 'DM Sans', sans-serif; font-weight: 300; min-height: 100vh; }
+
+  header {
+    padding: 56px 48px 36px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 24px; flex-wrap: wrap; animation: fadeDown 0.7s ease both;
+  }
+  .site-label { font-size: 11px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+  h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; line-height: 1.1; }
+  .subtitle { margin-top: 8px; font-size: 14px; color: var(--muted); line-height: 1.7; }
+  .header-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  .badge { background: var(--ink); color: var(--paper); font-size: 11px; font-weight: 500; padding: 7px 16px; border-radius: 2px; letter-spacing: 0.06em; white-space: nowrap; }
+  .badge.outline { background: transparent; color: var(--ink); border: 1px solid var(--border); }
+
+  main { max-width: 1080px; margin: 0 auto; padding: 52px 48px 80px; }
+
+  .tab-nav {
+    display: flex; border-bottom: 1px solid var(--border);
+    margin-bottom: 44px; overflow-x: auto;
+    animation: fadeUp 0.6s ease 0.1s both;
+  }
+  .tab-btn {
+    background: none; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 400;
+    color: var(--muted); padding: 12px 24px; border-bottom: 2px solid transparent;
+    margin-bottom: -1px; white-space: nowrap; transition: all 0.2s;
+  }
+  .tab-btn:hover { color: var(--ink); }
+  .tab-btn.active { color: var(--ink); font-weight: 500; border-bottom-color: var(--accent); }
+
+  .subject-panel { display: none; }
+  .subject-panel.active { display: block; }
+
+  .section { margin-bottom: 44px; animation: fadeUp 0.5s ease both; }
+  .section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .section-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 400; color: var(--ink); white-space: nowrap; }
+  .section-line { flex: 1; height: 1px; background: var(--border-light); }
+  .section-count { font-size: 11px; color: var(--muted); letter-spacing: 0.04em; white-space: nowrap; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 12px; }
+
+  .card {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 4px;
+    padding: 20px 18px 16px; text-decoration: none; color: inherit;
+    display: flex; flex-direction: column; gap: 7px;
+    position: relative; overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .card::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%;
+    transform: scaleY(0); transform-origin: bottom; transition: transform 0.2s ease;
+  }
+  .card:not(.empty):hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(26,26,46,0.09); border-color: #bfb8b0; }
+  .card:not(.empty):hover::before { transform: scaleY(1); }
+  .card.empty { border-style: dashed; background: transparent; pointer-events: none; opacity: 0.45; }
+  .card-part { font-size: 10px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; }
+  .card-title { font-size: 13px; font-weight: 500; color: var(--ink); line-height: 1.4; flex: 1; }
+  .card.empty .card-title { font-weight: 300; font-style: italic; color: var(--muted); font-size: 12px; }
+  .card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; padding-top: 10px; border-top: 1px solid var(--border-light); }
+  .card-tag { font-size: 10px; font-weight: 500; background: #ede8df; color: var(--muted); padding: 2px 8px; border-radius: 2px; }
+  .card-arrow { font-size: 13px; transition: transform 0.2s; }
+  .card:not(.empty):hover .card-arrow { transform: translateX(3px); }
+
+  /* Color themes */
+  .gs .card::before, .gs .section-dot { background: var(--green); }
+  .gs .card-part, .gs .card-arrow { color: var(--green); }
+  .geo .card::before, .geo .section-dot { background: var(--accent); }
+  .geo .card-part, .geo .card-arrow { color: var(--accent); }
+  .earth .card::before, .earth .section-dot { background: var(--accent2); }
+  .earth .card-part, .earth .card-arrow { color: var(--accent2); }
+
+  .info-box {
+    background: var(--card-bg); border: 1px solid var(--border); border-left: 3px solid var(--gold);
+    border-radius: 4px; padding: 13px 17px; font-size: 13px; color: var(--muted);
+    line-height: 1.7; margin-bottom: 34px; animation: fadeUp 0.5s ease both;
+  }
+  .info-box strong { color: var(--ink); font-weight: 500; }
+
+  footer {
+    border-top: 1px solid var(--border); padding: 20px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--muted);
+  }
+  footer strong { color: var(--ink); font-weight: 500; }
+
+  @keyframes fadeDown { from { opacity:0; transform:translateY(-16px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes fadeUp   { from { opacity:0; transform:translateY(14px);  } to { opacity:1; transform:translateY(0); } }
+
+  @media (max-width: 640px) {
+    header { padding: 36px 20px 28px; }
+    main { padding: 32px 20px 60px; }
+    footer { padding: 18px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="site-label">Study Portfolio</div>
+    <h1>Rahul Patel</h1>
+    <p class="subtitle">M.Sc. Geology · Banaras Hindu University, Varanasi<br>Interactive Notes · JPSC / CSIR-NET / GSI Mains Preparation</p>
+  </div>
+  <div class="header-meta">
+    <span class="badge">BHU · 2024–25</span>
+    <span class="badge outline">JPSC · CSIR-NET · GSI</span>
+  </div>
+</header>
+
+<main>
+  <div class="info-box">
+    <strong>How to use —</strong> Click any card to open that interactive study file. Dashed cards are placeholder slots — upload the HTML file to your repository and update this index to link them. Use the tabs to switch between subjects.
+  </div>
+
+  <div class="tab-nav">
+    <button class="tab-btn active" onclick="showTab('gs',this)">General Studies</button>
+    <button class="tab-btn" onclick="showTab('geo',this)">Geology</button>
+    <button class="tab-btn" onclick="showTab('earth',this)">General Aptitude &amp; Earth Science</button>
+  </div>
+
+  <!-- ══════════════════════════════════════ -->
+  <!--  GENERAL STUDIES                      -->
+  <!-- ══════════════════════════════════════ -->
+  <div id="tab-gs" class="subject-panel active gs">
+
+    <div class="section">
+      <div class="section-header"><div class="section-dot"></div><span class="section-title">Economic &amp; Sustainable Development</span><div class="section-line"></div><span class="section-count">4 files uploaded</span></div>
+      <div class="cards">
+        <a class="card" href="EconDev_Part1_Interactive_Notes.html"><span class="card-part">Part 1</span><span class="card-title">Foundations of Economic Development</span><div class="card-footer"><span class="card-tag">Interactive</span><span class="card-arrow">→</span></div></a>
+        <a class="card" href="EconDev_Part2_Interactive_Notes.html"><span class="card-part">Part 2</span><span class="card-title">Growth Models &amp; Structural Transformation</span><div class="card-footer"><span class="card-tag">Interactive</span><span class="card-arrow">→</span></div></a>
+        <a class="card" href="EconDev_Part3_Interactive_Notes.html"><span class="card-part">Part 3</span><span class="card-title">Policy, Planning &amp; Institutions</span><div class="card-footer"><span class="card-tag">Interactive</span><span class="card-arrow">→</span></div></a>
+        <a class="card" href="EconDev_Part4_Interactive_Notes.html"><span class="card-part">Part 4</span><span class="card-title">Contemporary Issues &amp; Sustainability</span><div class="card-footer"><span class="card-tag">Interactive</span><span class="card-arrow">→</span></div></a>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-dot"></div><span class="section-title">Geography of India</span><div class="section-line"></div><span class="section-count">coming soon</span></div>
+      <div class="cards"><div class="card empty"><span class="card-title">Upload coming soon</span></div></div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-dot"></div><span class="section-title">History of India</span><div class="section-line"></div><span class="section-count">coming soon</span></div>
+      <div class="cards"><div class="card empty"><span class="card-title">Upload coming soon</span></div></div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-dot"></div><span class="section-title">Indian Polity &amp; Governance</span><div class="section-line"></div><span class="section-count">coming soon</span></div>
+      <div class="cards"><div class="card empty"><span class="card-title">Upload coming soon</span></div></div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-dot"></div><span class="section-title">Science &amp; Technology</span><div class="section-line"></div><span class="section-count">coming soon</span></div>
+      <div class="cards"><div class="card empty"><span class="card-title">Upload coming soon</span></div></div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-dot"></div><span class="section-title">S1 · Tribal Governance System</span><div class="section-line"></div><span class="section-count">coming soon</span></div>
+      <div class="cards"><div class="card empty"><span class="card-title">Upload coming soon</span></div></div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-dot"></div><span class="section-title">S2 · Jharkhand Movement</span><div class="section-line"></div><span class="section-count">coming soon</span></div>
+      <div class="cards"><div class="card empty"><span class="card-title">Sadan, Tribals, Freedom Fighters &amp; State Formation</span></div></div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-dot"></div><span class="section-title">S3 · Distinct Identity of Jharkhand</span><div class="section-line"></div><span class="section-count">coming soon</span></div>
+      <div class="cards"><div class="card empty"><span class="card-title">Upload coming soon</span></div></div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-dot"></div><span class="section-title">S4 · Folk, Culture &amp; Art</span><div class="section-line"></div><span class="section-count">coming soon</span></div>
+      <div class="cards"><div class="card empty"><span class="card-title">Upload coming soon</span></div></div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-dot"></div><span class="section-title">S5 · Literature, Literary Figures &amp; Education</span><div class="section-line"></div><span class="section-count">coming soon</span></div>
+      <div class="cards"><div class="card empty"><span class="card-title">Upload coming soon</span></div></div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-dot"></div><span class="section-title">S6 · Land Laws (CNT Act &amp; others)</span><div class="section-line"></div><span class="section-count">coming soon</span></div>
+      <div class="cards"><div class="card empty"><span class="card-title">Upload coming soon</span></div></div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-dot"></div><span class="section-title">S7 · Economic Development since 1947</span><div class="section-line"></div><span class="section-count">coming soon</span></div>
+      <div class="cards"><div class="card empty"><span class="card-title">Upload coming soon</span></div></div>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════ -->
+  <!--  GEOLOGY                               -->
+  <!-- ══════════════════════════════════════ -->
+  <div id="tab-geo" class="subject-panel geo">
+
+    <div class="section">
+      <div class="section-header"><div class="section-dot"></div><span class="section-title">Physical Geology</span><div class="section-line"></div><span class="section-count">Paper 1</span></div>
+      <div class="cards">
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Evolution of the Earth</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Earth's Internal Structure</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Earthquakes &amp; Volcanoes</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Principles of Geodesy &amp; Isostasy</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Weathering Processes &amp; Products</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Geomorphic Processes &amp; Products</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-dot"></div><span class="section-title">Remote Sensing</span><div class="section-line"></div><span class="section-count">Paper 1</span></div>
+      <div class="cards">
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Electromagnetic Spectrum</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">EM Bands in Remote Sensing</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Spectral Signatures — Soil, Rock, Water, Vegetation</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Thermal, NIR &amp; Microwave Remote Sensing</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Digital Image Processing</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">LANDSAT, IRS &amp; SPOT — Characteristics &amp; Use</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Aerial Photos — Types, Scale, Parallax, Relief Displacement</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Elements of Image Interpretation</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-dot"></div><span class="section-title">Structural Geology</span><div class="section-line"></div><span class="section-count">Paper 1</span></div>
+      <div class="cards">
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Principles of Geological Mapping</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Kinematic &amp; Dynamic Analysis of Deformation</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Stress–Strain Relationships (Elastic, Plastic, Viscous)</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Measurement of Strain in Deformed Rocks</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Folds, Cleavage, Boudins, Lineations, Joints &amp; Faults</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Stereographic Projection of Linear &amp; Planar Structures</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Superimposed Deformation</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Brittle &amp; Ductile Shear Zones</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-dot"></div><span class="section-title">Sedimentology</span><div class="section-line"></div><span class="section-count">Paper 1</span></div>
+      <div class="cards">
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Classification of Sedimentary Rocks</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Sedimentary Textures — Grain Size, Roundness, Sphericity</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Sediment Transport &amp; Deposition — Flow Regimes</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Primary Sedimentary Structures</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Paleocurrent Analysis</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Carbonate Diagenesis &amp; Dolomitisation</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Sedimentary Environments &amp; Facies Models</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Sequence Stratigraphy</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-dot"></div><span class="section-title">Paleontology &amp; Micropaleontology</span><div class="section-line"></div><span class="section-count">Paper 1</span></div>
+      <div class="cards">
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Fossil Record &amp; Geological Time Scale</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Modes of Preservation &amp; Taphonomy</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Body &amp; Ichnofossils, Organic Evolution</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Graptolites, Trilobites, Brachiopods, Molluscs</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Foraminifera &amp; Ostracoda</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Paleoecology, Paleoclimatology &amp; Mass Extinctions</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-dot"></div><span class="section-title">Stratigraphy</span><div class="section-line"></div><span class="section-count">Paper 1</span></div>
+      <div class="cards">
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Principles &amp; Code of Stratigraphic Nomenclature (India)</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Litho, Bio, Chrono &amp; Magnetostratigraphy</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Indian Stratigraphy — Archean Nucleii (Dharwar, Singhbhum…)</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Proterozoic Mobile Belts &amp; Sedimentary Basins</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Phanerozoic Stratigraphy of India</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Gondwana Supergroup &amp; Cenozoic</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Boundary Problems in Indian Stratigraphy</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-dot"></div><span class="section-title">Mineralogy</span><div class="section-line"></div><span class="section-count">Paper 2 · ref: Dexter Perkins</span></div>
+      <div class="cards">
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Symmetry, Motif &amp; Miller Indices</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Unit Cell, Bravais Lattice &amp; 32 Crystal Classes</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Bonding, Pauling's Rules &amp; Coordination Polyhedra</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Polymorphism, Isomorphism &amp; Solid Solution</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Physical Properties of Minerals</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Polarising Microscope &amp; Optical Properties</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Rock-Forming Minerals — Olivine to Spinel Group</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-dot"></div><span class="section-title">Geochemistry</span><div class="section-line"></div><span class="section-count">Paper 2</span></div>
+      <div class="cards">
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Composition of Atmosphere, Lithosphere &amp; Hydrosphere</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Geochemical Cycle &amp; Goldschmidt's Classification</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Nernst Partition Coefficient, Trace Elements &amp; REE Patterns</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Eh–pH Diagrams &amp; Mineral Stability</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Radiometric Dating — K-Ar, Rb-Sr, U-Pb, Sm-Nd</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Stable Isotopes — C, O, S Applications</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-dot"></div><span class="section-title">Igneous Petrology</span><div class="section-line"></div><span class="section-count">Paper 2 · ref: JD Winter</span></div>
+      <div class="cards">
+        <div class="card empty"><span class="card-part">Topic 1</span><span class="card-title">Viscosity, Temperature &amp; Pressure in Magmas</span></div>
+        <div class="card empty"><span class="card-part">Topic 2</span><span class="card-title">IUGS Classification of Plutonic &amp; Volcanic Rocks</span></div>
+        <div class="card empty"><span class="card-part">Topic 3</span><span class="card-title">Nucleation, Crystal Growth &amp; Magmatic Textures</span></div>
+        <div class="card empty"><span class="card-part">Topic 4</span><span class="card-title">Magmatic Evolution — Differentiation, Assimilation, Mixing</span></div>
+        <div class="card empty"><span class="card-part">Topic 5</span><span class="card-title">Types of Mantle Melting — Batch, Fractional &amp; Dynamic</span></div>
+        <div class="card empty"><span class="card-part">Topic 6</span><span class="card-title">Binary Phase Diagrams &amp; Magmatic Crystallisation</span></div>
+        <div class="card empty"><span class="card-part">Topic 7</span><span class="card-title">Petrogenesis — Granites, Basalts, Ophiolites, Alkaline Rocks</span></div>
+        <div class="card empty"><span class="card-part">Topic 8</span><span class="card-title">Mantle Metasomatism, Hotspot Magmatism &amp; LIPs of India</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-dot"></div><span class="section-title">Metamorphic Petrology</span><div class="section-line"></div><span class="section-count">Paper 2 · ref: JD Winter</span></div>
+      <div class="cards">
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Limits &amp; Physicochemical Controls of Metamorphism</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Zones, Facies, Isograds &amp; Facies Series</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Structures &amp; Textures of Metamorphic Rocks</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">ACF, AKF &amp; AFM Diagrams</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Thermodynamics — Gibbs Free Energy, Fugacity &amp; Activity</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Clausius–Clapeyron &amp; Slopes of Metamorphic Reactions</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Geothermobarometry</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">P–T–t Path &amp; Tectonic Setting</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-dot"></div><span class="section-title">Geodynamics</span><div class="section-line"></div><span class="section-count">Paper 2 · ref: Haakon Fossen</span></div>
+      <div class="cards">
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Phase Transitions &amp; Seismic Discontinuities</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Seismic Waves — Vp, Vs &amp; Density</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Rheology of Rocks &amp; Fluids</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Rock Magnetism, Polarity Reversals &amp; Supercontinents</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Continental Drift &amp; Sea Floor Spreading</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Plate Tectonics &amp; Types of Plate Boundaries</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Mantle Plumes &amp; Their Origin</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Heat Flow &amp; Heat Production of the Crust</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-dot"></div><span class="section-title">Economic Geology &amp; Indian Mineral Deposits</span><div class="section-line"></div><span class="section-count">Paper 3 · ref: IGNOU</span></div>
+      <div class="cards">
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Ore Minerals — Physical &amp; Optical Properties, Textures</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Ore-Forming Processes — Source, Migration &amp; Deposition</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Magmatic &amp; Pegmatitic Deposits</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Hydrothermal Deposits — Porphyry, VMS, SEDX, Orogenic Gold</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Sedimentary, Supergene &amp; Metamorphic Deposits</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Fluid Inclusions &amp; Stable Isotopes in Ore Genesis</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Indian Mineral Deposits — Chromite, Diamond, Cu-Pb-Zn, Au</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Industrial Minerals — Refractory, Fertilizer, Ceramic, Cement</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════ -->
+  <!--  EARTH SCIENCE (CSIR-NET)              -->
+  <!-- ══════════════════════════════════════ -->
+  <div id="tab-earth" class="subject-panel earth">
+
+    <div class="section">
+      <div class="section-header"><div class="section-dot"></div><span class="section-title">The Earth &amp; the Solar System</span><div class="section-line"></div><span class="section-count">Paper I · Part B · §1</span></div>
+      <div class="cards">
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Milky Way, Solar System &amp; Origin of the Earth</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Kepler's Laws, Orbital Parameters &amp; Geological Time Scale</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Radioactive Isotopes, Meteorites &amp; Primary Differentiation</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Gravity, Magnetic Fields, Geoid &amp; Isostasy</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-dot"></div><span class="section-title">Earth Materials, Surface Features &amp; Processes</span><div class="section-line"></div><span class="section-count">Paper I · Part B · §2</span></div>
+      <div class="cards">
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Minerals &amp; Rocks — Properties &amp; Distribution in India</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Weathering, Erosion, Transportation &amp; Deposition</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Soil, Sediments &amp; Sedimentary Rocks</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Physiographic Features &amp; River Basins of India</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-dot"></div><span class="section-title">Interior of the Earth, Deformation &amp; Tectonics</span><div class="section-line"></div><span class="section-count">Paper I · Part B · §3</span></div>
+      <div class="cards">
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Seismology &amp; Internal Structure of the Earth</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Stress, Strain &amp; Behaviour of Rocks</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Folds, Joints, Faults &amp; Earthquakes</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Paleomagnetism, Sea Floor Spreading &amp; Plate Tectonics</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-dot"></div><span class="section-title">Oceans &amp; Atmosphere</span><div class="section-line"></div><span class="section-count">Paper I · Part B · §4</span></div>
+      <div class="cards">
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Ocean Floor Morphology &amp; Seawater Properties</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Ocean Currents, Tides &amp; Thermohaline Circulation</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Atmosphere — Structure, Composition &amp; Greenhouse Effect</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Monsoon, ENSO, Cyclones &amp; Indian Weather Systems</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-dot"></div><span class="section-title">Environmental Earth Sciences</span><div class="section-line"></div><span class="section-count">Paper I · Part B · §5</span></div>
+      <div class="cards">
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Hydrological Cycle &amp; Water Resources</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Energy Resources — Types, Degradation &amp; Alternatives</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Natural Hazards &amp; Elements of Remote Sensing</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-dot"></div><span class="section-title">Geophysics</span><div class="section-line"></div><span class="section-count">Paper I · Part C · §III</span></div>
+      <div class="cards">
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Signal Processing — Fourier, Convolution &amp; Filters</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Field Theory — Newtonian Potential &amp; Maxwell's Equations</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Gravity &amp; Magnetic Methods</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Electrical &amp; EM Methods</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Seismic Methods — Reflection, Refraction &amp; CDP/CMP</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Well Logging</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Plate Tectonics &amp; Geodynamics (Geophysics)</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-dot"></div><span class="section-title">Physical Geography</span><div class="section-line"></div><span class="section-count">Paper I · Part C · §II</span></div>
+      <div class="cards">
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Geomorphology — Processes, Landforms &amp; DEM</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Climatology — Radiation Balance, Koppen's Classification</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Biogeography — Biomes &amp; India's Ecosystems</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Environmental Geography — Natural &amp; Man-Made Hazards</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Geography of India — Physiography to Agriculture</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-dot"></div><span class="section-title">Meteorology</span><div class="section-line"></div><span class="section-count">Paper I · Part C · §IV</span></div>
+      <div class="cards">
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Physical Meteorology — Thermodynamics of Atmosphere</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Cloud Physics &amp; Precipitation Mechanisms</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Dynamic Meteorology — Vorticity, Circulation &amp; Rossby Waves</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Synoptic Meteorology — Tropical Systems &amp; Monsoon</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Numerical Weather Prediction &amp; General Circulation Models</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Satellite &amp; Aviation Meteorology</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-dot"></div><span class="section-title">Ocean Sciences</span><div class="section-line"></div><span class="section-count">Paper I · Part C · §V</span></div>
+      <div class="cards">
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Physical Oceanography — Waves, Tides &amp; Currents</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Chemical Oceanography — Seawater Composition &amp; Carbon System</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Biological Oceanography — Primary Production &amp; Food Webs</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Estuaries, Coastal Processes &amp; Marine Pollution</span></div>
+        <div class="card empty"><span class="card-part">Topic</span><span class="card-title">Indian Ocean Circulation — Somali Jet, Arabian Sea Upwelling</span></div>
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+<footer>
+  <span><strong>Rahul Patel</strong> · M.Sc. Geology, Dept. of Geology &amp; Geophysics, BHU Varanasi</span>
+  <span>GitHub Pages · 2025</span>
+</footer>
+
+<script>
+  function showTab(id, btn) {
+    document.querySelectorAll('.subject-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
