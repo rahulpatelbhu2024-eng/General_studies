@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Economic Development — Part 3 | Sustainable Development · Budget 2024-25</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Barlow:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"/>
+<style>
+:root{
+  --bg:#0c120f;--surf:#131a14;--surf2:#1a2319;--bdr:#243028;
+  --a1:#43c997;--a2:#4f8ef7;--a3:#f5a623;--a4:#e05c6e;--a5:#b97cf8;
+  --lgreen:rgba(67,201,151,.12);--lblue:rgba(79,142,247,.12);
+  --lred:rgba(224,92,110,.12);--lpurp:rgba(185,124,248,.12);
+  --lyel:rgba(245,166,35,.12);--lbrn:rgba(180,130,80,.12);
+  --text:#e8eaf6;--muted:#7a9080;
+  --mono:'JetBrains Mono',monospace;
+  --shadow:0 4px 20px rgba(0,0,0,.35);
+  --shadow-lg:0 8px 40px rgba(0,0,0,.5);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden;}
+#progress-bar{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3));z-index:9999;}
+#side-nav{position:fixed;right:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:999;}
+.nav-dot{width:10px;height:10px;border-radius:50%;background:var(--bdr);border:2px solid var(--bdr);cursor:pointer;transition:.3s;position:relative;}
+.nav-dot:hover,.nav-dot.active{background:var(--a1);border-color:var(--a1);transform:scale(1.3);}
+.nav-dot::after{content:attr(data-label);position:absolute;right:18px;top:50%;transform:translateY(-50%);background:var(--surf2);color:var(--text);font-size:11px;padding:3px 8px;border-radius:4px;white-space:nowrap;opacity:0;pointer-events:none;transition:.2s;border:1px solid var(--bdr);}
+.nav-dot:hover::after{opacity:1;}
+
+/* HEADER */
+.hdr{position:relative;overflow:hidden;background:linear-gradient(135deg,#071209 0%,#0a1f10 50%,#060e14 100%);padding:70px 40px 50px;text-align:center;border-bottom:1px solid var(--bdr);}
+.hdr-particles{position:absolute;inset:0;pointer-events:none;}
+.particle{position:absolute;border-radius:50%;opacity:.18;animation:float linear infinite;}
+@keyframes float{0%{transform:translateY(0) scale(1);}50%{transform:translateY(-30px) scale(1.1);}100%{transform:translateY(0) scale(1);}}
+.hdr-badge{display:inline-block;background:rgba(67,201,151,.15);border:1px solid rgba(67,201,151,.4);color:var(--a1);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:5px 16px;border-radius:20px;margin-bottom:18px;}
+.hdr h1{font-family:'Crimson Pro',serif;font-size:clamp(2rem,5vw,3.4rem);font-weight:700;color:#fff;line-height:1.2;margin-bottom:12px;}
+.hdr h1 span{background:linear-gradient(135deg,var(--a1),var(--a2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hdr-sub{font-size:14px;color:var(--muted);max-width:640px;margin:0 auto 20px;}
+.hdr-meta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+.hdr-chip{background:rgba(255,255,255,.05);border:1px solid var(--bdr);border-radius:6px;padding:5px 12px;font-size:12px;color:var(--muted);}
+
+/* TOC */
+.toc{background:var(--surf);border-bottom:1px solid var(--bdr);padding:20px 40px;}
+.toc-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin-bottom:12px;}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;}
+.toc-link{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:6px;text-decoration:none;color:var(--text);font-size:13px;border:1px solid var(--bdr);background:var(--surf2);transition:.2s;}
+.toc-link:hover{border-color:var(--a1);color:var(--a1);transform:translateX(3px);}
+.toc-link .sn-sm{font-size:10px;background:var(--a1);color:#032010;padding:1px 6px;border-radius:3px;font-weight:700;}
+
+/* MAIN */
+.main{max-width:960px;margin:0 auto;padding:40px 24px 80px;}
+
+/* SECTION TITLE */
+.stitle{display:flex;align-items:center;gap:14px;margin:48px 0 22px;}
+.sn{min-width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;font-family:var(--mono);}
+.sn.green{background:rgba(67,201,151,.2);color:var(--a1);border:2px solid rgba(67,201,151,.4);}
+.sn.blue{background:rgba(79,142,247,.2);color:var(--a2);border:2px solid rgba(79,142,247,.4);}
+.sn.gold{background:rgba(245,166,35,.2);color:var(--a3);border:2px solid rgba(245,166,35,.4);}
+.sn.red{background:rgba(224,92,110,.2);color:var(--a4);border:2px solid rgba(224,92,110,.4);}
+.sn.purp{background:rgba(185,124,248,.2);color:var(--a5);border:2px solid rgba(185,124,248,.4);}
+.stitle h2{font-family:'Crimson Pro',serif;font-size:1.9rem;font-weight:700;color:#fff;}
+
+/* CONCEPT BOXES */
+.cb{border-radius:12px;padding:18px 22px;margin:12px 0;border:1px solid var(--bdr);}
+.cb.blue{background:var(--lblue);border-color:rgba(79,142,247,.3);}
+.cb.green{background:var(--lgreen);border-color:rgba(67,201,151,.3);}
+.cb.red{background:var(--lred);border-color:rgba(224,92,110,.3);}
+.cb.gold{background:var(--lyel);border-color:rgba(245,166,35,.3);}
+.cb.purp{background:var(--lpurp);border-color:rgba(185,124,248,.3);}
+.cb.brn{background:var(--lbrn);border-color:rgba(180,130,80,.3);}
+.cb h3{font-family:'Crimson Pro',serif;font-size:1.2rem;font-weight:700;margin-bottom:8px;}
+.cb.blue h3{color:var(--a2);}
+.cb.green h3{color:var(--a1);}
+.cb.gold h3{color:var(--a3);}
+.cb.red h3{color:var(--a4);}
+.cb.purp h3{color:var(--a5);}
+.cb.brn h3{color:#d4a55e;}
+.cb p{font-size:14px;color:#cdd3e8;line-height:1.7;}
+.cb ul{margin:8px 0 0 18px;}
+.cb ul li{font-size:14px;color:#cdd3e8;margin-bottom:5px;line-height:1.6;}
+.cb ul li strong{color:var(--text);}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+@media(max-width:680px){.g2,.g3{grid-template-columns:1fr;}}
+
+/* ANALOGY */
+.analogy{background:linear-gradient(135deg,#fffbea,#fff3cd);border:1.5px solid #f5c518;border-radius:10px;padding:14px 18px;margin:10px 0 16px;box-shadow:0 3px 12px rgba(245,197,24,.15);transition:transform .2s,box-shadow .2s;}
+.analogy:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(245,197,24,.22);}
+.analogy-tag{display:inline-flex;align-items:center;gap:5px;background:#f5c518;color:#3a2800;font-size:10.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:3px 9px;border-radius:3px;margin-bottom:8px;}
+.analogy h5{font-size:13.5px;font-weight:700;color:#7a4f00;margin-bottom:6px;}
+.analogy p{font-size:13.5px;color:#5a3c00;line-height:1.65;}
+.analogy .ex-row{display:flex;gap:12px;margin-top:10px;flex-wrap:wrap;}
+.analogy .ex-item{flex:1;min-width:155px;background:rgba(255,255,255,.8);border-radius:6px;padding:8px 12px;border:1px solid #f0d060;}
+.analogy .ex-item strong{display:block;color:#7a4f00;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;font-weight:700;}
+.analogy .ex-item span{font-size:13px;color:#5a3c00;line-height:1.5;}
+
+/* FLOWBOX */
+.fbox{background:var(--surf);border:1px solid var(--bdr);border-radius:12px;padding:18px;margin:14px 0;overflow-x:auto;}
+.fbox h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-bottom:12px;}
+
+/* BAR CHARTS */
+.bar-wrap{margin:12px 0;}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:9px;}
+.bar-label{font-size:12px;color:var(--muted);min-width:180px;text-align:right;}
+.bar-track{flex:1;height:22px;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden;}
+.bar-fill{height:100%;width:0%;border-radius:4px;transition:width 1.2s cubic-bezier(.4,0,.2,1);display:flex;align-items:center;padding-left:8px;}
+.bar-fill span{font-size:11px;color:rgba(255,255,255,.9);font-weight:700;white-space:nowrap;}
+
+/* COLLAPSIBLE */
+.collapsible{background:var(--surf);border:1px solid var(--bdr);border-radius:10px;margin:10px 0;overflow:hidden;}
+.coll-header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;cursor:pointer;user-select:none;transition:.2s;}
+.coll-header:hover{background:var(--surf2);}
+.coll-header h4{font-size:15px;font-weight:600;color:var(--text);}
+.coll-arrow{font-size:12px;color:var(--muted);transition:transform .3s;}
+.collapsible.open .coll-arrow{transform:rotate(180deg);}
+.coll-body{max-height:0;overflow:hidden;transition:max-height .5s ease;}
+.collapsible.open .coll-body{max-height:5000px;}
+.coll-inner{padding:4px 18px 18px;}
+
+/* STAGE CARDS */
+.stage-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin:12px 0;}
+.stage-card{background:var(--surf2);border:1px solid var(--bdr);border-radius:10px;padding:14px 16px;cursor:pointer;transition:.25s;text-align:center;}
+.stage-card:hover,.stage-card.active{border-color:var(--a1);background:rgba(67,201,151,.1);}
+.stage-card .sc-icon{font-size:2rem;margin-bottom:6px;}
+.stage-card .sc-title{font-size:13px;font-weight:700;color:var(--text);}
+.stage-card .sc-sub{font-size:11px;color:var(--muted);margin-top:3px;}
+.stage-detail-panel{display:none;background:rgba(67,201,151,.07);border:1px solid rgba(67,201,151,.3);border-radius:10px;padding:16px 20px;margin:8px 0;animation:slideDown .3s ease;}
+@keyframes slideDown{from{opacity:0;transform:translateY(-8px);}to{opacity:1;transform:translateY(0);}}
+.stage-detail-panel p{font-size:14px;color:#cdd3e8;line-height:1.7;margin-bottom:6px;}
+.stage-detail-panel ul{margin:0 0 0 18px;}
+.stage-detail-panel ul li{font-size:14px;color:#cdd3e8;margin-bottom:4px;}
+.stage-detail-panel h5{color:var(--a1);font-size:14px;margin-bottom:6px;font-weight:700;}
+
+/* TABS */
+.tab-bar{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 0;}
+.rtab{padding:8px 16px;border-radius:6px;border:1px solid var(--bdr);font-size:13px;cursor:pointer;color:var(--muted);background:var(--surf);transition:.2s;}
+.rtab.active{background:var(--a1);color:#032010;border-color:var(--a1);font-weight:700;}
+.rtab-panel{display:none;margin-top:10px;}
+.rtab-panel.show{display:block;}
+
+/* TABLE */
+.styled-table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0;}
+.styled-table th{background:rgba(67,201,151,.15);color:var(--a1);padding:10px 14px;text-align:left;font-weight:700;border-bottom:2px solid rgba(67,201,151,.3);}
+.styled-table td{padding:9px 14px;border-bottom:1px solid rgba(255,255,255,.06);color:#cdd3e8;}
+.styled-table tr:hover td{background:rgba(255,255,255,.03);}
+
+/* CHECKLIST */
+.checklist{list-style:none;margin:10px 0;}
+.checklist li{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);cursor:pointer;font-size:14px;color:#cdd3e8;transition:.2s;}
+.checklist li:hover{color:var(--text);}
+.check-box{min-width:18px;height:18px;border-radius:4px;border:2px solid var(--bdr);display:inline-flex;align-items:center;justify-content:center;transition:.2s;margin-top:2px;}
+.checklist li.checked{color:var(--muted);text-decoration:line-through;}
+.checklist li.checked .check-box{background:var(--a1);border-color:var(--a1);color:#032010;}
+.checklist li.checked .check-box::after{content:'✓';font-size:11px;font-weight:800;}
+
+/* HIGHLIGHT */
+.hbox{background:linear-gradient(135deg,rgba(67,201,151,.15),rgba(79,142,247,.1));border-left:4px solid var(--a1);border-radius:0 8px 8px 0;padding:12px 16px;margin:10px 0;}
+.hbox p{font-size:13.5px;color:#cdd3e8;}
+.hbox strong{color:var(--a1);}
+
+/* BUDGET CARD — special */
+.budget-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:14px 0;}
+.budget-card{background:var(--surf2);border:1px solid var(--bdr);border-radius:12px;padding:16px;text-align:center;transition:.25s;}
+.budget-card:hover{border-color:var(--a3);transform:translateY(-3px);box-shadow:0 8px 24px rgba(245,166,35,.15);}
+.budget-card .bc-icon{font-size:2.2rem;margin-bottom:8px;}
+.budget-card .bc-num{font-size:1.5rem;font-weight:800;font-family:var(--mono);color:var(--a3);}
+.budget-card .bc-label{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.4;}
+
+/* STAT */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:14px 0;}
+.stat-card{background:var(--surf2);border:1px solid var(--bdr);border-radius:10px;padding:14px;text-align:center;}
+.stat-num{font-size:1.7rem;font-weight:800;font-family:var(--mono);}
+.stat-label{font-size:11px;color:var(--muted);margin-top:3px;}
+
+/* QUIZ */
+.quiz-wrap{background:var(--surf);border:1px solid var(--bdr);border-radius:14px;padding:24px;margin-top:16px;}
+.quiz-q{margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--bdr);}
+.quiz-q p{font-size:15px;color:var(--text);font-weight:600;margin-bottom:10px;}
+.quiz-opts label{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:6px;cursor:pointer;font-size:14px;color:#cdd3e8;border:1px solid transparent;transition:.2s;margin-bottom:6px;}
+.quiz-opts label:hover{background:var(--surf2);border-color:var(--bdr);}
+.quiz-opts input[type=radio]{accent-color:var(--a1);}
+.quiz-feedback{font-size:13px;margin-top:8px;padding:8px 12px;border-radius:6px;display:none;}
+.quiz-feedback.correct{background:rgba(67,201,151,.15);border:1px solid rgba(67,201,151,.4);color:var(--a1);}
+.quiz-feedback.wrong{background:rgba(224,92,110,.15);border:1px solid rgba(224,92,110,.4);color:var(--a4);}
+.quiz-btn{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;border:none;padding:12px 32px;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;transition:.2s;margin-top:8px;}
+.quiz-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(67,201,151,.35);}
+.quiz-score{margin-top:16px;font-size:1.2rem;font-weight:700;text-align:center;}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease;}
+.reveal-left{opacity:0;transform:translateX(-28px);transition:opacity .6s ease,transform .6s ease;}
+.reveal-right{opacity:0;transform:translateX(28px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.visible,.reveal-left.visible,.reveal-right.visible{opacity:1;transform:none;}
+
+/* FOOTER */
+.footer{text-align:center;padding:30px;color:var(--muted);font-size:12px;border-top:1px solid var(--bdr);margin-top:48px;}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--bdr),transparent);margin:32px 0;}
+.tag{display:inline-block;background:rgba(67,201,151,.12);border:1px solid rgba(67,201,151,.3);border-radius:4px;padding:1px 7px;font-size:12px;font-family:var(--mono);color:var(--a1);margin:2px;}
+
+/* PILL BADGES */
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700;margin:3px;}
+.pill.green{background:rgba(67,201,151,.2);color:var(--a1);border:1px solid rgba(67,201,151,.3);}
+.pill.blue{background:rgba(79,142,247,.2);color:var(--a2);border:1px solid rgba(79,142,247,.3);}
+.pill.gold{background:rgba(245,166,35,.2);color:var(--a3);border:1px solid rgba(245,166,35,.3);}
+.pill.red{background:rgba(224,92,110,.2);color:var(--a4);border:1px solid rgba(224,92,110,.3);}
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<nav id="side-nav">
+  <div class="nav-dot" data-label="Sustainable Dev." onclick="jumpTo('s1')"></div>
+  <div class="nav-dot" data-label="Environment & Economy" onclick="jumpTo('s2')"></div>
+  <div class="nav-dot" data-label="Climate Agreements" onclick="jumpTo('s3')"></div>
+  <div class="nav-dot" data-label="India's Green Moves" onclick="jumpTo('s4')"></div>
+  <div class="nav-dot" data-label="Budget 2024-25" onclick="jumpTo('s5')"></div>
+  <div class="nav-dot" data-label="Budget Key Schemes" onclick="jumpTo('s6')"></div>
+  <div class="nav-dot" data-label="Revision Checklist" onclick="jumpTo('s7')"></div>
+  <div class="nav-dot" data-label="Quiz" onclick="jumpTo('s8')"></div>
+</nav>
+
+<header class="hdr">
+  <div class="hdr-particles" id="hdr-particles"></div>
+  <div class="hdr-badge">📗 NCERT Economics · Part 3 of 3</div>
+  <h1>Sustainable Development <span>&amp; Union Budget</span></h1>
+  <p class="hdr-sub">Sustainable Development · Environment &amp; Economy · Climate Agreements · India's Green Initiatives · Union Budget 2024-25 Full Highlights</p>
+  <div class="hdr-meta">
+    <span class="hdr-chip">🌿 Sustainability</span>
+    <span class="hdr-chip">🌍 Paris Agreement</span>
+    <span class="hdr-chip">♻️ Green GDP</span>
+    <span class="hdr-chip">💰 Budget 2024-25</span>
+    <span class="hdr-chip">📊 Fiscal Policy</span>
+    <span class="hdr-chip">🇮🇳 India's NDCs</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="toc-title">📑 Table of Contents — Part 3</div>
+  <div class="toc-grid">
+    <a class="toc-link" href="#s1"><span class="sn-sm">S1</span>Sustainable Development — Concepts</a>
+    <a class="toc-link" href="#s2"><span class="sn-sm">S2</span>Environment &amp; Economy</a>
+    <a class="toc-link" href="#s3"><span class="sn-sm">S3</span>Climate Agreements &amp; Protocols</a>
+    <a class="toc-link" href="#s4"><span class="sn-sm">S4</span>India's Green Initiatives</a>
+    <a class="toc-link" href="#s5"><span class="sn-sm">S5</span>Union Budget 2024-25 — Overview</a>
+    <a class="toc-link" href="#s6"><span class="sn-sm">S6</span>Budget — Schemes &amp; Allocations</a>
+    <a class="toc-link" href="#s7"><span class="sn-sm">S7</span>Master Revision Checklist</a>
+    <a class="toc-link" href="#s8"><span class="sn-sm">SQ</span>Final Self-Test Quiz</a>
+  </div>
+</nav>
+
+<div class="main">
+
+<!-- ===== S1: SUSTAINABLE DEVELOPMENT ===== -->
+<div id="s1" class="stitle reveal">
+  <div class="sn green">S1</div>
+  <h2>Sustainable Development — Concepts &amp; Principles</h2>
+</div>
+
+<div class="cb green reveal">
+  <h3>🌱 What is Sustainable Development?</h3>
+  <p>The most widely accepted definition comes from the <strong>Brundtland Commission Report (1987) — "Our Common Future":</strong></p>
+  <div class="hbox" style="margin:10px 0;">
+    <p><strong>"Sustainable development is development that meets the needs of the present without compromising the ability of future generations to meet their own needs."</strong></p>
+  </div>
+  <ul>
+    <li>It balances <strong>three pillars:</strong> Economic Growth + Social Equity + Environmental Protection</li>
+    <li>Introduced by <strong>World Commission on Environment and Development (WCED)</strong>, chaired by Gro Harlem Brundtland (Norway)</li>
+    <li>Adopted globally at <strong>Earth Summit, Rio de Janeiro (1992)</strong></li>
+    <li><strong>SDGs (Sustainable Development Goals):</strong> 17 goals adopted by UN in 2015, to be achieved by 2030</li>
+  </ul>
+</div>
+
+<div class="analogy reveal">
+  <span class="analogy-tag">💡 Daily Life Analogy</span>
+  <h5>Sustainable Development = Using the Family Farm Wisely</h5>
+  <p>Imagine your family has 5 acres of fertile farmland inherited from your grandfather. You could exhaust the soil with maximum chemical farming this year and earn ₹5 lakh — but the soil will be barren for your children. OR you use organic methods, earn ₹3.5 lakh this year, but the land stays fertile for the next 5 generations. Sustainable development is choosing the second option — development that doesn't steal from the future to pay for the present.</p>
+  <div class="ex-row">
+    <div class="ex-item"><strong>Economic Pillar</strong><span>The farm must earn enough income — development that keeps people poor is not sustainable either.</span></div>
+    <div class="ex-item"><strong>Social Pillar</strong><span>The harvest must feed the whole family, not just the eldest son — equity within the present generation.</span></div>
+    <div class="ex-item"><strong>Environmental Pillar</strong><span>The soil, water, and trees must be preserved — so your grandchildren inherit a working farm, not a wasteland.</span></div>
+  </div>
+</div>
+
+<div class="fbox reveal">
+  <h4>🔵 The Three Pillars of Sustainable Development (Venn Diagram)</h4>
+  <svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;">
+    <!-- Three overlapping circles -->
+    <circle cx="280" cy="140" r="110" fill="rgba(67,201,151,0.15)" stroke="#43c997" stroke-width="2"/>
+    <circle cx="420" cy="140" r="110" fill="rgba(79,142,247,0.15)" stroke="#4f8ef7" stroke-width="2"/>
+    <circle cx="350" cy="230" r="110" fill="rgba(245,166,35,0.15)" stroke="#f5a623" stroke-width="2"/>
+    <!-- Labels outside -->
+    <text x="200" y="85" text-anchor="middle" fill="#43c997" font-size="14" font-weight="bold" font-family="Barlow,sans-serif">ENVIRONMENT</text>
+    <text x="200" y="102" text-anchor="middle" fill="#43c997" font-size="11" font-family="Barlow,sans-serif">Clean air, water, biodiversity</text>
+    <text x="500" y="85" text-anchor="middle" fill="#4f8ef7" font-size="14" font-weight="bold" font-family="Barlow,sans-serif">ECONOMY</text>
+    <text x="500" y="102" text-anchor="middle" fill="#4f8ef7" font-size="11" font-family="Barlow,sans-serif">Growth, jobs, innovation</text>
+    <text x="350" y="305" text-anchor="middle" fill="#f5a623" font-size="14" font-weight="bold" font-family="Barlow,sans-serif">SOCIETY</text>
+    <text x="350" y="320" text-anchor="middle" fill="#f5a623" font-size="11" font-family="Barlow,sans-serif">Equity, health, education</text>
+    <!-- Intersection labels -->
+    <text x="348" y="145" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold" font-family="Barlow,sans-serif">SUSTAINABLE</text>
+    <text x="348" y="160" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold" font-family="Barlow,sans-serif">DEVELOPMENT</text>
+    <text x="290" y="195" text-anchor="middle" fill="#b0e0c8" font-size="10" font-family="Barlow,sans-serif">Viable</text>
+    <text x="410" y="195" text-anchor="middle" fill="#b0c8f0" font-size="10" font-family="Barlow,sans-serif">Bearable</text>
+    <text x="350" y="115" text-anchor="middle" fill="#d0e8ff" font-size="10" font-family="Barlow,sans-serif">Equitable</text>
+  </svg>
+</div>
+
+<div class="fbox reveal">
+  <h4>🎯 17 SDGs — UN Sustainable Development Goals (2015–2030) — Click to Explore</h4>
+  <div class="stage-grid">
+    <div class="stage-card" onclick="toggleStage('SD1')"><div class="sc-icon">🚫</div><div class="sc-title">SDG 1–5</div><div class="sc-sub">People — No Poverty, Hunger, Health, Education, Gender</div></div>
+    <div class="stage-card" onclick="toggleStage('SD2')"><div class="sc-icon">💧</div><div class="sc-title">SDG 6–10</div><div class="sc-sub">Planet — Water, Energy, Work, Industry, Inequality</div></div>
+    <div class="stage-card" onclick="toggleStage('SD3')"><div class="sc-icon">🏙️</div><div class="sc-title">SDG 11–15</div><div class="sc-sub">Prosperity — Cities, Consumption, Climate, Oceans, Life</div></div>
+    <div class="stage-card" onclick="toggleStage('SD4')"><div class="sc-icon">☮️</div><div class="sc-title">SDG 16–17</div><div class="sc-sub">Peace & Partnership — Justice, Institutions, Global Goals</div></div>
+  </div>
+  <div id="stage-detail-SD1" class="stage-detail-panel">
+    <h5>SDGs 1–5: People-Focused Goals</h5>
+    <ul>
+      <li><strong>SDG 1:</strong> No Poverty — end extreme poverty for all people everywhere</li>
+      <li><strong>SDG 2:</strong> Zero Hunger — achieve food security, improved nutrition, sustainable agriculture</li>
+      <li><strong>SDG 3:</strong> Good Health and Well-Being — ensure healthy lives for all at all ages</li>
+      <li><strong>SDG 4:</strong> Quality Education — inclusive and equitable quality education for all</li>
+      <li><strong>SDG 5:</strong> Gender Equality — empower all women and girls</li>
+    </ul>
+    <p style="margin-top:8px;"><strong>India's Progress:</strong> SDG Index 2023 — India ranked 112/166; score 63.5/100. Best performing on SDG 13 (Climate Action) and SDG 7 (Clean Energy).</p>
+  </div>
+  <div id="stage-detail-SD2" class="stage-detail-panel">
+    <h5>SDGs 6–10: Planet & Economy Goals</h5>
+    <ul>
+      <li><strong>SDG 6:</strong> Clean Water and Sanitation — Jal Jeevan Mission (tap water to every household)</li>
+      <li><strong>SDG 7:</strong> Affordable and Clean Energy — India target 500 GW renewable by 2030</li>
+      <li><strong>SDG 8:</strong> Decent Work and Economic Growth — 8% GDP growth, productive employment</li>
+      <li><strong>SDG 9:</strong> Industry, Innovation and Infrastructure — Make in India, PLI schemes</li>
+      <li><strong>SDG 10:</strong> Reduced Inequalities — inclusive growth agenda, rural development</li>
+    </ul>
+  </div>
+  <div id="stage-detail-SD3" class="stage-detail-panel">
+    <h5>SDGs 11–15: Cities, Climate, Life</h5>
+    <ul>
+      <li><strong>SDG 11:</strong> Sustainable Cities — Smart Cities Mission, AMRUT, PM Awas Yojana</li>
+      <li><strong>SDG 12:</strong> Responsible Consumption — single-use plastic ban, circular economy</li>
+      <li><strong>SDG 13:</strong> Climate Action — Paris Agreement commitments, net zero by 2070</li>
+      <li><strong>SDG 14:</strong> Life Below Water — coastal protection, Blue Economy policy</li>
+      <li><strong>SDG 15:</strong> Life on Land — National Action Plan on Desertification, Project Tiger</li>
+    </ul>
+  </div>
+  <div id="stage-detail-SD4" class="stage-detail-panel">
+    <h5>SDGs 16–17: Peace, Justice & Global Partnership</h5>
+    <ul>
+      <li><strong>SDG 16:</strong> Peace, Justice and Strong Institutions — rule of law, anti-corruption</li>
+      <li><strong>SDG 17:</strong> Partnerships for the Goals — finance, technology transfer, trade, systemic issues</li>
+      <li>India advocates for <strong>climate finance</strong> from developed nations — $100 billion/year promise not fulfilled</li>
+      <li>India hosted G20 (2023) with SDG agenda at the center</li>
+    </ul>
+  </div>
+</div>
+
+<div class="g2 reveal">
+  <div class="cb gold">
+    <h3>📖 Key Concepts in Sustainability</h3>
+    <ul>
+      <li><strong>Carrying Capacity:</strong> Maximum population/activity an ecosystem can sustain indefinitely</li>
+      <li><strong>Ecological Footprint:</strong> Total environmental impact of a person/nation measured in land area needed</li>
+      <li><strong>Intergenerational Equity:</strong> Present generation must not compromise future generations' resource access</li>
+      <li><strong>Intragenerational Equity:</strong> Equal rights to resources within the current generation (North vs South)</li>
+      <li><strong>Precautionary Principle:</strong> When uncertain about environmental harm — err on the side of caution</li>
+      <li><strong>Polluter Pays Principle:</strong> Those causing pollution must bear the cost of cleanup</li>
+    </ul>
+  </div>
+  <div class="cb purp">
+    <h3>🔢 Environmental Kuznets Curve (EKC)</h3>
+    <p>Hypothesis: As income rises, pollution first increases, then — after a threshold — decreases as richer societies demand and can afford cleaner technologies.</p>
+    <ul>
+      <li>Like an <strong>inverted U-shape</strong> between GDP per capita and pollution</li>
+      <li>Developing countries: still on the rising side</li>
+      <li>Rich countries: moved past the peak</li>
+      <li><strong>Criticism:</strong> Some pollutants don't follow this curve; rich countries merely outsourced pollution</li>
+    </ul>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ===== S2: ENVIRONMENT & ECONOMY ===== -->
+<div id="s2" class="stitle reveal">
+  <div class="sn blue">S2</div>
+  <h2>Environment &amp; Economy — The Critical Link</h2>
+</div>
+
+<div class="cb blue reveal">
+  <h3>🔗 How Economy and Environment are Linked</h3>
+  <p>Economic activity depends entirely on the natural environment for <strong>inputs (resources)</strong> and as a <strong>sink (for waste disposal)</strong>. Ignoring this leads to market failure and long-term economic decline.</p>
+  <ul>
+    <li><strong>Natural Capital:</strong> Stocks of natural resources — forests, water, minerals, soil, atmosphere</li>
+    <li><strong>Ecosystem Services:</strong> Free services nature provides — pollination, clean air, water purification, flood control, carbon absorption</li>
+    <li><strong>Externalities:</strong> Costs or benefits of economic activity not reflected in market prices</li>
+    <li><strong>Negative Externality:</strong> A factory polluting a river — cost borne by fishermen and local communities, not the factory</li>
+    <li><strong>Positive Externality:</strong> A farmer planting trees — benefits everyone but farmer bears the cost</li>
+  </ul>
+</div>
+
+<div class="analogy reveal">
+  <span class="analogy-tag">💡 Daily Life Analogy</span>
+  <h5>Negative Externality = The Neighbour Who Burns Plastic</h5>
+  <p>Your neighbour burns plastic waste in his backyard every evening. The smoke enters your house — you get headaches, your children get asthma, your clothes smell. Your neighbour bears zero cost; you bear all the health costs. This is a negative externality — the full social cost of the burning is not included in the neighbour's "cost of waste disposal." In economics, factories polluting rivers are doing exactly the same thing at a massive scale.</p>
+  <div class="ex-row">
+    <div class="ex-item"><strong>Polluter Pays Principle</strong><span>Like forcing the burning neighbour to pay your medical bills — forces the polluter to internalise the external cost.</span></div>
+    <div class="ex-item"><strong>Green Tax (Pigouvian Tax)</strong><span>Like a monthly fee charged to all plastic-burners — makes pollution expensive, discouraging it.</span></div>
+    <div class="ex-item"><strong>Carbon Credits</strong><span>Like giving a cap: "You can burn only 5 bags. If you want more, buy rights from the neighbour who burns less."</span></div>
+  </div>
+</div>
+
+<div class="cb gold reveal">
+  <h3>📊 Green GDP — Accounting for Environmental Costs</h3>
+  <p><strong>Green GDP</strong> adjusts the conventional GDP by subtracting the cost of environmental degradation and resource depletion. It gives a truer picture of sustainable economic progress.</p>
+  <ul>
+    <li><strong>Formula:</strong> Green GDP = GDP − Cost of Environmental Degradation − Resource Depletion Cost</li>
+    <li>If India's GDP grows at 7% but environmental damage costs 2% of GDP, <strong>real sustainable growth = 5%</strong></li>
+    <li>China first attempted Green GDP accounting in 2004 but abandoned it as results were politically uncomfortable</li>
+    <li>India: <strong>System of Environmental-Economic Accounting (SEEA)</strong> being developed by MoSPI</li>
+    <li><strong>TEEB (The Economics of Ecosystems and Biodiversity):</strong> Global initiative to value ecosystem services in monetary terms</li>
+  </ul>
+</div>
+
+<div class="g2 reveal">
+  <div class="cb red">
+    <h3>⚠️ Key Environmental Problems in India</h3>
+    <ul>
+      <li><strong>Air Pollution:</strong> 21 of world's 30 most polluted cities are in India (IQAir 2023). Delhi AQI regularly crosses 400 (hazardous)</li>
+      <li><strong>Water Stress:</strong> India has 4% of world's freshwater but 18% of population. 600 million face high-to-extreme water stress</li>
+      <li><strong>Land Degradation:</strong> 30% of India's land is degraded — desertification, soil erosion</li>
+      <li><strong>Deforestation:</strong> Forest cover needs to be maintained at 33% (currently ~24%)</li>
+      <li><strong>Biodiversity Loss:</strong> India is a megadiverse nation — 7-8% of world's species; rapid habitat destruction</li>
+      <li><strong>Plastic Pollution:</strong> India generates 3.5 million tonnes of plastic waste/year</li>
+    </ul>
+  </div>
+  <div class="cb green">
+    <h3>🛠️ Policy Tools to Address Environmental Problems</h3>
+    <ul>
+      <li><strong>Environmental Taxes/Green Taxes:</strong> Coal cess, plastic tax</li>
+      <li><strong>Cap-and-Trade (Carbon Market):</strong> Emission permits traded — efficient allocation</li>
+      <li><strong>Regulation (Command & Control):</strong> Emission standards, environmental impact assessment</li>
+      <li><strong>Subsidies for Green Tech:</strong> Solar panel incentives, EV subsidies</li>
+      <li><strong>Extended Producer Responsibility (EPR):</strong> Manufacturers responsible for product end-of-life</li>
+      <li><strong>Payment for Ecosystem Services (PES):</strong> Paying farmers/communities to protect forests</li>
+    </ul>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ===== S3: CLIMATE AGREEMENTS ===== -->
+<div id="s3" class="stitle reveal">
+  <div class="sn gold">S3</div>
+  <h2>Climate Agreements &amp; International Protocols</h2>
+</div>
+
+<div class="fbox reveal">
+  <h4>📅 Timeline of Key Global Climate Agreements — Click to Expand</h4>
+  <div class="stage-grid">
+    <div class="stage-card" onclick="toggleStage('CA1')"><div class="sc-icon">🌍</div><div class="sc-title">Rio Earth Summit</div><div class="sc-sub">1992 — UNFCCC Founded</div></div>
+    <div class="stage-card" onclick="toggleStage('CA2')"><div class="sc-icon">🏭</div><div class="sc-title">Kyoto Protocol</div><div class="sc-sub">1997 — Binding Targets</div></div>
+    <div class="stage-card" onclick="toggleStage('CA3')"><div class="sc-icon">🌡️</div><div class="sc-title">Paris Agreement</div><div class="sc-sub">2015 — 1.5°C Goal</div></div>
+    <div class="stage-card" onclick="toggleStage('CA4')"><div class="sc-icon">💰</div><div class="sc-title">COP28 Dubai</div><div class="sc-sub">2023 — Fossil Fuel Deal</div></div>
+    <div class="stage-card" onclick="toggleStage('CA5')"><div class="sc-icon">🌿</div><div class="sc-title">India's NDCs</div><div class="sc-sub">2022 — Updated Targets</div></div>
+    <div class="stage-card" onclick="toggleStage('CA6')"><div class="sc-icon">🏦</div><div class="sc-title">Climate Finance</div><div class="sc-sub">$100 Bn Commitment</div></div>
+  </div>
+  <div id="stage-detail-CA1" class="stage-detail-panel">
+    <h5>🌍 Rio Earth Summit 1992 — The Birth of Global Climate Action</h5>
+    <ul>
+      <li><strong>UNFCCC (United Nations Framework Convention on Climate Change)</strong> — treaty signed by 197 parties</li>
+      <li>Established annual Conference of Parties (COP) to review climate action</li>
+      <li><strong>Agenda 21</strong> — comprehensive plan of action for sustainable development</li>
+      <li>Convention on Biological Diversity (CBD) also signed</li>
+      <li><strong>Common But Differentiated Responsibilities (CBDR):</strong> Developed nations bear greater responsibility as historical emitters</li>
+    </ul>
+  </div>
+  <div id="stage-detail-CA2" class="stage-detail-panel">
+    <h5>🏭 Kyoto Protocol 1997 (in force 2005)</h5>
+    <ul>
+      <li>First legally binding climate treaty — only for <strong>developed (Annex-1) countries</strong></li>
+      <li>Target: Reduce greenhouse gas emissions by <strong>5.2% below 1990 levels</strong> by 2012</li>
+      <li><strong>USA never ratified</strong>; Canada withdrew in 2011</li>
+      <li><strong>Flexible Mechanisms:</strong> Clean Development Mechanism (CDM), Joint Implementation (JI), Emissions Trading</li>
+      <li><strong>CDM:</strong> Developed countries fund emission-reduction projects in developing countries (like India) and earn carbon credits</li>
+      <li><strong>Developing nations (India, China) had NO binding targets</strong> under Kyoto — a point of US criticism</li>
+    </ul>
+  </div>
+  <div id="stage-detail-CA3" class="stage-detail-panel">
+    <h5>🌡️ Paris Agreement 2015 (COP21)</h5>
+    <ul>
+      <li>Adopted by 196 parties — universal agreement (unlike Kyoto)</li>
+      <li><strong>Goal:</strong> Limit global temperature rise to <strong>well below 2°C</strong>, preferably <strong>1.5°C</strong> above pre-industrial levels</li>
+      <li><strong>NDCs (Nationally Determined Contributions):</strong> Each country sets its own voluntary targets</li>
+      <li>Net zero emissions globally by second half of 21st century</li>
+      <li><strong>India's 2022 Updated NDC:</strong> 45% reduction in emission intensity of GDP by 2030; 50% electricity from renewables by 2030; Net Zero by 2070</li>
+      <li><strong>Loss and Damage Fund:</strong> Established at COP27 (2022) for vulnerable nations</li>
+    </ul>
+  </div>
+  <div id="stage-detail-CA4" class="stage-detail-panel">
+    <h5>🏙️ COP28, Dubai 2023</h5>
+    <ul>
+      <li>First ever <strong>"Global Stocktake"</strong> — review of collective progress since Paris Agreement</li>
+      <li>Historic agreement to <strong>"transition away from fossil fuels"</strong> — first time fossil fuels explicitly named</li>
+      <li>Target: Triple renewable energy capacity globally by 2030</li>
+      <li>Target: Double the rate of energy efficiency improvement by 2030</li>
+      <li><strong>Loss and Damage Fund operationalised</strong> — developed nations pledged $700 million (critics say insufficient)</li>
+      <li>India pushed for climate finance from developed nations to reach $1 trillion/year</li>
+    </ul>
+  </div>
+  <div id="stage-detail-CA5" class="stage-detail-panel">
+    <h5>🇮🇳 India's Updated NDCs (August 2022)</h5>
+    <ul>
+      <li>Reduce <strong>emissions intensity of GDP by 45%</strong> by 2030 (from 2005 levels) — up from earlier 33-35%</li>
+      <li>Achieve <strong>50% cumulative electric power</strong> from non-fossil fuel sources by 2030</li>
+      <li>Create additional <strong>carbon sink of 2.5–3 billion tonnes</strong> of CO₂ equivalent through forests and tree cover by 2030</li>
+      <li><strong>Net Zero by 2070</strong> — India's long-term target</li>
+      <li>India per capita emissions: 1.9 tonnes CO₂ (world average 4.7 tonnes) — India argues right to develop</li>
+    </ul>
+  </div>
+  <div id="stage-detail-CA6" class="stage-detail-panel">
+    <h5>💰 Climate Finance — The North-South Divide</h5>
+    <ul>
+      <li>Developed nations promised <strong>$100 billion/year by 2020</strong> for developing countries' climate action — <strong>promise not fully met</strong></li>
+      <li><strong>New Collective Quantified Goal (NCQG):</strong> Being negotiated for post-2025 — India and developing nations demand $1 trillion/year</li>
+      <li><strong>Green Climate Fund (GCF):</strong> Main multilateral climate fund — India a recipient</li>
+      <li><strong>CBDR principle:</strong> India consistently argues historical emitters (US, EU) must pay more</li>
+      <li>India's <strong>International Solar Alliance (ISA)</strong> — founded with France, HQ in Gurugram — mobilising solar finance for developing nations</li>
+    </ul>
+  </div>
+</div>
+
+<div class="analogy reveal">
+  <span class="analogy-tag">💡 Daily Life Analogy</span>
+  <h5>CBDR Principle = The Rich Cousin Who Made the Mess Pays More for Cleanup</h5>
+  <p>Imagine a joint family flat where one cousin has been running a charcoal-burning kitchen for 50 years — walls are black, air is toxic. A new cousin (India/developing countries) just started cooking with a small gas stove. Now both are asked to pay equally to repaint the walls and install an air purifier. Is that fair? India says NO — the historical emitter (rich cousin = USA/EU who industrialised earlier) must pay the larger share. This is the <strong>Common But Differentiated Responsibilities</strong> principle.</p>
+  <div class="ex-row">
+    <div class="ex-item"><strong>Kyoto Protocol</strong><span>Only the charcoal-burning cousin (Annex-1 countries) had to reduce cooking. India had no binding target — fair to developing nations.</span></div>
+    <div class="ex-item"><strong>Paris Agreement</strong><span>Now everyone must set their own cooking reduction plan (NDC) — more universal but India still argues the rich must do more.</span></div>
+    <div class="ex-item"><strong>$100 Billion Promise</strong><span>Like the rich cousin promising to pay for the air purifier — then sending only ₹60 out of ₹100 promised. Still waiting.</span></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ===== S4: INDIA'S GREEN MOVES ===== -->
+<div id="s4" class="stitle reveal">
+  <div class="sn purp">S4</div>
+  <h2>India's Green Initiatives &amp; Environmental Laws</h2>
+</div>
+
+<div class="cb purp reveal">
+  <h3>🌿 India's Key Environmental Legislation</h3>
+  <div class="tab-bar">
+    <div class="rtab active" onclick="showRtab('env1')">Laws & Acts</div>
+    <div class="rtab" onclick="showRtab('env2')">Green Missions</div>
+    <div class="rtab" onclick="showRtab('env3')">Renewable Energy</div>
+    <div class="rtab" onclick="showRtab('env4')">Biodiversity</div>
+  </div>
+  <div id="rt-env1" class="rtab-panel show">
+    <ul>
+      <li><strong>Environment Protection Act, 1986:</strong> Umbrella legislation post Bhopal gas tragedy — empowers central government to protect environment</li>
+      <li><strong>Water (Prevention & Control of Pollution) Act, 1974:</strong> Central Pollution Control Board (CPCB) established</li>
+      <li><strong>Air (Prevention & Control of Pollution) Act, 1981:</strong> Air quality standards</li>
+      <li><strong>Forest Conservation Act, 1980:</strong> Restricts diversion of forest land for non-forest use</li>
+      <li><strong>Wildlife Protection Act, 1972:</strong> Protected species and national parks/sanctuaries</li>
+      <li><strong>National Green Tribunal (NGT) Act, 2010:</strong> Specialised environmental court — fast-track environmental cases</li>
+      <li><strong>Biological Diversity Act, 2002:</strong> Regulates access to India's biological resources</li>
+    </ul>
+  </div>
+  <div id="rt-env2" class="rtab-panel">
+    <ul>
+      <li><strong>National Action Plan on Climate Change (NAPCC) 2008:</strong> 8 National Missions</li>
+      <li>🌞 <strong>National Solar Mission:</strong> 100 GW solar by 2022 (achieved); target 280 GW by 2030</li>
+      <li>💧 <strong>National Water Mission:</strong> 20% improvement in water use efficiency</li>
+      <li>🌲 <strong>National Mission for a Green India:</strong> Increase forest cover by 5 million hectares</li>
+      <li>🌾 <strong>National Mission for Sustainable Agriculture:</strong> Climate-resilient farming</li>
+      <li>🏙️ <strong>National Mission on Sustainable Habitat:</strong> Energy efficiency in buildings</li>
+      <li>❄️ <strong>National Mission for Sustaining the Himalayan Ecosystem</strong></li>
+    </ul>
+  </div>
+  <div id="rt-env3" class="rtab-panel">
+    <ul>
+      <li><strong>Installed Renewable Capacity (2024):</strong> 195 GW — 44% of total installed capacity</li>
+      <li><strong>Solar Power:</strong> 85 GW installed (3rd largest solar capacity globally)</li>
+      <li><strong>Wind Power:</strong> 46 GW (4th largest wind capacity globally)</li>
+      <li><strong>PM Surya Ghar Muft Bijli Yojana (2024):</strong> 1 crore households to get rooftop solar + free 300 units/month</li>
+      <li><strong>PLI for Solar Manufacturing:</strong> ₹24,000 crore PLI for domestic solar panel production</li>
+      <li><strong>EV Policy 2024:</strong> Reduced import duty on EVs to attract global manufacturers; FAME-III scheme being designed</li>
+      <li><strong>Green Hydrogen Mission:</strong> Target — 5 MMTPA green hydrogen production by 2030</li>
+    </ul>
+  </div>
+  <div id="rt-env4" class="rtab-panel">
+    <ul>
+      <li><strong>Project Tiger (1973):</strong> Tiger population recovered from 1827 (2022) — world's largest wild tiger population</li>
+      <li><strong>Project Elephant:</strong> 30,000 elephants protected</li>
+      <li><strong>Project Dolphin:</strong> River dolphins in Ganga protected — India's national aquatic animal</li>
+      <li><strong>Project Lion:</strong> Asiatic lions in Gir — reintroduction to Kuno, Madhya Pradesh planned</li>
+      <li><strong>Wetlands:</strong> 80 Ramsar Sites in India (largest in Asia) — wetland conservation under Ramsar Convention</li>
+      <li><strong>Cheetah Reintroduction (2022):</strong> African cheetahs brought to Kuno National Park, MP — first inter-continental predator translocation</li>
+    </ul>
+  </div>
+</div>
+
+<div class="analogy reveal">
+  <span class="analogy-tag">💡 Daily Life Analogy</span>
+  <h5>Carbon Credits = Permission Slips for Pollution</h5>
+  <p>The government gives each factory in a city a "pollution allowance card" — say, 100 units of CO₂ per year. If a factory emits only 70, it has 30 spare units. A dirtier factory needs 120 units. The dirty factory can buy the 30 spare units from the clean factory. Net pollution stays within the city's total cap, but the allocation happens efficiently through the market. That's the Carbon Credit / Cap-and-Trade system. India's CDM projects earned billions of dollars in carbon credits under the Kyoto Protocol.</p>
+  <div class="ex-row">
+    <div class="ex-item"><strong>Carbon Market</strong><span>India sold carbon credits worth $1 billion+ under CDM — renewable energy and efficiency projects generated these credits.</span></div>
+    <div class="ex-item"><strong>Carbon Border Tax</strong><span>EU's CBAM (Carbon Border Adjustment Mechanism) — like a customs duty on goods from countries without a carbon price. Affects India's steel, aluminium exports from 2026.</span></div>
+    <div class="ex-item"><strong>Net Zero 2070</strong><span>India's long-term plan: still emit, but plant enough trees and use enough technology to absorb all emissions by 2070.</span></div>
+  </div>
+</div>
+
+<div class="fbox reveal">
+  <h4>📊 India's Renewable Energy Progress</h4>
+  <div class="bar-wrap">
+    <div class="bar-row"><span class="bar-label">Solar Capacity (GW)</span><div class="bar-track"><div class="bar-fill" data-w="85" style="background:#f5a623;"><span>85 GW (2024)</span></div></div></div>
+    <div class="bar-row"><span class="bar-label">Wind Capacity (GW)</span><div class="bar-track"><div class="bar-fill" data-w="46" style="background:#43c997;"><span>46 GW (2024)</span></div></div></div>
+    <div class="bar-row"><span class="bar-label">Total Renewables (GW)</span><div class="bar-track"><div class="bar-fill" data-w="78" style="background:#4f8ef7;"><span>195 GW — 44% of capacity</span></div></div></div>
+    <div class="bar-row"><span class="bar-label">2030 Solar Target (GW)</span><div class="bar-track"><div class="bar-fill" data-w="100" style="background:#b97cf8;"><span>280 GW target</span></div></div></div>
+    <div class="bar-row"><span class="bar-label">Forest Cover (% land)</span><div class="bar-track"><div class="bar-fill" data-w="48" style="background:#43c997;"><span>24% (target: 33%)</span></div></div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ===== S5: UNION BUDGET 2024-25 ===== -->
+<div id="s5" class="stitle reveal">
+  <div class="sn gold">S5</div>
+  <h2>Union Budget 2024-25 — Complete Overview</h2>
+</div>
+
+<div class="cb gold reveal">
+  <h3>💰 Budget 2024-25 at a Glance</h3>
+  <p>Presented by Finance Minister <strong>Nirmala Sitharaman</strong> on <strong>23 July 2024</strong> (her 7th consecutive Budget — a record). The Budget's theme was <strong>"Viksit Bharat" (Developed India)</strong> with focus on employment, skilling, MSMEs, and the middle class.</p>
+  <ul>
+    <li><strong>Total Expenditure:</strong> ₹48.21 lakh crore</li>
+    <li><strong>Total Receipts (ex-borrowings):</strong> ₹32.07 lakh crore</li>
+    <li><strong>Fiscal Deficit:</strong> 4.9% of GDP (down from 5.1% in 2023-24)</li>
+    <li><strong>Capital Expenditure:</strong> ₹11.11 lakh crore (highest ever — 3.4% of GDP)</li>
+    <li><strong>GDP Growth Assumption:</strong> Nominal GDP growth of 10.5%</li>
+    <li><strong>Focus Areas:</strong> 9 priorities — Employment, Skilling, MSMEs, Agriculture, Urban Dev., Energy Security, Infrastructure, Innovation, Next Gen Reforms</li>
+  </ul>
+</div>
+
+<div class="budget-grid reveal">
+  <div class="budget-card"><div class="bc-icon">💸</div><div class="bc-num">₹48.21L Cr</div><div class="bc-label">Total Budget Size</div></div>
+  <div class="budget-card"><div class="bc-icon">🏗️</div><div class="bc-num">₹11.11L Cr</div><div class="bc-label">Capital Expenditure (Record)</div></div>
+  <div class="budget-card"><div class="bc-icon">📉</div><div class="bc-num">4.9%</div><div class="bc-label">Fiscal Deficit (% of GDP)</div></div>
+  <div class="budget-card"><div class="bc-icon">👷</div><div class="bc-num">4.1 Cr</div><div class="bc-label">Jobs to be created (internship)</div></div>
+  <div class="budget-card"><div class="bc-icon">🌾</div><div class="bc-num">₹1.52L Cr</div><div class="bc-label">Agriculture Allocation</div></div>
+  <div class="budget-card"><div class="bc-icon">🛤️</div><div class="bc-num">₹2.78L Cr</div><div class="bc-label">Railways Allocation</div></div>
+</div>
+
+<div class="fbox reveal">
+  <h4>📊 Major Budget Allocations 2024-25 (₹ lakh crore)</h4>
+  <div class="bar-wrap">
+    <div class="bar-row"><span class="bar-label">Defence</span><div class="bar-track"><div class="bar-fill" data-w="100" style="background:#e05c6e;"><span>₹6.21 lakh crore (largest)</span></div></div></div>
+    <div class="bar-row"><span class="bar-label">Rural Development</span><div class="bar-track"><div class="bar-fill" data-w="63" style="background:#43c997;"><span>₹2.66 lakh crore</span></div></div></div>
+    <div class="bar-row"><span class="bar-label">Agriculture</span><div class="bar-track"><div class="bar-fill" data-w="61" style="background:#f5a623;"><span>₹1.52 lakh crore</span></div></div></div>
+    <div class="bar-row"><span class="bar-label">Education</span><div class="bar-track"><div class="bar-fill" data-w="45" style="background:#4f8ef7;"><span>₹1.25 lakh crore</span></div></div></div>
+    <div class="bar-row"><span class="bar-label">Health</span><div class="bar-track"><div class="bar-fill" data-w="38" style="background:#b97cf8;"><span>₹89,287 crore</span></div></div></div>
+    <div class="bar-row"><span class="bar-label">MGNREGA</span><div class="bar-track"><div class="bar-fill" data-w="26" style="background:#43c997;"><span>₹86,000 crore</span></div></div></div>
+    <div class="bar-row"><span class="bar-label">PM Awas Yojana</span><div class="bar-track"><div class="bar-fill" data-w="30" style="background:#f5a623;"><span>₹54,500 crore</span></div></div></div>
+  </div>
+</div>
+
+<div class="cb blue reveal">
+  <h3>🔑 9 Priority Areas of Budget 2024-25</h3>
+  <div class="g3">
+    <div style="background:var(--surf2);border:1px solid var(--bdr);border-radius:8px;padding:12px;text-align:center;"><div style="font-size:1.5rem;">💼</div><div style="font-size:13px;font-weight:700;color:var(--a1);margin:4px 0;">1. Employment & Skilling</div><div style="font-size:11px;color:var(--muted);">New schemes for first-time workers</div></div>
+    <div style="background:var(--surf2);border:1px solid var(--bdr);border-radius:8px;padding:12px;text-align:center;"><div style="font-size:1.5rem;">🏭</div><div style="font-size:13px;font-weight:700;color:var(--a2);margin:4px 0;">2. MSMEs</div><div style="font-size:11px;color:var(--muted);">Credit, technology, global market access</div></div>
+    <div style="background:var(--surf2);border:1px solid var(--bdr);border-radius:8px;padding:12px;text-align:center;"><div style="font-size:1.5rem;">🌾</div><div style="font-size:13px;font-weight:700;color:var(--a3);margin:4px 0;">3. Agriculture</div><div style="font-size:11px;color:var(--muted);">Natural farming, digital agriculture</div></div>
+    <div style="background:var(--surf2);border:1px solid var(--bdr);border-radius:8px;padding:12px;text-align:center;"><div style="font-size:1.5rem;">🏙️</div><div style="font-size:13px;font-weight:700;color:var(--a4);margin:4px 0;">4. Urban Development</div><div style="font-size:11px;color:var(--muted);">Housing, transit, street vendors</div></div>
+    <div style="background:var(--surf2);border:1px solid var(--bdr);border-radius:8px;padding:12px;text-align:center;"><div style="font-size:1.5rem;">⚡</div><div style="font-size:13px;font-weight:700;color:var(--a5);margin:4px 0;">5. Energy Security</div><div style="font-size:11px;color:var(--muted);">Nuclear, solar, green hydrogen</div></div>
+    <div style="background:var(--surf2);border:1px solid var(--bdr);border-radius:8px;padding:12px;text-align:center;"><div style="font-size:1.5rem;">🛤️</div><div style="font-size:13px;font-weight:700;color:var(--a1);margin:4px 0;">6. Infrastructure</div><div style="font-size:11px;color:var(--muted);">Railways, roads, ports</div></div>
+    <div style="background:var(--surf2);border:1px solid var(--bdr);border-radius:8px;padding:12px;text-align:center;"><div style="font-size:1.5rem;">🔬</div><div style="font-size:13px;font-weight:700;color:var(--a2);margin:4px 0;">7. Innovation & R&D</div><div style="font-size:11px;color:var(--muted);">Anusandhan National Research Fund</div></div>
+    <div style="background:var(--surf2);border:1px solid var(--bdr);border-radius:8px;padding:12px;text-align:center;"><div style="font-size:1.5rem;">🤝</div><div style="font-size:13px;font-weight:700;color:var(--a3);margin:4px 0;">8. Next Gen Reforms</div><div style="font-size:11px;color:var(--muted);">Land, labour, capital, entrepreneur</div></div>
+    <div style="background:var(--surf2);border:1px solid var(--bdr);border-radius:8px;padding:12px;text-align:center;"><div style="font-size:1.5rem;">👨‍👩‍👧‍👦</div><div style="font-size:13px;font-weight:700;color:var(--a4);margin:4px 0;">9. Inclusive Growth</div><div style="font-size:11px;color:var(--muted);">Women, youth, tribals, farmers</div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ===== S6: BUDGET KEY SCHEMES ===== -->
+<div id="s6" class="stitle reveal">
+  <div class="sn red">S6</div>
+  <h2>Budget 2024-25 — Key Schemes &amp; Announcements</h2>
+</div>
+
+<div class="cb green reveal">
+  <h3>💼 Employment &amp; Skilling — Flagship Schemes</h3>
+  <div class="tab-bar">
+    <div class="rtab active" onclick="showRtab('b1')">Employment Schemes</div>
+    <div class="rtab" onclick="showRtab('b2')">Tax Changes</div>
+    <div class="rtab" onclick="showRtab('b3')">Agriculture</div>
+    <div class="rtab" onclick="showRtab('b4')">Infrastructure</div>
+    <div class="rtab" onclick="showRtab('b5')">Green/Energy</div>
+  </div>
+
+  <div id="rt-b1" class="rtab-panel show">
+    <ul>
+      <li>🔷 <strong>PM Package — 5 Employment Schemes (₹2 lakh crore, 4.1 crore youth)</strong></li>
+      <li><strong>Scheme A (EPFO-based):</strong> One-month wage (up to ₹15,000) for first-time formal sector employees — benefiting 2.1 crore workers</li>
+      <li><strong>Scheme B (Job Creation in Mfg):</strong> Employer incentive — 2 years of EPFO contribution for new hires in manufacturing</li>
+      <li><strong>Scheme C (Employer Support):</strong> Reimburse employer EPFO contribution for all new hires earning up to ₹1 lakh/month — for 2 years</li>
+      <li><strong>PM Internship Scheme:</strong> 1 crore internships in 500 top companies over 5 years; ₹5,000/month stipend + ₹6,000 one-time grant</li>
+      <li><strong>Skilling Programme:</strong> 20 lakh youth to be skilled over 5 years; upgrade 1,000 ITIs; new Skill India Centres</li>
+      <li><strong>Education Loans:</strong> ₹10 lakh loans for domestic higher education in non-covered institutions — 3% interest subvention</li>
+    </ul>
+  </div>
+  <div id="rt-b2" class="rtab-panel">
+    <ul>
+      <li>💰 <strong>New Income Tax Regime — Revised Slabs (2024-25):</strong></li>
+      <li>₹0–3 lakh: Nil | ₹3–7 lakh: 5% | ₹7–10 lakh: 10% | ₹10–12 lakh: 15% | ₹12–15 lakh: 20% | Above ₹15 lakh: 30%</li>
+      <li><strong>Standard Deduction raised:</strong> From ₹50,000 to ₹75,000 for salaried in new regime</li>
+      <li><strong>Family pension deduction:</strong> Enhanced from ₹15,000 to ₹25,000</li>
+      <li><strong>LTCG (Long Term Capital Gains) Tax:</strong> Raised from 10% to 12.5% on equity</li>
+      <li><strong>STCG (Short Term Capital Gains):</strong> Raised from 15% to 20%</li>
+      <li><strong>Angel Tax abolished</strong> — huge relief for startup ecosystem</li>
+      <li><strong>Securities Transaction Tax (STT)</strong> on F&O raised to 0.02% (futures) and 0.1% (options)</li>
+      <li>Custom duties <strong>reduced on gold, silver</strong> from 15% to 6% — to check smuggling</li>
+      <li>Custom duty <strong>reduced on mobile phones, chargers</strong> — support Apple, Samsung manufacturing in India</li>
+    </ul>
+  </div>
+  <div id="rt-b3" class="rtab-panel">
+    <ul>
+      <li>🌾 <strong>Agriculture — ₹1.52 lakh crore allocation</strong></li>
+      <li><strong>Natural Farming:</strong> 1 crore farmers to be transitioned to natural farming in 2 years; certification and branding support</li>
+      <li><strong>Digital Agriculture Mission:</strong> Digital public infrastructure for agriculture — farmer registry, crop survey, agristack</li>
+      <li><strong>Vegetable Clusters:</strong> Promote vegetable production clusters near major cities</li>
+      <li><strong>Pulses & Oilseeds:</strong> Self-sufficiency mission — reduce import dependence</li>
+      <li><strong>Shrimp Production & Export:</strong> NABARD financing for shrimp farming</li>
+      <li><strong>PM Fasal Bima Yojana:</strong> Enhanced coverage</li>
+      <li><strong>KCC (Kisan Credit Card):</strong> Extended to fishermen and dairy farmers</li>
+    </ul>
+  </div>
+  <div id="rt-b4" class="rtab-panel">
+    <ul>
+      <li>🏗️ <strong>Infrastructure — ₹11.11 lakh crore Capital Expenditure</strong></li>
+      <li><strong>Railways:</strong> ₹2.78 lakh crore — 3 economic railway corridors (energy, mineral, port connectivity); Vande Bharat, Amrit Bharat trains</li>
+      <li><strong>Roads & Highways:</strong> Ambitious National Highway expansion; 12 industrial parks under NIP</li>
+      <li><strong>PM Awas Yojana Urban 2.0:</strong> ₹10 lakh crore for housing 1 crore urban poor families</li>
+      <li><strong>Smart Cities:</strong> 100 cities upgraded under Smart Cities Mission Phase 2</li>
+      <li><strong>PMGSY Phase 4:</strong> 25,000 km rural road expansion to connect 25,000 new habitations</li>
+      <li><strong>States' Capital Expenditure Support:</strong> ₹1.5 lakh crore interest-free loans to states for capital spending</li>
+    </ul>
+  </div>
+  <div id="rt-b5" class="rtab-panel">
+    <ul>
+      <li>⚡ <strong>Energy Security &amp; Green Initiatives</strong></li>
+      <li><strong>PM Surya Ghar Muft Bijli Yojana:</strong> ₹75,000 crore scheme — 1 crore households get rooftop solar, 300 free units/month</li>
+      <li><strong>Nuclear Energy:</strong> Private sector participation in small modular nuclear reactors; ₹20,000 crore for nuclear energy development</li>
+      <li><strong>Green Hydrogen Mission:</strong> ₹600 crore allocation; strategic partnership with global players</li>
+      <li><strong>Pumped Storage Projects:</strong> Policy for pumped storage hydro — grid-scale battery alternative</li>
+      <li><strong>Advanced Ultra-Supercritical Thermal Plants:</strong> 800 MW prototype funded</li>
+      <li><strong>Critical Minerals Mission:</strong> Domestic production and recycling of critical minerals (lithium, cobalt, nickel) for batteries and EVs</li>
+      <li><strong>Blue Economy 2.0:</strong> Restoration of coral reefs, mangroves; deep ocean mission</li>
+    </ul>
+  </div>
+</div>
+
+<div class="collapsible reveal" id="coll-budget">
+  <div class="coll-header" onclick="toggleColl('budget')">
+    <h4>📋 More Budget 2024-25 Highlights — MSMEs, States, Social Sector — Expand</h4>
+    <span class="coll-arrow">▼</span>
+  </div>
+  <div class="coll-body">
+    <div class="coll-inner">
+      <div class="g2">
+        <div class="cb brn" style="margin:4px 0;">
+          <h3>🏭 MSME & Industry</h3>
+          <ul>
+            <li><strong>Credit Guarantee Scheme for MSMEs:</strong> Collateral-free up to ₹100 crore for machinery purchase in manufacturing</li>
+            <li><strong>Mudra Loan limit raised:</strong> From ₹10 lakh to ₹20 lakh (Tarun category)</li>
+            <li><strong>SIDBI branches:</strong> 24 new SIDBI branches in MSME clusters</li>
+            <li><strong>TReDS platform:</strong> Mandatory for more companies — faster MSME payment</li>
+            <li><strong>E-commerce export hubs:</strong> For artisans and MSMEs to sell globally via e-commerce</li>
+          </ul>
+        </div>
+        <div class="cb purp" style="margin:4px 0;">
+          <h3>👩 Women, Youth & Social</h3>
+          <ul>
+            <li><strong>Working Women Hostels:</strong> Promote female workforce participation</li>
+            <li><strong>Anganwadi Upgradation:</strong> Saksham Anganwadi and Poshan 2.0</li>
+            <li><strong>PM-JANMAN:</strong> Tribal welfare — ₹79,000 crore; 75 tribal districts covered</li>
+            <li><strong>Purvodaya:</strong> Development of Bihar, Jharkhand, West Bengal, Odisha, Andhra Pradesh (Eastern India focus)</li>
+            <li><strong>Andhra Pradesh Reconstruction:</strong> Special financial support for capital Amaravati</li>
+          </ul>
+        </div>
+        <div class="cb blue" style="margin:4px 0;">
+          <h3>🔬 Innovation & Technology</h3>
+          <ul>
+            <li><strong>Anusandhan National Research Fund:</strong> ₹1 lakh crore corpus — private-sector basic research financing</li>
+            <li><strong>Space Economy:</strong> ₹1,000 crore venture capital fund for space startups</li>
+            <li><strong>AI in Education:</strong> Setting up centres of excellence in AI</li>
+            <li><strong>Semiconductor Mission:</strong> 3 semiconductor plants approved — India to become chip manufacturer</li>
+          </ul>
+        </div>
+        <div class="cb red" style="margin:4px 0;">
+          <h3>📌 Fiscal Consolidation</h3>
+          <ul>
+            <li><strong>Fiscal Deficit:</strong> 4.9% of GDP (2024-25) → target 4.5% (2025-26) → 3% eventually</li>
+            <li><strong>Debt to GDP:</strong> 56.8% — on declining path</li>
+            <li><strong>Revenue Deficit:</strong> 1.8% of GDP</li>
+            <li><strong>Tax Revenue growth:</strong> 11.7% expected — GST collections surged to ₹2 lakh crore/month record</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ===== S7: MASTER REVISION CHECKLIST ===== -->
+<div id="s7" class="stitle reveal">
+  <div class="sn green">S7</div>
+  <h2>Master Revision Checklist — All 3 Parts</h2>
+</div>
+
+<div class="cb gold reveal">
+  <h3>✅ Part 3 — Sustainable Development &amp; Budget</h3>
+  <ul class="checklist">
+    <li onclick="toggleCheck(this)"><span class="check-box"></span>Brundtland Commission (1987) — "meets needs of present without compromising future"</li>
+    <li onclick="toggleCheck(this)"><span class="check-box"></span>Three pillars: Economic Growth + Social Equity + Environmental Protection</li>
+    <li onclick="toggleCheck(this)"><span class="check-box"></span>17 SDGs adopted by UN in 2015, to be achieved by 2030</li>
+    <li onclick="toggleCheck(this)"><span class="check-box"></span>UNFCCC established at Rio Earth Summit 1992</li>
+    <li onclick="toggleCheck(this)"><span class="check-box"></span>Kyoto Protocol 1997 — binding targets ONLY for Annex-1 (developed) countries</li>
+    <li onclick="toggleCheck(this)"><span class="check-box"></span>CDM = Clean Development Mechanism — carbon credits earned in developing nations</li>
+    <li onclick="toggleCheck(this)"><span class="check-box"></span>Paris Agreement 2015 — 1.5°C goal, NDCs, universal</li>
+    <li onclick="toggleCheck(this)"><span class="check-box"></span>India's NDC: 45% reduction in emission intensity by 2030; Net Zero by 2070</li>
+    <li onclick="toggleCheck(this)"><span class="check-box"></span>India solar capacity: 85 GW (3rd globally); Renewable target: 500 GW by 2030</li>
+    <li onclick="toggleCheck(this)"><span class="check-box"></span>NGT (National Green Tribunal) — specialised fast-track environmental court (2010)</li>
+    <li onclick="toggleCheck(this)"><span class="check-box"></span>Budget 2024-25: FM Nirmala Sitharaman, presented 23 July 2024</li>
+    <li onclick="toggleCheck(this)"><span class="check-box"></span>Capex ₹11.11 lakh crore (record), Fiscal Deficit 4.9% of GDP</li>
+    <li onclick="toggleCheck(this)"><span class="check-box"></span>PM Internship Scheme: 1 crore internships, ₹5,000/month stipend</li>
+    <li onclick="toggleCheck(this)"><span class="check-box"></span>Angel Tax abolished — major boost to startup ecosystem</li>
+    <li onclick="toggleCheck(this)"><span class="check-box"></span>New Tax Regime: Standard deduction raised to ₹75,000</li>
+    <li onclick="toggleCheck(this)"><span class="check-box"></span>Natural Farming: 1 crore farmers to be transitioned in 2 years</li>
+  </ul>
+</div>
+
+<div class="divider"></div>
+
+<!-- ===== S8: QUIZ ===== -->
+<div id="s8" class="stitle reveal">
+  <div class="sn gold">SQ</div>
+  <h2>Final Self-Test Quiz — Part 3</h2>
+</div>
+
+<div class="quiz-wrap reveal">
+  <div class="quiz-q">
+    <p>1. The Brundtland Commission's definition of Sustainable Development appeared in which landmark report?</p>
+    <div class="quiz-opts">
+      <label><input type="radio" name="q1" value="a"> A) Agenda 21</label>
+      <label><input type="radio" name="q1" value="b"> B) Our Common Future (1987)</label>
+      <label><input type="radio" name="q1" value="c"> C) The Earth Charter (2000)</label>
+      <label><input type="radio" name="q1" value="d"> D) Stockholm Declaration (1972)</label>
+    </div>
+    <div class="quiz-feedback" id="qf1"></div>
+  </div>
+
+  <div class="quiz-q">
+    <p>2. How many Sustainable Development Goals (SDGs) did the UN adopt in 2015, to be achieved by 2030?</p>
+    <div class="quiz-opts">
+      <label><input type="radio" name="q2" value="a"> A) 8 (Millennium Development Goals)</label>
+      <label><input type="radio" name="q2" value="b"> B) 12</label>
+      <label><input type="radio" name="q2" value="c"> C) 17</label>
+      <label><input type="radio" name="q2" value="d"> D) 20</label>
+    </div>
+    <div class="quiz-feedback" id="qf2"></div>
+  </div>
+
+  <div class="quiz-q">
+    <p>3. Under the Kyoto Protocol (1997), which type of countries had legally binding emission reduction targets?</p>
+    <div class="quiz-opts">
+      <label><input type="radio" name="q3" value="a"> A) All countries equally</label>
+      <label><input type="radio" name="q3" value="b"> B) Only developing countries (Annex-2)</label>
+      <label><input type="radio" name="q3" value="c"> C) Only developed (Annex-1) countries</label>
+      <label><input type="radio" name="q3" value="d"> D) G20 member nations only</label>
+    </div>
+    <div class="quiz-feedback" id="qf3"></div>
+  </div>
+
+  <div class="quiz-q">
+    <p>4. India's updated NDC (2022) targets Net Zero emissions by which year?</p>
+    <div class="quiz-opts">
+      <label><input type="radio" name="q4" value="a"> A) 2050</label>
+      <label><input type="radio" name="q4" value="b"> B) 2060</label>
+      <label><input type="radio" name="q4" value="c"> C) 2070</label>
+      <label><input type="radio" name="q4" value="d"> D) 2080</label>
+    </div>
+    <div class="quiz-feedback" id="qf4"></div>
+  </div>
+
+  <div class="quiz-q">
+    <p>5. The Union Budget 2024-25 was presented by Finance Minister Nirmala Sitharaman on:</p>
+    <div class="quiz-opts">
+      <label><input type="radio" name="q5" value="a"> A) 1 February 2024</label>
+      <label><input type="radio" name="q5" value="b"> B) 23 July 2024</label>
+      <label><input type="radio" name="q5" value="c"> C) 15 August 2024</label>
+      <label><input type="radio" name="q5" value="d"> D) 26 January 2024</label>
+    </div>
+    <div class="quiz-feedback" id="qf5"></div>
+  </div>
+
+  <div class="quiz-q">
+    <p>6. What was the Capital Expenditure allocation in the Union Budget 2024-25 (record high)?</p>
+    <div class="quiz-opts">
+      <label><input type="radio" name="q6" value="a"> A) ₹7.5 lakh crore</label>
+      <label><input type="radio" name="q6" value="b"> B) ₹9.5 lakh crore</label>
+      <label><input type="radio" name="q6" value="c"> C) ₹11.11 lakh crore</label>
+      <label><input type="radio" name="q6" value="d"> D) ₹15 lakh crore</label>
+    </div>
+    <div class="quiz-feedback" id="qf6"></div>
+  </div>
+
+  <div class="quiz-q">
+    <p>7. The PM Internship Scheme announced in Budget 2024-25 aims to provide internships to how many youth in top 500 companies?</p>
+    <div class="quiz-opts">
+      <label><input type="radio" name="q7" value="a"> A) 10 lakh over 5 years</label>
+      <label><input type="radio" name="q7" value="b"> B) 50 lakh over 5 years</label>
+      <label><input type="radio" name="q7" value="c"> C) 1 crore over 5 years</label>
+      <label><input type="radio" name="q7" value="d"> D) 5 crore over 5 years</label>
+    </div>
+    <div class="quiz-feedback" id="qf7"></div>
+  </div>
+
+  <div class="quiz-q">
+    <p>8. Which tax was abolished in Budget 2024-25, giving a major boost to Indian startups?</p>
+    <div class="quiz-opts">
+      <label><input type="radio" name="q8" value="a"> A) Dividend Distribution Tax</label>
+      <label><input type="radio" name="q8" value="b"> B) Securities Transaction Tax</label>
+      <label><input type="radio" name="q8" value="c"> C) Angel Tax</label>
+      <label><input type="radio" name="q8" value="d"> D) Wealth Tax</label>
+    </div>
+    <div class="quiz-feedback" id="qf8"></div>
+  </div>
+
+  <button class="quiz-btn" onclick="submitQuiz()">📝 Submit Final Answers</button>
+  <div class="quiz-score" id="quiz-score"></div>
+</div>
+
+<div class="hbox reveal" style="margin-top:24px;">
+  <p><strong>🎉 Series Complete!</strong> You have covered all 3 Parts: Indian Economy & Planning · Economic Reforms & Globalisation · Sustainable Development & Budget 2024-25. Review the checklists, retake the quizzes, and you're exam-ready!</p>
+</div>
+
+<div class="footer">
+  <p>📗 <strong>Economic &amp; Sustainable Development — Part 3 of 3 (FINAL)</strong></p>
+  <p style="margin-top:6px;">Sources: NCERT Economics Class 11 &amp; 12 · UNFCCC · Ministry of Finance (Budget 2024-25) · MoEFCC India · IRENA 2024 · UNDP SDG Report 2023 · IQAir 2023 · World Bank</p>
+  <p style="margin-top:10px;">⬅️ Part 1: Indian Economy &amp; Planning &nbsp;|&nbsp; ⬅️ Part 2: Economic Reforms &amp; Globalisation</p>
+</div>
+</div><!-- /main -->
+
+<script>
+window.addEventListener('scroll',()=>{
+  const s=document.documentElement;
+  document.getElementById('progress-bar').style.width=(s.scrollTop/(s.scrollHeight-s.clientHeight))*100+'%';
+  updateNavDots();
+});
+const sections=['s1','s2','s3','s4','s5','s6','s7','s8'];
+function updateNavDots(){
+  const dots=document.querySelectorAll('.nav-dot');
+  sections.forEach((id,i)=>{
+    const el=document.getElementById(id);if(!el)return;
+    const r=el.getBoundingClientRect();
+    dots[i].classList.toggle('active',r.top<=200&&r.bottom>0);
+  });
+}
+function jumpTo(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'});}
+
+(function(){
+  const c=document.getElementById('hdr-particles');
+  const colors=['#43c997','#4f8ef7','#f5a623','#e05c6e','#b97cf8'];
+  for(let i=0;i<18;i++){
+    const d=document.createElement('div');d.className='particle';
+    const sz=Math.random()*60+20;
+    d.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;background:${colors[i%5]};animation-duration:${Math.random()*6+5}s;animation-delay:${Math.random()*4}s;`;
+    c.appendChild(d);
+  }
+})();
+
+const revObs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');});},{threshold:0.08});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>revObs.observe(el));
+
+const barObs=new IntersectionObserver(e=>{
+  e.forEach(x=>{if(x.isIntersecting)x.target.querySelectorAll('.bar-fill').forEach(b=>{b.style.width=b.dataset.w+'%';});});
+},{threshold:0.2});
+document.querySelectorAll('.bar-wrap').forEach(el=>barObs.observe(el));
+
+function toggleColl(id){document.getElementById('coll-'+id).classList.toggle('open');}
+
+function toggleStage(n){
+  document.querySelectorAll('.stage-detail-panel').forEach(p=>{
+    if(p.id==='stage-detail-'+n){const open=p.style.display==='block';p.style.display=open?'none':'block';}
+    else p.style.display='none';
+  });
+}
+
+function showRtab(id){
+  const bar=event.currentTarget.closest('.cb');
+  bar.querySelectorAll('.rtab').forEach(t=>t.classList.remove('active'));
+  bar.querySelectorAll('.rtab-panel').forEach(p=>p.classList.remove('show'));
+  event.currentTarget.classList.add('active');
+  document.getElementById('rt-'+id).classList.add('show');
+}
+
+function toggleCheck(li){li.classList.toggle('checked');}
+
+const answers={q1:'b',q2:'c',q3:'c',q4:'c',q5:'b',q6:'c',q7:'c',q8:'c'};
+const explanations={
+  q1:'The Brundtland Commission\'s definition appeared in "Our Common Future" (1987), the report by the World Commission on Environment and Development (WCED) chaired by Gro Harlem Brundtland.',
+  q2:'The UN adopted 17 Sustainable Development Goals (SDGs) in September 2015 at the UN Sustainable Development Summit, replacing the 8 Millennium Development Goals (MDGs). Target year: 2030.',
+  q3:'The Kyoto Protocol imposed legally binding emission reduction targets ONLY on Annex-1 (developed) countries — USA, EU, Japan, etc. Developing countries like India and China had NO binding targets, which is why the US refused to ratify.',
+  q4:'India\'s updated NDC (submitted August 2022) targets Net Zero emissions by 2070 — later than China\'s 2060 and the EU\'s 2050, reflecting India\'s development needs and historical low emissions.',
+  q5:'Finance Minister Nirmala Sitharaman presented the Union Budget 2024-25 on 23 July 2024 — her 7th consecutive budget, a record. It was a full budget (not interim) as elections had concluded.',
+  q6:'Capital Expenditure was set at ₹11.11 lakh crore in Budget 2024-25 — a record high, representing 3.4% of GDP. This is the largest ever capex allocation, focused on infrastructure and productive assets.',
+  q7:'The PM Internship Scheme aims to provide 1 crore internships over 5 years in the top 500 companies. Interns receive ₹5,000/month stipend + ₹6,000 one-time grant. Companies fund 90% of stipend from CSR funds.',
+  q8:'Angel Tax was abolished in Budget 2024-25. Angel Tax was a provision under Section 56(2)(viib) of the Income Tax Act that taxed startup fundraising from investors as "income from other sources" if valuation exceeded fair market value — it had been a major burden on Indian startups.'
+};
+
+function submitQuiz(){
+  let score=0;
+  Object.keys(answers).forEach((q,i)=>{
+    const n=i+1;
+    const sel=document.querySelector(`input[name="${q}"]:checked`);
+    const fb=document.getElementById('qf'+n);
+    fb.style.display='block';
+    if(sel&&sel.value===answers[q]){score++;fb.className='quiz-feedback correct';fb.textContent='✅ Correct! '+explanations[q];}
+    else{fb.className='quiz-feedback wrong';fb.textContent='❌ Incorrect. '+explanations[q];}
+  });
+  const emojis=['📖 Keep reviewing!','📖 Keep going!','💪 Getting stronger!','👍 Good effort!','🎯 Almost there!','🌟 Great job!','🏆 Excellent!','🏆 Perfect!','🥇 Outstanding!'];
+  document.getElementById('quiz-score').innerHTML=`<span style="color:var(--a1)">${emojis[score]}</span><br/>You scored <strong style="color:var(--a2);font-size:1.5rem;">${score}/8</strong> on the Final Quiz`;
+}
+</script>
+</body>
+</html>

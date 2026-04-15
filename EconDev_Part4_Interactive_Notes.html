@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Economic Development — Part 4 | Rural Dev · Infrastructure · India vs Neighbours</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Barlow:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"/>
+<style>
+:root{
+  --bg:#100d1a;--surf:#161222;--surf2:#1e1830;--bdr:#2c2545;
+  --a1:#b97cf8;--a2:#43c997;--a3:#f5a623;--a4:#e05c6e;--a5:#4f8ef7;
+  --lgreen:rgba(67,201,151,.11);--lblue:rgba(79,142,247,.11);
+  --lred:rgba(224,92,110,.11);--lpurp:rgba(185,124,248,.11);
+  --lyel:rgba(245,166,35,.11);--lbrn:rgba(180,130,80,.11);
+  --text:#e8eaf6;--muted:#8878b0;
+  --mono:'JetBrains Mono',monospace;
+  --shadow:0 4px 20px rgba(0,0,0,.4);
+  --shadow-lg:0 8px 40px rgba(0,0,0,.55);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden;}
+#progress-bar{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3));z-index:9999;transition:width .1s linear;}
+#side-nav{position:fixed;right:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:999;}
+.nav-dot{width:10px;height:10px;border-radius:50%;background:var(--bdr);border:2px solid var(--bdr);cursor:pointer;transition:.3s;position:relative;}
+.nav-dot:hover,.nav-dot.active{background:var(--a1);border-color:var(--a1);transform:scale(1.3);}
+.nav-dot::after{content:attr(data-label);position:absolute;right:18px;top:50%;transform:translateY(-50%);background:var(--surf2);color:var(--text);font-size:11px;padding:3px 8px;border-radius:4px;white-space:nowrap;opacity:0;pointer-events:none;transition:.2s;border:1px solid var(--bdr);}
+.nav-dot:hover::after{opacity:1;}
+
+/* HEADER */
+.hdr{position:relative;overflow:hidden;background:linear-gradient(135deg,#0d0918 0%,#150d2a 50%,#0c1118 100%);padding:70px 40px 50px;text-align:center;border-bottom:1px solid var(--bdr);}
+.hdr-particles{position:absolute;inset:0;pointer-events:none;}
+.particle{position:absolute;border-radius:50%;opacity:.18;animation:float linear infinite;}
+@keyframes float{0%{transform:translateY(0) scale(1);}50%{transform:translateY(-30px) scale(1.1);}100%{transform:translateY(0) scale(1);}}
+.hdr-badge{display:inline-block;background:rgba(185,124,248,.15);border:1px solid rgba(185,124,248,.4);color:var(--a1);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:5px 16px;border-radius:20px;margin-bottom:18px;}
+.hdr h1{font-family:'Crimson Pro',serif;font-size:clamp(2rem,5vw,3.4rem);font-weight:700;color:#fff;line-height:1.2;margin-bottom:12px;}
+.hdr h1 span{background:linear-gradient(135deg,var(--a1),var(--a2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hdr-sub{font-size:14px;color:var(--muted);max-width:650px;margin:0 auto 20px;}
+.hdr-meta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+.hdr-chip{background:rgba(255,255,255,.05);border:1px solid var(--bdr);border-radius:6px;padding:5px 12px;font-size:12px;color:var(--muted);}
+
+/* TOC */
+.toc{background:var(--surf);border-bottom:1px solid var(--bdr);padding:20px 40px;}
+.toc-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin-bottom:12px;}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;}
+.toc-link{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:6px;text-decoration:none;color:var(--text);font-size:13px;border:1px solid var(--bdr);background:var(--surf2);transition:.2s;}
+.toc-link:hover{border-color:var(--a1);color:var(--a1);transform:translateX(3px);}
+.toc-link .sn-sm{font-size:10px;background:var(--a1);color:#100d1a;padding:1px 6px;border-radius:3px;font-weight:700;}
+
+/* MAIN */
+.main{max-width:960px;margin:0 auto;padding:40px 24px 80px;}
+
+/* SECTION TITLE */
+.stitle{display:flex;align-items:center;gap:14px;margin:48px 0 22px;}
+.sn{min-width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;font-family:var(--mono);}
+.sn.purp{background:rgba(185,124,248,.2);color:var(--a1);border:2px solid rgba(185,124,248,.4);}
+.sn.green{background:rgba(67,201,151,.2);color:var(--a2);border:2px solid rgba(67,201,151,.4);}
+.sn.gold{background:rgba(245,166,35,.2);color:var(--a3);border:2px solid rgba(245,166,35,.4);}
+.sn.red{background:rgba(224,92,110,.2);color:var(--a4);border:2px solid rgba(224,92,110,.4);}
+.sn.blue{background:rgba(79,142,247,.2);color:var(--a5);border:2px solid rgba(79,142,247,.4);}
+.stitle h2{font-family:'Crimson Pro',serif;font-size:1.9rem;font-weight:700;color:#fff;}
+
+/* CONCEPT BOXES */
+.cb{border-radius:12px;padding:18px 22px;margin:12px 0;border:1px solid var(--bdr);}
+.cb.blue{background:var(--lblue);border-color:rgba(79,142,247,.3);}
+.cb.green{background:var(--lgreen);border-color:rgba(67,201,151,.3);}
+.cb.red{background:var(--lred);border-color:rgba(224,92,110,.3);}
+.cb.gold{background:var(--lyel);border-color:rgba(245,166,35,.3);}
+.cb.purp{background:var(--lpurp);border-color:rgba(185,124,248,.3);}
+.cb.brn{background:var(--lbrn);border-color:rgba(180,130,80,.3);}
+.cb h3{font-family:'Crimson Pro',serif;font-size:1.18rem;font-weight:700;margin-bottom:8px;}
+.cb.blue h3{color:var(--a5);}
+.cb.green h3{color:var(--a2);}
+.cb.gold h3{color:var(--a3);}
+.cb.red h3{color:var(--a4);}
+.cb.purp h3{color:var(--a1);}
+.cb.brn h3{color:#d4a55e;}
+.cb p{font-size:14px;color:#cdd3e8;line-height:1.7;}
+.cb ul{margin:8px 0 0 18px;}
+.cb ul li{font-size:14px;color:#cdd3e8;margin-bottom:5px;line-height:1.6;}
+.cb ul li strong{color:var(--text);}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+@media(max-width:700px){.g2,.g3{grid-template-columns:1fr;}}
+
+/* ANALOGY */
+.analogy{background:linear-gradient(135deg,#fffbea,#fff3cd);border:1.5px solid #f5c518;border-radius:10px;padding:14px 18px;margin:10px 0 16px;box-shadow:0 3px 12px rgba(245,197,24,.15);transition:transform .2s,box-shadow .2s;}
+.analogy:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(245,197,24,.22);}
+.analogy-tag{display:inline-flex;align-items:center;gap:5px;background:#f5c518;color:#3a2800;font-size:10.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:3px 9px;border-radius:3px;margin-bottom:8px;}
+.analogy h5{font-size:13.5px;font-weight:700;color:#7a4f00;margin-bottom:6px;}
+.analogy p{font-size:13.5px;color:#5a3c00;line-height:1.65;}
+.analogy .ex-row{display:flex;gap:12px;margin-top:10px;flex-wrap:wrap;}
+.analogy .ex-item{flex:1;min-width:155px;background:rgba(255,255,255,.8);border-radius:6px;padding:8px 12px;border:1px solid #f0d060;}
+.analogy .ex-item strong{display:block;color:#7a4f00;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;font-weight:700;}
+.analogy .ex-item span{font-size:13px;color:#5a3c00;line-height:1.5;}
+
+/* FLOWBOX */
+.fbox{background:var(--surf);border:1px solid var(--bdr);border-radius:12px;padding:18px;margin:14px 0;overflow-x:auto;}
+.fbox h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-bottom:14px;}
+
+/* BAR CHARTS */
+.bar-wrap{margin:12px 0;}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:9px;}
+.bar-label{font-size:12px;color:var(--muted);min-width:170px;text-align:right;}
+.bar-track{flex:1;height:22px;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden;}
+.bar-fill{height:100%;width:0%;border-radius:4px;transition:width 1.2s cubic-bezier(.4,0,.2,1);display:flex;align-items:center;padding-left:8px;}
+.bar-fill span{font-size:11px;color:rgba(255,255,255,.9);font-weight:700;white-space:nowrap;}
+
+/* COLLAPSIBLE */
+.collapsible{background:var(--surf);border:1px solid var(--bdr);border-radius:10px;margin:10px 0;overflow:hidden;}
+.coll-header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;cursor:pointer;user-select:none;transition:.2s;}
+.coll-header:hover{background:var(--surf2);}
+.coll-header h4{font-size:15px;font-weight:600;color:var(--text);}
+.coll-arrow{font-size:12px;color:var(--muted);transition:transform .3s;}
+.collapsible.open .coll-arrow{transform:rotate(180deg);}
+.coll-body{max-height:0;overflow:hidden;transition:max-height .5s ease;}
+.collapsible.open .coll-body{max-height:5000px;}
+.coll-inner{padding:4px 18px 18px;}
+
+/* STAGE CARDS */
+.stage-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:12px;margin:12px 0;}
+.stage-card{background:var(--surf2);border:1px solid var(--bdr);border-radius:10px;padding:14px 16px;cursor:pointer;transition:.25s;text-align:center;}
+.stage-card:hover,.stage-card.active{border-color:var(--a1);background:rgba(185,124,248,.1);}
+.stage-card .sc-icon{font-size:2rem;margin-bottom:6px;}
+.stage-card .sc-title{font-size:13px;font-weight:700;color:var(--text);}
+.stage-card .sc-sub{font-size:11px;color:var(--muted);margin-top:3px;}
+.stage-detail-panel{display:none;background:rgba(185,124,248,.07);border:1px solid rgba(185,124,248,.28);border-radius:10px;padding:16px 20px;margin:8px 0;animation:slideDown .3s ease;}
+@keyframes slideDown{from{opacity:0;transform:translateY(-8px);}to{opacity:1;transform:translateY(0);}}
+.stage-detail-panel p{font-size:14px;color:#cdd3e8;line-height:1.7;margin-bottom:6px;}
+.stage-detail-panel ul{margin:4px 0 4px 18px;}
+.stage-detail-panel ul li{font-size:14px;color:#cdd3e8;margin-bottom:4px;}
+.stage-detail-panel h5{color:var(--a1);font-size:14px;margin-bottom:6px;font-weight:700;}
+
+/* TABS */
+.tab-bar{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 0;}
+.rtab{padding:8px 16px;border-radius:6px;border:1px solid var(--bdr);font-size:13px;cursor:pointer;color:var(--muted);background:var(--surf);transition:.2s;}
+.rtab.active{background:var(--a1);color:#100d1a;border-color:var(--a1);font-weight:700;}
+.rtab-panel{display:none;margin-top:10px;}
+.rtab-panel.show{display:block;}
+
+/* TABLE */
+.styled-table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0;}
+.styled-table th{background:rgba(185,124,248,.15);color:var(--a1);padding:10px 14px;text-align:left;font-weight:700;border-bottom:2px solid rgba(185,124,248,.3);}
+.styled-table td{padding:9px 14px;border-bottom:1px solid rgba(255,255,255,.06);color:#cdd3e8;vertical-align:top;}
+.styled-table tr:hover td{background:rgba(255,255,255,.03);}
+.styled-table td strong{color:var(--text);}
+
+/* CHECKLIST */
+.checklist{list-style:none;margin:10px 0;}
+.checklist li{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);cursor:pointer;font-size:14px;color:#cdd3e8;transition:.2s;}
+.checklist li:hover{color:var(--text);}
+.check-box{min-width:18px;height:18px;border-radius:4px;border:2px solid var(--bdr);display:inline-flex;align-items:center;justify-content:center;transition:.2s;margin-top:2px;}
+.checklist li.checked{color:var(--muted);text-decoration:line-through;}
+.checklist li.checked .check-box{background:var(--a2);border-color:var(--a2);color:#fff;}
+.checklist li.checked .check-box::after{content:'✓';font-size:11px;font-weight:800;}
+
+/* HIGHLIGHT */
+.hbox{background:linear-gradient(135deg,rgba(185,124,248,.15),rgba(67,201,151,.08));border-left:4px solid var(--a1);border-radius:0 8px 8px 0;padding:12px 16px;margin:10px 0;}
+.hbox p{font-size:13.5px;color:#cdd3e8;}
+.hbox strong{color:var(--a1);}
+
+/* STAT CARDS */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:14px 0;}
+.stat-card{background:var(--surf2);border:1px solid var(--bdr);border-radius:10px;padding:14px;text-align:center;}
+.stat-num{font-size:1.65rem;font-weight:800;font-family:var(--mono);}
+.stat-label{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.4;}
+
+/* COUNTRY COMPARE CARDS */
+.country-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0;}
+.country-card{border-radius:14px;padding:18px 16px;border:2px solid;transition:.3s;}
+.country-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);}
+.country-card .flag{font-size:2.5rem;margin-bottom:8px;display:block;}
+.country-card h4{font-size:1rem;font-weight:700;margin-bottom:10px;}
+.country-card .cstat{display:flex;justify-content:space-between;font-size:12px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.07);}
+.country-card .cstat:last-child{border:none;}
+.country-card .cstat-val{font-family:var(--mono);font-weight:700;font-size:12px;}
+@media(max-width:640px){.country-grid{grid-template-columns:1fr;}}
+
+/* QUIZ */
+.quiz-wrap{background:var(--surf);border:1px solid var(--bdr);border-radius:14px;padding:24px;margin-top:16px;}
+.quiz-q{margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--bdr);}
+.quiz-q p{font-size:15px;color:var(--text);font-weight:600;margin-bottom:10px;}
+.quiz-opts label{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:6px;cursor:pointer;font-size:14px;color:#cdd3e8;border:1px solid transparent;transition:.2s;margin-bottom:6px;}
+.quiz-opts label:hover{background:var(--surf2);border-color:var(--bdr);}
+.quiz-opts input[type=radio]{accent-color:var(--a1);}
+.quiz-feedback{font-size:13px;margin-top:8px;padding:8px 12px;border-radius:6px;display:none;}
+.quiz-feedback.correct{background:rgba(67,201,151,.15);border:1px solid rgba(67,201,151,.4);color:var(--a2);}
+.quiz-feedback.wrong{background:rgba(224,92,110,.15);border:1px solid rgba(224,92,110,.4);color:var(--a4);}
+.quiz-btn{background:linear-gradient(135deg,var(--a1),var(--a2));color:#100d1a;border:none;padding:12px 32px;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;transition:.2s;margin-top:8px;}
+.quiz-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(185,124,248,.35);}
+.quiz-score{margin-top:16px;font-size:1.2rem;font-weight:700;text-align:center;}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease;}
+.reveal-left{opacity:0;transform:translateX(-28px);transition:opacity .6s ease,transform .6s ease;}
+.reveal-right{opacity:0;transform:translateX(28px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.visible,.reveal-left.visible,.reveal-right.visible{opacity:1;transform:none;}
+
+/* FOOTER */
+.footer{text-align:center;padding:30px;color:var(--muted);font-size:12px;border-top:1px solid var(--bdr);margin-top:48px;}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--bdr),transparent);margin:32px 0;}
+.tag{display:inline-block;background:rgba(185,124,248,.12);border:1px solid rgba(185,124,248,.3);border-radius:4px;padding:1px 7px;font-size:12px;font-family:var(--mono);color:var(--a1);margin:2px;}
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<nav id="side-nav">
+  <div class="nav-dot" data-label="Rural Development" onclick="jumpTo('s1')"></div>
+  <div class="nav-dot" data-label="Agri Markets & Credit" onclick="jumpTo('s2')"></div>
+  <div class="nav-dot" data-label="Infrastructure" onclick="jumpTo('s3')"></div>
+  <div class="nav-dot" data-label="Energy & Health Infra" onclick="jumpTo('s4')"></div>
+  <div class="nav-dot" data-label="India vs Neighbours" onclick="jumpTo('s5')"></div>
+  <div class="nav-dot" data-label="China vs Pakistan" onclick="jumpTo('s6')"></div>
+  <div class="nav-dot" data-label="Checklist" onclick="jumpTo('s7')"></div>
+  <div class="nav-dot" data-label="Quiz" onclick="jumpTo('s8')"></div>
+</nav>
+
+<header class="hdr">
+  <div class="hdr-particles" id="hdr-particles"></div>
+  <div class="hdr-badge">📒 NCERT Economics · Part 4 of 4 — Final</div>
+  <h1>Rural Development · Infrastructure <span>&amp; India vs Neighbours</span></h1>
+  <p class="hdr-sub">Ch. 6: Rural Development · Ch. 8: Infrastructure · Ch. 10: Comparative Development — India, China, Pakistan · NCERT Class 11 Complete</p>
+  <div class="hdr-meta">
+    <span class="hdr-chip">🌾 Rural Economy</span>
+    <span class="hdr-chip">🏦 NABARD</span>
+    <span class="hdr-chip">🛤️ Infrastructure</span>
+    <span class="hdr-chip">⚡ Energy</span>
+    <span class="hdr-chip">🇮🇳 vs 🇨🇳 vs 🇵🇰</span>
+    <span class="hdr-chip">📊 HDI Comparison</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="toc-title">📑 Table of Contents — Part 4 (Final)</div>
+  <div class="toc-grid">
+    <a class="toc-link" href="#s1"><span class="sn-sm">S1</span>Rural Development — Overview</a>
+    <a class="toc-link" href="#s2"><span class="sn-sm">S2</span>Agri Markets, Credit &amp; Land Reforms</a>
+    <a class="toc-link" href="#s3"><span class="sn-sm">S3</span>Infrastructure — Concepts &amp; Types</a>
+    <a class="toc-link" href="#s4"><span class="sn-sm">S4</span>Energy, Health &amp; Education Infrastructure</a>
+    <a class="toc-link" href="#s5"><span class="sn-sm">S5</span>Comparative Development — Overview</a>
+    <a class="toc-link" href="#s6"><span class="sn-sm">S6</span>India vs China vs Pakistan — Deep Dive</a>
+    <a class="toc-link" href="#s7"><span class="sn-sm">S7</span>Master Revision Checklist</a>
+    <a class="toc-link" href="#s8"><span class="sn-sm">SQ</span>Self-Test Quiz</a>
+  </div>
+</nav>
+
+<div class="main">
+
+<!-- ======= S1: RURAL DEVELOPMENT ======= -->
+<div id="s1" class="stitle reveal">
+  <div class="sn purp">S1</div>
+  <h2>Rural Development — Ch. 6</h2>
+</div>
+
+<div class="cb purp reveal">
+  <h3>🌾 What is Rural Development?</h3>
+  <p>Rural development means improving the <strong>standard of living of rural people</strong> through economic, social, and infrastructural improvements. India is a country where <strong>65% of the population lives in villages</strong>. Without rural development, inclusive growth is impossible.</p>
+  <ul>
+    <li><strong>Key Aspects:</strong> Agricultural development · Rural credit · Marketing of agricultural produce · Human capital (education + health) · Land reforms · Rural infrastructure</li>
+    <li><strong>Rural population (2023):</strong> ~890 million — about 65% of total</li>
+    <li><strong>Agriculture's role:</strong> ~45% of workforce, ~15% of GDP — huge productivity gap with industry/services</li>
+    <li><strong>Challenge:</strong> Low productivity, low income, disguised unemployment, seasonal unemployment</li>
+  </ul>
+</div>
+
+<div class="analogy reveal">
+  <span class="analogy-tag">💡 Daily Life Analogy</span>
+  <h5>Rural Development = Upgrading a Village Colony's Entire Ecosystem</h5>
+  <p>Imagine a village colony where residents grow vegetables but sell them at throwaway prices to middlemen at the gate. They borrow from moneylenders at 50% interest. The lane is kuccha (unpaved), the school has no teacher after 5th class, and the nearest hospital is 30 km away. Rural development is a comprehensive package — pave the lane (roads), build a cooperative market (agricultural marketing), set up a microfinance SHG (credit), add a school and ANM (human capital), and redistribute the landlord's surplus land (land reforms). Fix ALL of these together, or fixing one alone won't work.</p>
+  <div class="ex-row">
+    <div class="ex-item"><strong>Credit Access</strong><span>Like replacing the 50%-interest moneylender with a SHG loan at 7% — same farmer, hugely different income retained.</span></div>
+    <div class="ex-item"><strong>Agricultural Marketing</strong><span>Like allowing the vegetable grower to sell at Azadpur mandi directly instead of to the village middleman — higher price, same produce.</span></div>
+    <div class="ex-item"><strong>Land Reform</strong><span>Like distributing the zamindaar's extra farmland to landless labourers — they become owner-cultivators with incentive to invest.</span></div>
+  </div>
+</div>
+
+<div class="g2 reveal">
+  <div class="cb green">
+    <h3>📋 Key Rural Development Programmes</h3>
+    <ul>
+      <li><strong>MGNREGA (2005):</strong> 100 days guaranteed rural employment (covered in Part 1)</li>
+      <li><strong>PMGSY:</strong> Pradhan Mantri Gram Sadak Yojana — all-weather rural roads. 7.29 lakh km rural roads built</li>
+      <li><strong>Jal Jeevan Mission (2019):</strong> Tap water connection to every rural household — 14 crore connections so far</li>
+      <li><strong>Saubhagya Yojana:</strong> Rural household electrification — 100% villages electrified</li>
+      <li><strong>PM Awas Yojana-G:</strong> Pucca house for every rural poor family — 3 crore houses built</li>
+      <li><strong>SVAMITVA Scheme:</strong> Property rights mapping of rural inhabited land via drones — legal ownership certificates</li>
+    </ul>
+  </div>
+  <div class="cb gold">
+    <h3>📊 Rural India — Key Data</h3>
+    <ul>
+      <li>Rural poverty rate: ~11.9% (UNDP MPI 2023)</li>
+      <li>Rural literacy: 73.5% vs Urban 87.7%</li>
+      <li>Villages with pucca roads: 97%+ (post-PMGSY)</li>
+      <li>Electrified villages: 100% (2018)</li>
+      <li>Rural tap water coverage: ~75% (2024)</li>
+      <li>Rural bank branches: 40,000+ (post-JDY)</li>
+      <li>SHG members: 10 crore+ women across India</li>
+      <li>Farmer suicides: ~11,000/year (NCRB 2022)</li>
+    </ul>
+  </div>
+</div>
+
+<div class="cb red reveal">
+  <h3>🔄 Diversification of Rural Economy</h3>
+  <p>Dependence on agriculture alone makes rural income <strong>volatile and seasonal</strong>. Diversification means expanding into non-farm activities that provide stable income year-round.</p>
+  <ul>
+    <li><strong>Animal Husbandry:</strong> India — world's largest milk producer (220 million tonnes/year); 300 million livestock</li>
+    <li><strong>Fisheries:</strong> India 3rd largest fish producer globally; Blue Revolution; PM Matsya Sampada Yojana</li>
+    <li><strong>Horticulture:</strong> Fruits, vegetables, flowers — higher value than cereals; 320 million tonnes output</li>
+    <li><strong>Rural Tourism &amp; Handicrafts:</strong> Weavers (Varanasi silk, Pochampally ikat), potters, artisans — PM Vishwakarma scheme</li>
+    <li><strong>Rural Agro-processing:</strong> Value addition to farm produce — food processing industry (PMKSY)</li>
+    <li><strong>IT/BPO in Rural Areas:</strong> Common Service Centres (CSCs) — 5 lakh CSCs in villages provide digital services</li>
+  </ul>
+</div>
+
+<div class="analogy reveal">
+  <span class="analogy-tag">💡 Daily Life Analogy</span>
+  <h5>Rural Diversification = Not Putting All Rotis in One Tawa</h5>
+  <p>A farmer who only grows wheat is vulnerable — one bad monsoon and the whole year's income vanishes. A farmer who grows wheat AND keeps dairy cows AND has a son working at a CSC centre AND sells pickles through a SHG has 4 income streams. Even if the monsoon fails, the cow still gives milk and the CSC still earns. This is rural diversification — spreading income sources the way a wise investor diversifies a portfolio across stocks, gold, and FDs.</p>
+  <div class="ex-row">
+    <div class="ex-item"><strong>Dairy Income</strong><span>Like a fixed income investment — 365 days a year, the cow gives milk. Amul's cooperative model made 36 lakh farmers millionaires this way.</span></div>
+    <div class="ex-item"><strong>Horticulture</strong><span>Like switching from selling raw cotton to selling cotton kurtas — same land, 5x the income.</span></div>
+    <div class="ex-item"><strong>Agro-processing</strong><span>Tomato sold at ₹5/kg at farm vs tomato ketchup sold at ₹180/500g — value addition = rural industry.</span></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ======= S2: AGRI MARKETS & CREDIT ======= -->
+<div id="s2" class="stitle reveal">
+  <div class="sn green">S2</div>
+  <h2>Agricultural Markets, Credit &amp; Land Reforms</h2>
+</div>
+
+<div class="cb green reveal">
+  <h3>🏪 Agricultural Marketing — The Problem of Middlemen</h3>
+  <p>The biggest challenge for Indian farmers is <strong>getting fair price for their produce</strong>. The long chain of middlemen — village traders → commission agents → wholesalers → retailers — means the farmer gets only <strong>20–30% of the consumer price</strong>.</p>
+  <ul>
+    <li><strong>APMC (Agricultural Produce Market Committee):</strong> State-regulated mandis (wholesale markets) where farmers must sell — but often controlled by powerful trader cartels</li>
+    <li><strong>MSP (Minimum Support Price):</strong> Government-announced floor price for 23 crops — ensures farmers don't sell below cost</li>
+    <li><strong>eNAM (National Agriculture Market):</strong> Online trading platform linking 1,361 mandis across India — transparent price discovery</li>
+    <li><strong>FPOs (Farmer Producer Organisations):</strong> Collective bargaining — farmers pool produce to negotiate better prices</li>
+    <li><strong>Contract Farming:</strong> Pre-agreed price between farmer and company before sowing — reduces price risk</li>
+    <li><strong>Cooperative Marketing:</strong> AMUL model — farmer-owned cooperative processes and markets milk</li>
+  </ul>
+</div>
+
+<div class="analogy reveal">
+  <span class="analogy-tag">💡 Daily Life Analogy</span>
+  <h5>Agricultural Marketing Problem = Selling Handmade Jewellery at a Fraction of its Worth</h5>
+  <p>Imagine a craftsman in Varanasi makes a silk saree worth ₹5,000. He sells it to a local trader for ₹1,500 because he has no access to city markets and needs cash urgently. The trader sells it to a Delhi wholesaler for ₹3,000. The Delhi shop sells it for ₹7,000. The craftsman got 21% of the final price. eNAM and FPOs are like giving that craftsman a direct link to the Delhi shop — cutting out two middlemen and doubling his income from the same saree.</p>
+  <div class="ex-row">
+    <div class="ex-item"><strong>MSP</strong><span>Like a government rule: "No one can buy wheat from farmers below ₹2,275/quintal." Protects farmers like a minimum wage law.</span></div>
+    <div class="ex-item"><strong>eNAM</strong><span>Like OLX or IndiaMART for crops — farmer lists produce online, buyers from across India bid, best price wins. No more local trader monopoly.</span></div>
+    <div class="ex-item"><strong>FPO</strong><span>Like a Residents Welfare Association negotiating bulk electricity rates — 500 farmers together get better rates than one alone.</span></div>
+    <div class="ex-item"><strong>AMUL Model</strong><span>3 crore Gujarat farmers own the whole value chain — the cow, the processing plant, the brand. Zero middleman. Pure cooperative power.</span></div>
+  </div>
+</div>
+
+<div class="cb blue reveal">
+  <h3>🏦 Rural Credit — Institutional vs Non-Institutional</h3>
+  <div style="overflow-x:auto;">
+  <table class="styled-table">
+    <tr><th>Source</th><th>Type</th><th>Interest Rate</th><th>Coverage</th><th>Problem</th></tr>
+    <tr><td><strong>Moneylenders</strong></td><td>Non-institutional</td><td>24–60%+</td><td>Easy access</td><td>Exploitative, debt trap</td></tr>
+    <tr><td><strong>Landlords/Traders</strong></td><td>Non-institutional</td><td>Variable</td><td>Tied to land/produce</td><td>Bonded labour risk</td></tr>
+    <tr><td><strong>Commercial Banks</strong></td><td>Institutional</td><td>8–12%</td><td>Urban-biased</td><td>Collateral required</td></tr>
+    <tr><td><strong>Cooperative Banks</strong></td><td>Institutional</td><td>7–9%</td><td>Rural focused</td><td>Weak in many states</td></tr>
+    <tr><td><strong>RRBs (Regional Rural Banks)</strong></td><td>Institutional</td><td>8–10%</td><td>Rural specific</td><td>Under-capitalised</td></tr>
+    <tr><td><strong>NABARD (refinancing)</strong></td><td>Apex Institution</td><td>Refinances others</td><td>Indirect</td><td>Not direct lender</td></tr>
+    <tr><td><strong>Microfinance / SHGs</strong></td><td>Institutional</td><td>12–18%</td><td>Women-focused</td><td>Over-indebtedness risk</td></tr>
+    <tr><td><strong>KCC (Kisan Credit Card)</strong></td><td>Institutional</td><td>4–7%</td><td>7 crore+ farmers</td><td>Needs digitisation</td></tr>
+  </table>
+  </div>
+</div>
+
+<div class="cb purp reveal">
+  <h3>🏛️ NABARD — National Bank for Agriculture and Rural Development</h3>
+  <p>Established in <strong>1982</strong>, NABARD is the <strong>apex institution for agricultural and rural credit</strong> in India. It does NOT lend directly to farmers — it refinances rural banks.</p>
+  <ul>
+    <li><strong>Functions:</strong> Refinancing cooperative banks, RRBs and commercial banks for rural lending</li>
+    <li><strong>Rural Infrastructure Development Fund (RIDF):</strong> Low-cost loans to state governments for rural infrastructure</li>
+    <li><strong>SHG-Bank Linkage Programme:</strong> Connecting 14 crore SHG women to formal banking</li>
+    <li><strong>Farmer Producer Organisations:</strong> NABARD supports 10,000+ FPOs across India</li>
+    <li><strong>KCC Scheme:</strong> Kisan Credit Card — short-term crop loans at 4% interest (with interest subvention)</li>
+    <li><strong>Headquarters:</strong> Mumbai | Annual credit flow supervised: ₹20+ lakh crore</li>
+  </ul>
+</div>
+
+<div class="analogy reveal">
+  <span class="analogy-tag">💡 Daily Life Analogy</span>
+  <h5>NABARD = The Reserve Bank of Rural India</h5>
+  <p>Just as RBI doesn't give you a savings account but controls all banks that do — NABARD doesn't lend to farmers directly but controls, refinances, and supervises all rural lending institutions. If a cooperative bank in a UP district needs money to give crop loans, it goes to NABARD, not RBI. NABARD is the silent backbone of rural credit — the invisible plumbing behind every cooperative bank loan in your village.</p>
+  <div class="ex-row">
+    <div class="ex-item"><strong>Refinancing</strong><span>Like a wholesale money supplier — gives bulk funds to retail rural banks at low rates so they can lend to farmers affordably.</span></div>
+    <div class="ex-item"><strong>KCC at 4% interest</strong><span>Like a credit card with a government-subsidised interest rate — farmer borrows for seeds/fertiliser and repays after harvest.</span></div>
+    <div class="ex-item"><strong>RIDF</strong><span>Like a low-interest home loan for state governments to build rural roads, irrigation canals, and cold storages.</span></div>
+  </div>
+</div>
+
+<div class="fbox reveal">
+  <h4>🗺️ Land Reforms in India — Click Each Phase to Explore</h4>
+  <div class="stage-grid">
+    <div class="stage-card" onclick="toggleStage('LR1')"><div class="sc-icon">🏚️</div><div class="sc-title">Abolition of Zamindari</div><div class="sc-sub">1950s — Intermediaries removed</div></div>
+    <div class="stage-card" onclick="toggleStage('LR2')"><div class="sc-icon">📏</div><div class="sc-title">Land Ceiling Acts</div><div class="sc-sub">Limit on landholding size</div></div>
+    <div class="stage-card" onclick="toggleStage('LR3')"><div class="sc-icon">🤝</div><div class="sc-title">Tenancy Reforms</div><div class="sc-sub">Rights of tenant farmers</div></div>
+    <div class="stage-card" onclick="toggleStage('LR4')"><div class="sc-icon">📦</div><div class="sc-title">Land Consolidation</div><div class="sc-sub">Merging fragmented plots</div></div>
+    <div class="stage-card" onclick="toggleStage('LR5')"><div class="sc-icon">🖥️</div><div class="sc-title">Digital Land Records</div><div class="sc-sub">DILRMP — Computerisation</div></div>
+  </div>
+  <div id="stage-detail-LR1" class="stage-detail-panel">
+    <h5>Abolition of Zamindari System (1950s)</h5>
+    <p>The first and most important land reform. About <strong>20 lakh zamindars (landlords)</strong> were abolished as intermediaries between the state and farmers. Land ownership transferred directly to cultivators.</p>
+    <ul>
+      <li>Freed ~2 crore tenant farmers from feudal exploitation</li>
+      <li>UP Zamindari Abolition Act (1950) — one of the earliest and most comprehensive</li>
+      <li>Zamindars were compensated — but compensation was meagre</li>
+      <li><strong>Limitation:</strong> Zamindars "benami" transferred land to relatives, evading the law</li>
+    </ul>
+  </div>
+  <div id="stage-detail-LR2" class="stage-detail-panel">
+    <h5>Land Ceiling Acts — Limiting Maximum Landholding</h5>
+    <p>Each state set a <strong>ceiling (maximum limit)</strong> on how much agricultural land a family could own. Surplus land was to be redistributed to landless farmers.</p>
+    <ul>
+      <li>Ceiling varies by state: typically 4–18 acres depending on land quality and irrigation</li>
+      <li><strong>Target:</strong> Redistribute surplus land to landless SC/ST/OBC farmers</li>
+      <li><strong>Achievement:</strong> Only 73 lakh acres redistributed — out of expected much more</li>
+      <li><strong>Failure reasons:</strong> Loopholes — benami transactions, family partitions, exemptions for orchards/industrial use; political will missing in many states</li>
+    </ul>
+  </div>
+  <div id="stage-detail-LR3" class="stage-detail-panel">
+    <h5>Tenancy Reforms — Security for Tenant Farmers</h5>
+    <ul>
+      <li><strong>Security of tenure:</strong> Tenants cannot be evicted arbitrarily — minimum lease period guaranteed</li>
+      <li><strong>Fair rent:</strong> Rent capped at 1/4 to 1/5 of produce (earlier could be 50%+)</li>
+      <li><strong>Ownership rights:</strong> Long-term tenants given right to purchase land at set price</li>
+      <li><strong>Kerala's success:</strong> Land to the Tiller Act (1969) — most comprehensive tenancy reform in India</li>
+      <li><strong>Problem:</strong> Many states' tenancy reforms led to widespread eviction of tenants by landlords anticipating laws — reverse effect</li>
+    </ul>
+  </div>
+  <div id="stage-detail-LR4" class="stage-detail-panel">
+    <h5>Land Consolidation — Ending Fragmentation</h5>
+    <p>Indian farmland is highly <strong>fragmented</strong> — the average farmer owns 1.1 hectares split into 3–5 tiny, scattered plots. This makes mechanisation impossible and wastes time/resources moving between plots.</p>
+    <ul>
+      <li>Consolidation = merging a farmer's scattered strips into one contiguous plot of same total area</li>
+      <li><strong>Punjab and Haryana</strong> — most successful consolidation; enabled Green Revolution mechanisation</li>
+      <li>Challenge in eastern India — cultural and legal resistance to consolidation</li>
+    </ul>
+  </div>
+  <div id="stage-detail-LR5" class="stage-detail-panel">
+    <h5>Digital India Land Records Modernisation Programme (DILRMP)</h5>
+    <ul>
+      <li>Computerisation of all land records — accessible online by farmers</li>
+      <li><strong>SVAMITVA Scheme:</strong> Drone survey of rural inhabited land — provides legal property cards ("Aadhaar of land") to rural households</li>
+      <li>9 crore property cards distributed so far</li>
+      <li>Benefit: Farmers can use land records as collateral for bank loans</li>
+      <li>Reduces land disputes — 66% of civil court cases in India are land-related</li>
+    </ul>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ======= S3: INFRASTRUCTURE ======= -->
+<div id="s3" class="stitle reveal">
+  <div class="sn gold">S3</div>
+  <h2>Infrastructure — Ch. 8</h2>
+</div>
+
+<div class="cb gold reveal">
+  <h3>🏗️ What is Infrastructure?</h3>
+  <p>Infrastructure refers to the <strong>basic physical and organisational structures and facilities</strong> needed for the operation of a society or enterprise. It is the <strong>backbone of economic development</strong> — without it, no productive activity can take place efficiently.</p>
+  <ul>
+    <li><strong>Economic Infrastructure:</strong> Power, transport, communication, banking — directly supports production</li>
+    <li><strong>Social Infrastructure:</strong> Education, health, housing, water supply — supports human capital development</li>
+    <li><strong>Infrastructure as Public Good:</strong> Often non-excludable and non-rival — justifies government provision</li>
+    <li><strong>Multiplier Effect:</strong> ₹1 invested in infrastructure generates ₹2–3 of economic output (World Bank estimate)</li>
+    <li><strong>India's Infra Gap:</strong> Needs $4.5 trillion in infrastructure investment by 2030 (Asian Development Bank)</li>
+  </ul>
+</div>
+
+<div class="analogy reveal">
+  <span class="analogy-tag">💡 Daily Life Analogy</span>
+  <h5>Infrastructure = The Foundation of a Building, Not the Floors</h5>
+  <p>You can build beautiful floors (factories, hospitals, schools) only on a strong foundation (roads, power, water, internet). A shoe factory in a village with no road, no electricity, and no internet is useless — no raw material can come in, no finished goods can go out, and no orders can be placed. Infrastructure is that invisible foundation — you don't notice it when it's there, but you feel it painfully when it's absent. Every ₹1 spent on a highway generates returns for every truck, every factory, every dhaba along its route for 30 years.</p>
+  <div class="ex-row">
+    <div class="ex-item"><strong>Economic Infra</strong><span>Railway network = arteries of the economy. When a new railway line reaches a district, land prices rise, industries follow, towns emerge.</span></div>
+    <div class="ex-item"><strong>Social Infra</strong><span>A school in a village = investment in human capital for 30 years. Every graduate from that school adds to the productive workforce.</span></div>
+    <div class="ex-item"><strong>Multiplier Effect</strong><span>Building a highway creates jobs for labourers, orders for cement companies, demand for dhabas, hotels — one project, dozens of ripple effects.</span></div>
+  </div>
+</div>
+
+<div class="fbox reveal">
+  <h4>📊 Economic vs Social Infrastructure — Comparison</h4>
+  <svg viewBox="0 0 820 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:820px;">
+    <!-- Left: Economic -->
+    <rect x="20" y="20" width="370" height="240" rx="12" fill="rgba(245,166,35,0.1)" stroke="#f5a623" stroke-width="1.5"/>
+    <text x="205" y="50" text-anchor="middle" fill="#f5a623" font-size="14" font-weight="bold" font-family="Barlow,sans-serif">⚡ ECONOMIC INFRASTRUCTURE</text>
+    <text x="205" y="70" text-anchor="middle" fill="#8878b0" font-size="11" font-family="Barlow,sans-serif">Directly supports production &amp; commerce</text>
+    <!-- Boxes -->
+    <rect x="40" y="85" width="150" height="40" rx="6" fill="rgba(245,166,35,0.2)" stroke="#f5a623" stroke-width="1"/>
+    <text x="115" y="100" text-anchor="middle" fill="#f5c518" font-size="11" font-weight="bold" font-family="Barlow,sans-serif">🛤️ Transport</text>
+    <text x="115" y="116" text-anchor="middle" fill="#cdd3e8" font-size="10" font-family="Barlow,sans-serif">Roads, Rail, Ports, Air</text>
+    <rect x="210" y="85" width="155" height="40" rx="6" fill="rgba(245,166,35,0.2)" stroke="#f5a623" stroke-width="1"/>
+    <text x="287" y="100" text-anchor="middle" fill="#f5c518" font-size="11" font-weight="bold" font-family="Barlow,sans-serif">⚡ Energy</text>
+    <text x="287" y="116" text-anchor="middle" fill="#cdd3e8" font-size="10" font-family="Barlow,sans-serif">Power, Oil, Gas, Coal</text>
+    <rect x="40" y="140" width="150" height="40" rx="6" fill="rgba(245,166,35,0.2)" stroke="#f5a623" stroke-width="1"/>
+    <text x="115" y="155" text-anchor="middle" fill="#f5c518" font-size="11" font-weight="bold" font-family="Barlow,sans-serif">📡 Communication</text>
+    <text x="115" y="171" text-anchor="middle" fill="#cdd3e8" font-size="10" font-family="Barlow,sans-serif">Internet, Telecom, Post</text>
+    <rect x="210" y="140" width="155" height="40" rx="6" fill="rgba(245,166,35,0.2)" stroke="#f5a623" stroke-width="1"/>
+    <text x="287" y="155" text-anchor="middle" fill="#f5c518" font-size="11" font-weight="bold" font-family="Barlow,sans-serif">🏦 Finance</text>
+    <text x="287" y="171" text-anchor="middle" fill="#cdd3e8" font-size="10" font-family="Barlow,sans-serif">Banks, Insurance, Mkt</text>
+    <rect x="40" y="195" width="325" height="40" rx="6" fill="rgba(245,166,35,0.15)" stroke="#f5a623" stroke-width="1"/>
+    <text x="202" y="218" text-anchor="middle" fill="#cdd3e8" font-size="11" font-family="Barlow,sans-serif">💧 Irrigation · 🌊 Water Supply · 🏭 Industrial Parks</text>
+
+    <!-- Right: Social -->
+    <rect x="430" y="20" width="370" height="240" rx="12" fill="rgba(185,124,248,0.1)" stroke="#b97cf8" stroke-width="1.5"/>
+    <text x="615" y="50" text-anchor="middle" fill="#b97cf8" font-size="14" font-weight="bold" font-family="Barlow,sans-serif">🎓 SOCIAL INFRASTRUCTURE</text>
+    <text x="615" y="70" text-anchor="middle" fill="#8878b0" font-size="11" font-family="Barlow,sans-serif">Develops human capital &amp; quality of life</text>
+    <rect x="450" y="85" width="150" height="40" rx="6" fill="rgba(185,124,248,0.2)" stroke="#b97cf8" stroke-width="1"/>
+    <text x="525" y="100" text-anchor="middle" fill="#c9a0f8" font-size="11" font-weight="bold" font-family="Barlow,sans-serif">📚 Education</text>
+    <text x="525" y="116" text-anchor="middle" fill="#cdd3e8" font-size="10" font-family="Barlow,sans-serif">Schools, Colleges, ITIs</text>
+    <rect x="618" y="85" width="155" height="40" rx="6" fill="rgba(185,124,248,0.2)" stroke="#b97cf8" stroke-width="1"/>
+    <text x="695" y="100" text-anchor="middle" fill="#c9a0f8" font-size="11" font-weight="bold" font-family="Barlow,sans-serif">🏥 Health</text>
+    <text x="695" y="116" text-anchor="middle" fill="#cdd3e8" font-size="10" font-family="Barlow,sans-serif">Hospitals, PHC, AIIMS</text>
+    <rect x="450" y="140" width="150" height="40" rx="6" fill="rgba(185,124,248,0.2)" stroke="#b97cf8" stroke-width="1"/>
+    <text x="525" y="155" text-anchor="middle" fill="#c9a0f8" font-size="11" font-weight="bold" font-family="Barlow,sans-serif">🏠 Housing</text>
+    <text x="525" y="171" text-anchor="middle" fill="#cdd3e8" font-size="10" font-family="Barlow,sans-serif">PM Awas, Slum Dev.</text>
+    <rect x="618" y="140" width="155" height="40" rx="6" fill="rgba(185,124,248,0.2)" stroke="#b97cf8" stroke-width="1"/>
+    <text x="695" y="155" text-anchor="middle" fill="#c9a0f8" font-size="11" font-weight="bold" font-family="Barlow,sans-serif">💧 Sanitation</text>
+    <text x="695" y="171" text-anchor="middle" fill="#cdd3e8" font-size="10" font-family="Barlow,sans-serif">Toilets, SBM, Water</text>
+    <rect x="450" y="195" width="325" height="40" rx="6" fill="rgba(185,124,248,0.15)" stroke="#b97cf8" stroke-width="1"/>
+    <text x="612" y="218" text-anchor="middle" fill="#cdd3e8" font-size="11" font-family="Barlow,sans-serif">⚖️ Judiciary · 🏛️ Civic Amenities · 🌳 Public Parks &amp; Recreation</text>
+  </svg>
+</div>
+
+<div class="cb blue reveal">
+  <h3>🛤️ Transport Infrastructure in India</h3>
+  <div class="tab-bar">
+    <div class="rtab active" onclick="showRtab('tr1')">Roads</div>
+    <div class="rtab" onclick="showRtab('tr2')">Railways</div>
+    <div class="rtab" onclick="showRtab('tr3')">Ports & Shipping</div>
+    <div class="rtab" onclick="showRtab('tr4')">Civil Aviation</div>
+  </div>
+  <div id="rt-tr1" class="rtab-panel show">
+    <ul>
+      <li>India has the <strong>2nd largest road network</strong> in the world — 63 lakh km total</li>
+      <li><strong>National Highways:</strong> 1.46 lakh km — carry 40% of road traffic</li>
+      <li><strong>PM Gati Shakti:</strong> Multi-modal infrastructure master plan — integrates roads, rail, ports, airports on one digital platform</li>
+      <li><strong>Bharatmala Pariyojana:</strong> 34,800 km of new/upgraded NHs — ₹5.35 lakh crore project</li>
+      <li><strong>Expressways:</strong> Delhi-Mumbai Expressway (1,380 km — longest), Purvanchal, Bundelkhand</li>
+      <li><strong>PMGSY:</strong> 7.29 lakh km rural roads built; 99% villages connected</li>
+    </ul>
+  </div>
+  <div id="rt-tr2" class="rtab-panel">
+    <ul>
+      <li>Indian Railways — <strong>4th largest rail network globally</strong>; 68,000 km track</li>
+      <li>Carries <strong>2.3 crore passengers/day</strong> and 3 million tonnes of freight/day</li>
+      <li><strong>Dedicated Freight Corridors (DFC):</strong> Eastern (1,337 km) and Western (1,504 km) — freight trains at 100 kmph speed</li>
+      <li><strong>Vande Bharat Express:</strong> Semi-high speed (160 kmph) — 100+ trains running</li>
+      <li><strong>Metro Rail:</strong> 20 cities have metro; 900+ km operational; Delhi Metro — 392 km</li>
+      <li><strong>Railway Electrification:</strong> 100% broad gauge electrification achieved — reduces import of diesel</li>
+      <li><strong>Bullet Train:</strong> Mumbai-Ahmedabad (508 km) — under construction; ₹1.08 lakh crore project</li>
+    </ul>
+  </div>
+  <div id="rt-tr3" class="rtab-panel">
+    <ul>
+      <li>India has <strong>12 major ports</strong> + 200+ minor ports handling 95% of trade by volume</li>
+      <li><strong>Sagarmala Project:</strong> Port-led development — modernisation of ports, coastal shipping, fisheries</li>
+      <li><strong>JNPT (Jawaharlal Nehru Port, Navi Mumbai):</strong> Largest container port — handles 5.5 million TEUs/year</li>
+      <li><strong>Vadhavan Port (Maharashtra):</strong> Under construction — will be one of world's top 10 ports</li>
+      <li><strong>Inland Waterways:</strong> 111 national waterways declared; NW-1 (Ganga) made operational for cargo</li>
+      <li>India handles 1,400+ million tonnes cargo at major ports annually</li>
+    </ul>
+  </div>
+  <div id="rt-tr4" class="rtab-panel">
+    <ul>
+      <li>India is the <strong>3rd largest aviation market</strong> globally (by passengers)</li>
+      <li><strong>149 operational airports</strong> (2024); target 220 by 2025 under UDAN scheme</li>
+      <li><strong>UDAN (Ude Desh ka Aam Naagrik):</strong> Regional connectivity scheme — airfares capped at ₹2,500/hour for remote routes</li>
+      <li><strong>IndiGo, Air India, Akasa:</strong> Private airlines booming — 15 crore air passengers in 2023</li>
+      <li><strong>New International Airports:</strong> Noida International (Jewar), Navi Mumbai, Goa Mopa — under construction</li>
+    </ul>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ======= S4: ENERGY & SOCIAL INFRA ======= -->
+<div id="s4" class="stitle reveal">
+  <div class="sn red">S4</div>
+  <h2>Energy, Health &amp; Education Infrastructure</h2>
+</div>
+
+<div class="cb red reveal">
+  <h3>⚡ Energy Infrastructure — India's Power Situation</h3>
+  <ul>
+    <li><strong>Total Installed Capacity (2024):</strong> 442 GW — 3rd largest in the world</li>
+    <li><strong>Thermal (coal):</strong> 235 GW (53%) | <strong>Renewables:</strong> 195 GW (44%) | <strong>Nuclear:</strong> 7.5 GW (2%)</li>
+    <li><strong>Per Capita Electricity Consumption:</strong> 1,255 kWh/year (vs global average 3,100 kWh) — huge gap to bridge</li>
+    <li><strong>Peak Demand Deficit:</strong> Reduced from 12% (2012) to ~0.5% (2023) — massive improvement</li>
+    <li><strong>AT&amp;C Losses:</strong> Aggregate Technical and Commercial losses — still ~18% (target below 12%)</li>
+    <li><strong>One Nation One Grid:</strong> National Grid connecting all states — power can flow from surplus to deficit states</li>
+    <li><strong>UDAY Scheme:</strong> DISCOM (distribution company) financial rescue — ₹2 lakh crore debt restructuring</li>
+  </ul>
+</div>
+
+<div class="analogy reveal">
+  <span class="analogy-tag">💡 Daily Life Analogy</span>
+  <h5>AT&C Losses = Water Leaking from Pipes Before Reaching Your Tap</h5>
+  <p>Imagine a city water supply system pumps 100 litres of water but only 82 litres reach taps — 18 litres leak through broken pipes (technical loss) and some people illegally tap the pipes (commercial loss/theft). This is exactly what AT&C losses mean in electricity — power generated at plant but lost in transmission lines (technical) and through meter tampering/non-payment (commercial). Reducing AT&C losses from 22% to 12% would save India ₹40,000 crore per year without generating a single extra unit of power.</p>
+  <div class="ex-row">
+    <div class="ex-item"><strong>Technical Loss</strong><span>Old, poorly insulated copper wires heat up and lose power as heat — like a leaky pipe. Replace with modern XLPE cables and losses fall.</span></div>
+    <div class="ex-item"><strong>Commercial Loss</strong><span>Like a metered lane where 20% of drivers don't pay toll — theft of electricity + non-collection of dues. Smart meters fix this.</span></div>
+    <div class="ex-item"><strong>One Nation One Grid</strong><span>Like a national highway where surplus power from UP can rush to deficit Maharashtra at any time — no bottlenecks.</span></div>
+  </div>
+</div>
+
+<div class="g2 reveal">
+  <div class="cb green">
+    <h3>🏥 Health Infrastructure in India</h3>
+    <ul>
+      <li><strong>Three-Tier System:</strong> Sub-Centre → Primary Health Centre (PHC) → Community Health Centre (CHC) → District Hospital</li>
+      <li><strong>Sub-Centres:</strong> 1,75,000+ — first point of contact; run by ANM</li>
+      <li><strong>PHCs:</strong> 25,000+ — outpatient care, maternal &amp; child health</li>
+      <li><strong>AIIMS:</strong> 23 new AIIMS sanctioned (6 operational); original AIIMS Delhi world-class</li>
+      <li><strong>Doctor-population ratio:</strong> 1:834 (WHO norm: 1:1000) — improved but rural shortage severe</li>
+      <li><strong>Ayushman Bharat:</strong> Health &amp; Wellness Centres (HWCs) — 1.6 lakh PHCs upgraded to HWCs with comprehensive care</li>
+      <li><strong>Health spending:</strong> 2.2% of GDP (target 2.5% by 2025 — NHP 2017)</li>
+    </ul>
+  </div>
+  <div class="cb purp">
+    <h3>📚 Education Infrastructure in India</h3>
+    <ul>
+      <li><strong>Schools:</strong> 14.89 lakh schools (2023); 26 crore students enrolled</li>
+      <li><strong>Gross Enrolment Ratio (GER):</strong> Primary — 99%+ | Higher Education — 28.4% (2023)</li>
+      <li><strong>IITs:</strong> 23 IITs | <strong>IIMs:</strong> 21 IIMs | <strong>NIT:</strong> 31 NITs | <strong>Central Universities:</strong> 54</li>
+      <li><strong>NEP 2020:</strong> National Education Policy — foundational literacy, multidisciplinary education, 5+3+3+4 structure</li>
+      <li><strong>PM SHRI Schools:</strong> 14,500 schools upgraded as model schools under NEP</li>
+      <li><strong>Digital Infra:</strong> PM e-VIDYA — 200 TV channels for education; DIKSHA platform; 100% school broadband target</li>
+      <li><strong>Education spending:</strong> 2.9% of GDP (target 6% — NEP 2020)</li>
+    </ul>
+  </div>
+</div>
+
+<div class="fbox reveal">
+  <h4>📊 India's Infrastructure Progress — Key Metrics</h4>
+  <div class="bar-wrap">
+    <div class="bar-row"><span class="bar-label">Total Power Capacity (GW)</span><div class="bar-track"><div class="bar-fill" data-w="89" style="background:#f5a623;"><span>442 GW (3rd largest)</span></div></div></div>
+    <div class="bar-row"><span class="bar-label">Renewable Share (%)</span><div class="bar-track"><div class="bar-fill" data-w="44" style="background:#43c997;"><span>44% of capacity</span></div></div></div>
+    <div class="bar-row"><span class="bar-label">NH Network (lakh km)</span><div class="bar-track"><div class="bar-fill" data-w="73" style="background:#b97cf8;"><span>1.46 lakh km</span></div></div></div>
+    <div class="bar-row"><span class="bar-label">Operational Airports</span><div class="bar-track"><div class="bar-fill" data-w="68" style="background:#4f8ef7;"><span>149 airports</span></div></div></div>
+    <div class="bar-row"><span class="bar-label">Metro Cities with Metro Rail</span><div class="bar-track"><div class="bar-fill" data-w="40" style="background:#e05c6e;"><span>20 cities, 900+ km</span></div></div></div>
+    <div class="bar-row"><span class="bar-label">Rural Roads Built (lakh km)</span><div class="bar-track"><div class="bar-fill" data-w="73" style="background:#43c997;"><span>7.29 lakh km (PMGSY)</span></div></div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ======= S5: COMPARATIVE DEVELOPMENT ======= -->
+<div id="s5" class="stitle reveal">
+  <div class="sn blue">S5</div>
+  <h2>Comparative Development — India, China &amp; Pakistan · Ch. 10</h2>
+</div>
+
+<div class="cb blue reveal">
+  <h3>🌏 Why Compare India, China &amp; Pakistan?</h3>
+  <p>India, China, and Pakistan gained independence around the same time and faced similar colonial legacies. Comparing their development paths reveals <strong>what works and what doesn't</strong> in economic policy. All three started from comparable levels of poverty in the late 1940s — yet their development trajectories diverged dramatically.</p>
+  <ul>
+    <li><strong>China:</strong> Independence 1949 (Communist Revolution) | Socialist planning → Market reforms (1978)</li>
+    <li><strong>India:</strong> Independence 1947 | Mixed economy → LPG reforms (1991)</li>
+    <li><strong>Pakistan:</strong> Independence 1947 | Mixed economy → volatile, conflict-affected</li>
+    <li>All three were among the world's poorest nations in the 1950s</li>
+    <li>Today: China is 2nd largest economy; India is 5th; Pakistan faces recurring economic crises</li>
+  </ul>
+</div>
+
+<div class="country-grid reveal">
+  <div class="country-card" style="background:rgba(79,142,247,.1);border-color:rgba(79,142,247,.4);">
+    <span class="flag">🇮🇳</span>
+    <h4 style="color:#4f8ef7;">India</h4>
+    <div class="cstat"><span>GDP (2023)</span><span class="cstat-val" style="color:#4f8ef7;">$3.7 Tn</span></div>
+    <div class="cstat"><span>GDP/capita PPP</span><span class="cstat-val" style="color:#4f8ef7;">$8,475</span></div>
+    <div class="cstat"><span>HDI Score</span><span class="cstat-val" style="color:#4f8ef7;">0.644</span></div>
+    <div class="cstat"><span>HDI Rank</span><span class="cstat-val" style="color:#4f8ef7;">134/193</span></div>
+    <div class="cstat"><span>Life Expectancy</span><span class="cstat-val" style="color:#4f8ef7;">67.7 yrs</span></div>
+    <div class="cstat"><span>Literacy Rate</span><span class="cstat-val" style="color:#4f8ef7;">77.7%</span></div>
+    <div class="cstat"><span>Population</span><span class="cstat-val" style="color:#4f8ef7;">1.44 Bn</span></div>
+    <div class="cstat"><span>Poverty Rate</span><span class="cstat-val" style="color:#4f8ef7;">~12%</span></div>
+  </div>
+  <div class="country-card" style="background:rgba(224,92,110,.1);border-color:rgba(224,92,110,.4);">
+    <span class="flag">🇨🇳</span>
+    <h4 style="color:#e05c6e;">China</h4>
+    <div class="cstat"><span>GDP (2023)</span><span class="cstat-val" style="color:#e05c6e;">$17.7 Tn</span></div>
+    <div class="cstat"><span>GDP/capita PPP</span><span class="cstat-val" style="color:#e05c6e;">$21,291</span></div>
+    <div class="cstat"><span>HDI Score</span><span class="cstat-val" style="color:#e05c6e;">0.788</span></div>
+    <div class="cstat"><span>HDI Rank</span><span class="cstat-val" style="color:#e05c6e;">75/193</span></div>
+    <div class="cstat"><span>Life Expectancy</span><span class="cstat-val" style="color:#e05c6e;">78.2 yrs</span></div>
+    <div class="cstat"><span>Literacy Rate</span><span class="cstat-val" style="color:#e05c6e;">97%</span></div>
+    <div class="cstat"><span>Population</span><span class="cstat-val" style="color:#e05c6e;">1.41 Bn</span></div>
+    <div class="cstat"><span>Poverty Rate</span><span class="cstat-val" style="color:#e05c6e;">&lt;1%</span></div>
+  </div>
+  <div class="country-card" style="background:rgba(67,201,151,.1);border-color:rgba(67,201,151,.4);">
+    <span class="flag">🇵🇰</span>
+    <h4 style="color:#43c997;">Pakistan</h4>
+    <div class="cstat"><span>GDP (2023)</span><span class="cstat-val" style="color:#43c997;">$338 Bn</span></div>
+    <div class="cstat"><span>GDP/capita PPP</span><span class="cstat-val" style="color:#43c997;">$4,402</span></div>
+    <div class="cstat"><span>HDI Score</span><span class="cstat-val" style="color:#43c997;">0.544</span></div>
+    <div class="cstat"><span>HDI Rank</span><span class="cstat-val" style="color:#43c997;">164/193</span></div>
+    <div class="cstat"><span>Life Expectancy</span><span class="cstat-val" style="color:#43c997;">66.1 yrs</span></div>
+    <div class="cstat"><span>Literacy Rate</span><span class="cstat-val" style="color:#43c997;">58%</span></div>
+    <div class="cstat"><span>Population</span><span class="cstat-val" style="color:#43c997;">231 Mn</span></div>
+    <div class="cstat"><span>Poverty Rate</span><span class="cstat-val" style="color:#43c997;">~40%</span></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ======= S6: DEEP DIVE COMPARISON ======= -->
+<div id="s6" class="stitle reveal">
+  <div class="sn purp">S6</div>
+  <h2>India vs China vs Pakistan — Deep Dive</h2>
+</div>
+
+<div class="cb purp reveal">
+  <h3>📜 Development Strategies — The Three Paths</h3>
+  <div class="tab-bar">
+    <div class="rtab active" onclick="showRtab('cp1')">India's Path</div>
+    <div class="rtab" onclick="showRtab('cp2')">China's Path</div>
+    <div class="rtab" onclick="showRtab('cp3')">Pakistan's Path</div>
+    <div class="rtab" onclick="showRtab('cp4')">Key Similarities</div>
+  </div>
+  <div id="rt-cp1" class="rtab-panel show">
+    <ul>
+      <li>🇮🇳 <strong>Mixed Economy with Democratic Framework</strong></li>
+      <li>1947–1990: Five Year Plans, Public Sector dominance, Licence Raj, Import Substitution</li>
+      <li>1991 onwards: LPG reforms — market-led growth, FDI, IT boom, services-led development</li>
+      <li><strong>Strength:</strong> Democracy, rule of law, free press, independent judiciary, English-speaking workforce</li>
+      <li><strong>Strength:</strong> IT/services sector — world leader; pharmaceutical exports; space programme (ISRO)</li>
+      <li><strong>Weakness:</strong> Slow infrastructure development; agricultural crisis; high inequality; bureaucratic delays</li>
+      <li><strong>Current strategy:</strong> Make in India, PLI schemes, digital economy, renewable energy leadership</li>
+    </ul>
+  </div>
+  <div id="rt-cp2" class="rtab-panel">
+    <ul>
+      <li>🇨🇳 <strong>Socialist Market Economy — "Socialism with Chinese Characteristics"</strong></li>
+      <li>1949–1978: Mao's era — collectivisation, Great Leap Forward (disastrous famine), Cultural Revolution</li>
+      <li><strong>1978 — Deng Xiaoping's reforms:</strong> "Open Door Policy" — SEZs, FDI, market mechanisms within Communist state</li>
+      <li>Manufacturing-led growth: became "World's Factory" — electronics, textiles, toys, steel</li>
+      <li><strong>One Child Policy (1979–2015):</strong> Demographic dividend but ageing population problem now</li>
+      <li><strong>Strength:</strong> Massive infrastructure investment, export-led growth, 800 million lifted from poverty in 30 years</li>
+      <li><strong>Weakness:</strong> Authoritarian — no political freedom; demographic crisis; debt-laden local governments; US-China trade war</li>
+      <li><strong>Belt and Road Initiative (BRI):</strong> Global infrastructure investment to extend China's influence</li>
+    </ul>
+  </div>
+  <div id="rt-cp3" class="rtab-panel">
+    <ul>
+      <li>🇵🇰 <strong>Mixed Economy — Frequent Military Interventions</strong></li>
+      <li>1947–1970s: Initial growth through agriculture and textiles; Green Revolution adoption</li>
+      <li><strong>Key problem:</strong> Political instability — 4 military coups; frequent changes in economic policy</li>
+      <li>Heavy dependence on <strong>US aid (Cold War era)</strong> and later <strong>IMF bailouts</strong> (22 IMF programmes — most by any country)</li>
+      <li><strong>CPEC (China-Pakistan Economic Corridor):</strong> $62 billion Chinese investment in roads, power, ports — but debt burden rising</li>
+      <li><strong>Textiles and remittances</strong> — main foreign exchange earners</li>
+      <li><strong>Weakness:</strong> Low education spending, high defence spending, terrorism impact on investment, political crisis 2022–23</li>
+      <li><strong>2023 Economic Crisis:</strong> Near-default; IMF bailout; inflation 38%; forex reserves hit historic low</li>
+    </ul>
+  </div>
+  <div id="rt-cp4" class="rtab-panel">
+    <ul>
+      <li>📅 All three gained independence around the same time (1947–1949)</li>
+      <li>🌾 All started as primarily agrarian economies with widespread poverty</li>
+      <li>📋 All adopted Five Year Planning frameworks in the 1950s</li>
+      <li>🏭 All initially followed import-substitution industrialisation strategies</li>
+      <li>🌾 All adopted Green Revolution technologies in the 1960s-70s (HYV seeds, irrigation, fertilisers)</li>
+      <li>💰 All faced foreign exchange crises at various points and had to reform</li>
+      <li>🌍 All are members of WTO and have signed various regional trade agreements</li>
+    </ul>
+  </div>
+</div>
+
+<div class="analogy reveal">
+  <span class="analogy-tag">💡 Daily Life Analogy</span>
+  <h5>Three Countries = Three Students From the Same Classroom in 1947</h5>
+  <p>India, China, and Pakistan were like three students who started Class 1 together in 1947 with similarly poor family backgrounds. China studied with brutal discipline — no breaks, one-child rule, forced labour for 30 years (Mao era) — then discovered a smarter study method (Deng's reforms) and rocketed to the top of the class. India took a more democratic, slower pace — sometimes distracted, sometimes brilliant — and is now consistently in the top third. Pakistan changed teachers every few years (military coups), borrowed money to buy books it never read, and is now struggling to clear the basics.</p>
+  <div class="ex-row">
+    <div class="ex-item"><strong>China (1978 reforms)</strong><span>Like a student who suddenly switched from rote-learning to problem-solving — same intelligence, entirely new method, dramatically better results.</span></div>
+    <div class="ex-item"><strong>India (1991 reforms)</strong><span>Like a student who dropped bad habits (licence raj) and discovered the library (global markets) — slower transformation but more stable.</span></div>
+    <div class="ex-item"><strong>Pakistan</strong><span>Like a student who borrows classmates' notes (foreign aid) but never attends class consistently (political instability) — perpetually behind despite potential.</span></div>
+  </div>
+</div>
+
+<div class="fbox reveal">
+  <h4>📊 Key Development Indicators — Detailed Comparison</h4>
+  <div style="overflow-x:auto;">
+  <table class="styled-table">
+    <tr><th>Indicator</th><th>🇮🇳 India</th><th>🇨🇳 China</th><th>🇵🇰 Pakistan</th></tr>
+    <tr><td><strong>Independence</strong></td><td>1947</td><td>1949</td><td>1947</td></tr>
+    <tr><td><strong>Population (2023)</strong></td><td>1.44 billion</td><td>1.41 billion</td><td>231 million</td></tr>
+    <tr><td><strong>GDP (2023)</strong></td><td>$3.7 trillion</td><td>$17.7 trillion</td><td>$338 billion</td></tr>
+    <tr><td><strong>GDP growth (avg. 2010–23)</strong></td><td>~6.5%</td><td>~7.5%</td><td>~3.5%</td></tr>
+    <tr><td><strong>HDI (2023)</strong></td><td>0.644 (Rank 134)</td><td>0.788 (Rank 75)</td><td>0.544 (Rank 164)</td></tr>
+    <tr><td><strong>Life Expectancy</strong></td><td>67.7 years</td><td>78.2 years</td><td>66.1 years</td></tr>
+    <tr><td><strong>Infant Mortality</strong></td><td>28/1000 births</td><td>5/1000 births</td><td>55/1000 births</td></tr>
+    <tr><td><strong>Literacy Rate</strong></td><td>77.7%</td><td>97%</td><td>58%</td></tr>
+    <tr><td><strong>Female Literacy</strong></td><td>70.3%</td><td>95.2%</td><td>46.5%</td></tr>
+    <tr><td><strong>Mean Yrs of Schooling</strong></td><td>6.6 years</td><td>8.1 years</td><td>5.2 years</td></tr>
+    <tr><td><strong>Poverty Rate</strong></td><td>~12% (MPI 2023)</td><td>&lt;1%</td><td>~40%</td></tr>
+    <tr><td><strong>Per Capita Income (PPP)</strong></td><td>$8,475</td><td>$21,291</td><td>$4,402</td></tr>
+    <tr><td><strong>Urbanisation</strong></td><td>36%</td><td>65%</td><td>38%</td></tr>
+    <tr><td><strong>Exports (% of GDP)</strong></td><td>~21%</td><td>~20%</td><td>~8%</td></tr>
+    <tr><td><strong>Health spending (% GDP)</strong></td><td>2.2%</td><td>5.4%</td><td>1.3%</td></tr>
+    <tr><td><strong>Education spending (% GDP)</strong></td><td>2.9%</td><td>4.0%</td><td>1.5%</td></tr>
+  </table>
+  </div>
+</div>
+
+<div class="collapsible reveal" id="coll-china">
+  <div class="coll-header" onclick="toggleColl('china')">
+    <h4>🇨🇳 China's Economic Miracle — How Did They Do It? Expand for Details</h4>
+    <span class="coll-arrow">▼</span>
+  </div>
+  <div class="coll-body">
+    <div class="coll-inner">
+      <div class="g2">
+        <div class="cb red" style="margin:4px 0;">
+          <h3>📦 Export-Led Manufacturing</h3>
+          <ul>
+            <li>SEZs (Special Economic Zones): Shenzhen, Guangzhou — FDI magnet</li>
+            <li>"World's Factory" — electronics, toys, textiles, steel</li>
+            <li>Cheap labour + massive scale + government support = unbeatable prices</li>
+            <li>Manufacturing now 27% of GDP (India: 14%)</li>
+          </ul>
+        </div>
+        <div class="cb gold" style="margin:4px 0;">
+          <h3>🏗️ Infrastructure First Approach</h3>
+          <ul>
+            <li>45,000 km of high-speed rail — more than rest of world combined</li>
+            <li>Expressway network: 180,000 km (India: 8,000 km)</li>
+            <li>Three Gorges Dam — world's largest hydropower plant</li>
+            <li>Infrastructure as the foundation before attracting industry</li>
+          </ul>
+        </div>
+        <div class="cb blue" style="margin:4px 0;">
+          <h3>👶 One Child Policy Dividend</h3>
+          <ul>
+            <li>1979–2015: Reduced birth rate dramatically</li>
+            <li>Created "4-2-1 problem" — 4 grandparents, 2 parents, 1 child</li>
+            <li>Ageing population now: 21% above 60 by 2035</li>
+            <li>Two-child (2015) then three-child (2021) policy reversed — too late?</li>
+          </ul>
+        </div>
+        <div class="cb green" style="margin:4px 0;">
+          <h3>🌾 Agricultural Reforms (1978)</h3>
+          <ul>
+            <li>Household Responsibility System: farmers lease land from state and keep surplus profits</li>
+            <li>Agricultural output doubled in 10 years (1978–88)</li>
+            <li>Freed rural labour for industrial migration to cities</li>
+            <li>Urbanisation from 18% (1978) to 65% (2023)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="fbox reveal">
+  <h4>📊 GDP Per Capita Growth — India vs China vs Pakistan (Indexed)</h4>
+  <div class="bar-wrap">
+    <div class="bar-row"><span class="bar-label">China GDP/capita PPP</span><div class="bar-track"><div class="bar-fill" data-w="100" style="background:#e05c6e;"><span>$21,291 — ~70x growth since 1990</span></div></div></div>
+    <div class="bar-row"><span class="bar-label">India GDP/capita PPP</span><div class="bar-track"><div class="bar-fill" data-w="40" style="background:#4f8ef7;"><span>$8,475 — ~8x growth since 1990</span></div></div></div>
+    <div class="bar-row"><span class="bar-label">Pakistan GDP/capita PPP</span><div class="bar-track"><div class="bar-fill" data-w="21" style="background:#43c997;"><span>$4,402 — ~3x growth since 1990</span></div></div></div>
+    <div class="bar-row"><span class="bar-label">China Life Expectancy</span><div class="bar-track"><div class="bar-fill" data-w="95" style="background:#e05c6e;"><span>78.2 years</span></div></div></div>
+    <div class="bar-row"><span class="bar-label">India Life Expectancy</span><div class="bar-track"><div class="bar-fill" data-w="71" style="background:#4f8ef7;"><span>67.7 years</span></div></div></div>
+    <div class="bar-row"><span class="bar-label">Pakistan Life Expectancy</span><div class="bar-track"><div class="bar-fill" data-w="69" style="background:#43c997;"><span>66.1 years</span></div></div></div>
+  </div>
+</div>
+
+<div class="cb brn reveal">
+  <h3>🔍 India's Advantages Over China &amp; Lessons to Learn</h3>
+  <div class="g2">
+    <div>
+      <p style="font-size:13px;color:var(--a2);font-weight:700;margin-bottom:8px;">✅ India's advantages over China:</p>
+      <ul>
+        <li>Democratic system — more stable long-term institutions</li>
+        <li>Independent judiciary and free press</li>
+        <li>Younger population — median age 28 vs China's 39</li>
+        <li>English-speaking workforce — global services advantage</li>
+        <li>Growing domestic consumption market</li>
+        <li>Rule of law — better property rights than China</li>
+        <li>No demographic cliff (unlike China's ageing crisis)</li>
+      </ul>
+    </div>
+    <div>
+      <p style="font-size:13px;color:var(--a3);font-weight:700;margin-bottom:8px;">📌 Lessons India can learn from China:</p>
+      <ul>
+        <li>Invest heavily in infrastructure before waiting for private sector</li>
+        <li>Promote manufacturing aggressively (PLI scheme is a step)</li>
+        <li>Rapid urbanisation as an economic driver — build livable cities</li>
+        <li>Front-load education spending — China spends 4% of GDP vs India's 2.9%</li>
+        <li>Health spending — China 5.4% of GDP vs India's 2.2%</li>
+        <li>SEZs with world-class plug-and-play infrastructure</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ======= S7: MASTER CHECKLIST ======= -->
+<div id="s7" class="stitle reveal">
+  <div class="sn green">S7</div>
+  <h2>Master Revision Checklist — Part 4</h2>
+</div>
+
+<div class="cb gold reveal">
+  <h3>✅ Rural Development — Mark as You Revise</h3>
+  <ul class="checklist">
+    <li onclick="toggleCheck(this)"><span class="check-box"></span>65% of India's population lives in rural areas (~890 million)</li>
+    <li onclick="toggleCheck(this)"><span class="check-box"></span>NABARD established 1982 — apex body for rural/agri credit; HQ Mumbai</li>
+    <li onclick="toggleCheck(this)"><span class="check-box"></span>NABARD does NOT lend directly to farmers — refinances banks</li>
+    <li onclick="toggleCheck(this)"><span class="check-box"></span>KCC (Kisan Credit Card) — crop loans at 4% interest (with subvention)</li>
+    <li onclick="toggleCheck(this)"><span class="check-box"></span>eNAM — online mandi linking 1,361 mandis for transparent price discovery</li>
+    <li onclick="toggleCheck(this)"><span class="check-box"></span>MSP covers 23 crops — government-announced floor price</li>
+    <li onclick="toggleCheck(this)"><span class="check-box"></span>Land Ceiling Acts — limit on max landholding; surplus redistributed</li>
+    <li onclick="toggleCheck(this)"><span class="check-box"></span>SVAMITVA scheme — drone-based property mapping; 9 crore property cards</li>
+    <li onclick="toggleCheck(this)"><span class="check-box"></span>PMGSY — 7.29 lakh km rural roads built since 2000</li>
+  </ul>
+</div>
+
+<div class="cb blue reveal">
+  <h3>✅ Infrastructure — Mark as You Revise</h3>
+  <ul class="checklist">
+    <li onclick="toggleCheck(this)"><span class="check-box"></span>Economic infra: transport, energy, communication, finance</li>
+    <li onclick="toggleCheck(this)"><span class="check-box"></span>Social infra: education, health, housing, sanitation</li>
+    <li onclick="toggleCheck(this)"><span class="check-box"></span>India — 2nd largest road network globally (63 lakh km total)</li>
+    <li onclick="toggleCheck(this)"><span class="check-box"></span>Indian Railways — 4th largest globally; 68,000 km track; 2.3 crore passengers/day</li>
+    <li onclick="toggleCheck(this)"><span class="check-box"></span>UDAN scheme — airfares capped at ₹2,500/hour for remote routes</li>
+    <li onclick="toggleCheck(this)"><span class="check-box"></span>Total power capacity: 442 GW (3rd largest); renewables 44% share</li>
+    <li onclick="toggleCheck(this)"><span class="check-box"></span>AT&C losses — technical + commercial electricity losses (~18%)</li>
+    <li onclick="toggleCheck(this)"><span class="check-box"></span>Health spending: 2.2% of GDP (target 2.5%); Education: 2.9% (target 6%)</li>
+    <li onclick="toggleCheck(this)"><span class="check-box"></span>PM Gati Shakti — multimodal infra master plan on digital platform</li>
+  </ul>
+</div>
+
+<div class="cb purp reveal">
+  <h3>✅ Comparative Development — Mark as You Revise</h3>
+  <ul class="checklist">
+    <li onclick="toggleCheck(this)"><span class="check-box"></span>China: 2nd largest economy ($17.7 Tn); HDI 0.788 (Rank 75)</li>
+    <li onclick="toggleCheck(this)"><span class="check-box"></span>India: 5th largest economy ($3.7 Tn); HDI 0.644 (Rank 134)</li>
+    <li onclick="toggleCheck(this)"><span class="check-box"></span>Pakistan: HDI 0.544 (Rank 164); literacy only 58%; poverty ~40%</li>
+    <li onclick="toggleCheck(this)"><span class="check-box"></span>China's One Child Policy: 1979–2015; now reversed due to ageing population</li>
+    <li onclick="toggleCheck(this)"><span class="check-box"></span>China's Deng Xiaoping reforms: 1978 — Open Door Policy, SEZs, market economy</li>
+    <li onclick="toggleCheck(this)"><span class="check-box"></span>Pakistan: 22 IMF programmes — most by any country</li>
+    <li onclick="toggleCheck(this)"><span class="check-box"></span>China: 45,000 km high-speed rail (more than rest of world combined)</li>
+    <li onclick="toggleCheck(this)"><span class="check-box"></span>India's advantage: younger population (median age 28) vs China (39)</li>
+    <li onclick="toggleCheck(this)"><span class="check-box"></span>All three started Five Year Plans in the 1950s</li>
+  </ul>
+</div>
+
+<div class="divider"></div>
+
+<!-- ======= S8: QUIZ ======= -->
+<div id="s8" class="stitle reveal">
+  <div class="sn gold">SQ</div>
+  <h2>Self-Test Quiz — Part 4 (Final)</h2>
+</div>
+
+<div class="quiz-wrap reveal">
+
+  <div class="quiz-q">
+    <p>1. NABARD was established in which year and what is its primary role?</p>
+    <div class="quiz-opts">
+      <label><input type="radio" name="q1" value="a"> A) 1969 — Direct lending to farmers at low interest</label>
+      <label><input type="radio" name="q1" value="b"> B) 1982 — Apex institution for agricultural and rural credit; refinances rural banks</label>
+      <label><input type="radio" name="q1" value="c"> C) 1991 — To implement LPG reforms in rural areas</label>
+      <label><input type="radio" name="q1" value="d"> D) 2005 — Implementation of MGNREGA</label>
+    </div>
+    <div class="quiz-feedback" id="qf1"></div>
+  </div>
+
+  <div class="quiz-q">
+    <p>2. eNAM (National Agriculture Market) was launched to solve which key problem?</p>
+    <div class="quiz-opts">
+      <label><input type="radio" name="q2" value="a"> A) Lack of irrigation in farms</label>
+      <label><input type="radio" name="q2" value="b"> B) Fragmentation of agricultural land</label>
+      <label><input type="radio" name="q2" value="c"> C) Middlemen exploitation and lack of transparent price discovery for farm produce</label>
+      <label><input type="radio" name="q2" value="d"> D) Shortage of agricultural credit</label>
+    </div>
+    <div class="quiz-feedback" id="qf2"></div>
+  </div>
+
+  <div class="quiz-q">
+    <p>3. What does "AT&C losses" mean in the context of India's electricity sector?</p>
+    <div class="quiz-opts">
+      <label><input type="radio" name="q3" value="a"> A) Agricultural, Thermal and Commercial power losses</label>
+      <label><input type="radio" name="q3" value="b"> B) Aggregate Technical and Commercial losses — power lost in transmission and through theft/non-payment</label>
+      <label><input type="radio" name="q3" value="c"> C) Annual Transmission and Conversion losses in solar panels</label>
+      <label><input type="radio" name="q3" value="d"> D) Average Total Cost of power generation</label>
+    </div>
+    <div class="quiz-feedback" id="qf3"></div>
+  </div>
+
+  <div class="quiz-q">
+    <p>4. The UDAN scheme launched by the Government of India aims to:</p>
+    <div class="quiz-opts">
+      <label><input type="radio" name="q4" value="a"> A) Provide free air travel to BPL families</label>
+      <label><input type="radio" name="q4" value="b"> B) Connect remote and regional cities through affordable air travel (fares capped at ₹2,500/hour)</label>
+      <label><input type="radio" name="q4" value="c"> C) Build 500 new airports across India by 2030</label>
+      <label><input type="radio" name="q4" value="d"> D) Nationalise all private airlines in India</label>
+    </div>
+    <div class="quiz-feedback" id="qf4"></div>
+  </div>
+
+  <div class="quiz-q">
+    <p>5. China's landmark economic reforms of 1978 are associated with which leader?</p>
+    <div class="quiz-opts">
+      <label><input type="radio" name="q5" value="a"> A) Mao Zedong</label>
+      <label><input type="radio" name="q5" value="b"> B) Xi Jinping</label>
+      <label><input type="radio" name="q5" value="c"> C) Deng Xiaoping</label>
+      <label><input type="radio" name="q5" value="d"> D) Zhou Enlai</label>
+    </div>
+    <div class="quiz-feedback" id="qf5"></div>
+  </div>
+
+  <div class="quiz-q">
+    <p>6. Which of the following is an ADVANTAGE India has over China in development?</p>
+    <div class="quiz-opts">
+      <label><input type="radio" name="q6" value="a"> A) Higher per capita income</label>
+      <label><input type="radio" name="q6" value="b"> B) Better infrastructure network</label>
+      <label><input type="radio" name="q6" value="c"> C) Younger population (median age 28) and democratic institutions</label>
+      <label><input type="radio" name="q6" value="d"> D) Higher literacy rate</label>
+    </div>
+    <div class="quiz-feedback" id="qf6"></div>
+  </div>
+
+  <div class="quiz-q">
+    <p>7. India's SVAMITVA scheme is related to which aspect of rural development?</p>
+    <div class="quiz-opts">
+      <label><input type="radio" name="q7" value="a"> A) Providing subsidised seeds to farmers</label>
+      <label><input type="radio" name="q7" value="b"> B) Drone-based mapping of rural inhabited land to give legal property ownership cards</label>
+      <label><input type="radio" name="q7" value="c"> C) Setting up cold storage chains in villages</label>
+      <label><input type="radio" name="q7" value="d"> D) Linking all rural banks to NABARD</label>
+    </div>
+    <div class="quiz-feedback" id="qf7"></div>
+  </div>
+
+  <div class="quiz-q">
+    <p>8. Pakistan has approached the IMF for a bailout approximately how many times — making it the country with most IMF programmes?</p>
+    <div class="quiz-opts">
+      <label><input type="radio" name="q8" value="a"> A) 8 times</label>
+      <label><input type="radio" name="q8" value="b"> B) 15 times</label>
+      <label><input type="radio" name="q8" value="c"> C) 22 times</label>
+      <label><input type="radio" name="q8" value="d"> D) 30 times</label>
+    </div>
+    <div class="quiz-feedback" id="qf8"></div>
+  </div>
+
+  <button class="quiz-btn" onclick="submitQuiz()">📝 Submit Final Quiz</button>
+  <div class="quiz-score" id="quiz-score"></div>
+</div>
+
+<div class="hbox reveal" style="margin-top:24px;">
+  <p>🎓 <strong>Complete Series Done!</strong> Parts 1–4 now cover the entire NCERT Class 11 Indian Economic Development syllabus — Indian Economy, Planning, Poverty, HDI, Employment, LPG Reforms, WTO, Globalisation, Sustainable Development, Budget 2024-25, Rural Development, Infrastructure, and Comparative Development. You're fully exam-ready!</p>
+</div>
+
+<div class="footer">
+  <p>📒 <strong>Economic &amp; Sustainable Development — Part 4 of 4 (SERIES COMPLETE)</strong></p>
+  <p style="margin-top:6px;">Sources: NCERT Class 11 Indian Economic Development (Ch. 6, 8, 10) · NABARD Annual Report 2023 · MoRTH India · Ministry of Power · UNDP HDR 2023-24 · World Bank 2023 · IMF Country Reports</p>
+  <p style="margin-top:10px;">
+    ⬅️ Part 1: Indian Economy &amp; Planning &nbsp;|&nbsp;
+    ⬅️ Part 2: Economic Reforms &amp; Globalisation &nbsp;|&nbsp;
+    ⬅️ Part 3: Sustainable Development &amp; Budget
+  </p>
+</div>
+
+</div><!-- /main -->
+
+<script>
+// PROGRESS BAR
+window.addEventListener('scroll',()=>{
+  const s=document.documentElement;
+  document.getElementById('progress-bar').style.width=(s.scrollTop/(s.scrollHeight-s.clientHeight))*100+'%';
+  updateNavDots();
+});
+
+// NAV DOTS
+const sections=['s1','s2','s3','s4','s5','s6','s7','s8'];
+function updateNavDots(){
+  const dots=document.querySelectorAll('.nav-dot');
+  sections.forEach((id,i)=>{
+    const el=document.getElementById(id);if(!el)return;
+    const r=el.getBoundingClientRect();
+    dots[i].classList.toggle('active',r.top<=200&&r.bottom>0);
+  });
+}
+function jumpTo(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'});}
+
+// PARTICLES
+(function(){
+  const c=document.getElementById('hdr-particles');
+  const cols=['#b97cf8','#43c997','#f5a623','#4f8ef7','#e05c6e'];
+  for(let i=0;i<18;i++){
+    const d=document.createElement('div');d.className='particle';
+    const sz=Math.random()*60+20;
+    d.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;background:${cols[i%5]};animation-duration:${Math.random()*6+5}s;animation-delay:${Math.random()*4}s;`;
+    c.appendChild(d);
+  }
+})();
+
+// REVEAL
+const revObs=new IntersectionObserver(e=>{
+  e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');});
+},{threshold:0.08});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>revObs.observe(el));
+
+// BAR CHARTS
+const barObs=new IntersectionObserver(e=>{
+  e.forEach(x=>{if(x.isIntersecting)x.target.querySelectorAll('.bar-fill').forEach(b=>{b.style.width=b.dataset.w+'%';});});
+},{threshold:0.2});
+document.querySelectorAll('.bar-wrap').forEach(el=>barObs.observe(el));
+
+// COLLAPSIBLE
+function toggleColl(id){document.getElementById('coll-'+id).classList.toggle('open');}
+
+// STAGE CARDS
+function toggleStage(n){
+  document.querySelectorAll('.stage-detail-panel').forEach(p=>{
+    if(p.id==='stage-detail-'+n){const open=p.style.display==='block';p.style.display=open?'none':'block';}
+    else p.style.display='none';
+  });
+}
+
+// TABS
+function showRtab(id){
+  const bar=event.currentTarget.closest('.cb');
+  bar.querySelectorAll('.rtab').forEach(t=>t.classList.remove('active'));
+  bar.querySelectorAll('.rtab-panel').forEach(p=>p.classList.remove('show'));
+  event.currentTarget.classList.add('active');
+  document.getElementById('rt-'+id).classList.add('show');
+}
+
+// CHECKLIST
+function toggleCheck(li){li.classList.toggle('checked');}
+
+// QUIZ
+const answers={q1:'b',q2:'c',q3:'b',q4:'b',q5:'c',q6:'c',q7:'b',q8:'c'};
+const explanations={
+  q1:'NABARD (National Bank for Agriculture and Rural Development) was established in 1982. It is the apex institution for agricultural and rural credit in India. It does NOT lend directly to farmers — it refinances cooperative banks, RRBs, and commercial banks that lend to rural borrowers.',
+  q2:'eNAM (electronic National Agriculture Market) was launched in 2016 to solve the problem of middlemen exploiting farmers and lack of transparent price discovery. It links 1,361 mandis across India on an online platform where buyers from anywhere can bid for farmers\' produce.',
+  q3:'AT&C losses stand for Aggregate Technical and Commercial losses. Technical losses occur due to poor infrastructure (old cables, transformers heating up). Commercial losses occur due to power theft (illegal connections, meter tampering) and non-collection of dues. India\'s AT&C losses are ~18%, meaning 18 units out of every 100 generated are lost.',
+  q4:'UDAN stands for "Ude Desh ka Aam Naagrik" (Let the common citizen of the country fly). It was launched in 2016 to improve regional air connectivity by capping airfares at ₹2,500 per hour of flying, making air travel affordable for common people in smaller cities.',
+  q5:'Deng Xiaoping launched China\'s landmark "Open Door Policy" and economic reforms in 1978, introducing market mechanisms into the socialist economy, establishing Special Economic Zones (SEZs), and welcoming Foreign Direct Investment. This transformed China from a closed, stagnant economy into the world\'s manufacturing powerhouse.',
+  q6:'India\'s key advantage over China is its younger population — median age of 28 years vs China\'s 39 years. This means India has a larger working-age population for decades ahead (demographic dividend), while China faces an ageing crisis from its One Child Policy. India also has democratic institutions, independent judiciary, and rule of law.',
+  q7:'SVAMITVA (Survey of Villages and Mapping with Improvised Technology in Village Areas) scheme uses drone technology to map rural inhabited land and provide legal property ownership cards (like an Aadhaar for land) to rural households. 9 crore property cards have been distributed, enabling farmers to use land as collateral for loans.',
+  q8:'Pakistan has approached the IMF 22 times — the most by any country — reflecting chronic economic instability, fiscal mismanagement, political instability (4 military coups), and heavy dependence on foreign aid. In contrast, India has not needed an IMF programme since 1991.'
+};
+
+function submitQuiz(){
+  let score=0;
+  Object.keys(answers).forEach((q,i)=>{
+    const n=i+1;
+    const sel=document.querySelector(`input[name="${q}"]:checked`);
+    const fb=document.getElementById('qf'+n);
+    fb.style.display='block';
+    if(sel&&sel.value===answers[q]){
+      score++;
+      fb.className='quiz-feedback correct';
+      fb.textContent='✅ Correct! '+explanations[q];
+    } else {
+      fb.className='quiz-feedback wrong';
+      fb.textContent='❌ Incorrect. '+explanations[q];
+    }
+  });
+  const emojis=['📖 Start again!','📖 Keep reviewing!','💪 Getting there!','👍 Decent effort!','🎯 Good job!','🌟 Well done!','🏆 Excellent!','🏆 Almost perfect!','🥇 Perfect score!'];
+  document.getElementById('quiz-score').innerHTML=`<span style="color:var(--a1)">${emojis[score]}</span><br/>You scored <strong style="color:var(--a2);font-size:1.5rem;">${score}/8</strong> — Series Complete!`;
+}
+</script>
+</body>
+</html>

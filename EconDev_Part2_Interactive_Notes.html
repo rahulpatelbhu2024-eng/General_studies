@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Economic Development — Part 2 | Reforms · LPG · Globalisation · WTO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Barlow:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"/>
+<style>
+:root{
+  --bg:#0f1117;--surf:#181c27;--surf2:#1f2436;--bdr:#2a3050;
+  --a1:#f5a623;--a2:#43c997;--a3:#4f8ef7;--a4:#e05c6e;--a5:#b97cf8;
+  --lgreen:rgba(67,201,151,.12);--lblue:rgba(79,142,247,.12);
+  --lred:rgba(224,92,110,.12);--lpurp:rgba(185,124,248,.12);
+  --lyel:rgba(245,166,35,.12);--lbrn:rgba(180,130,80,.12);
+  --text:#e8eaf6;--muted:#8892b0;
+  --mono:'JetBrains Mono',monospace;
+  --shadow:0 4px 20px rgba(0,0,0,.35);
+  --shadow-lg:0 8px 40px rgba(0,0,0,.5);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden;}
+#progress-bar{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3));z-index:9999;transition:width .1s linear;}
+#side-nav{position:fixed;right:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:999;}
+.nav-dot{width:10px;height:10px;border-radius:50%;background:var(--bdr);border:2px solid var(--bdr);cursor:pointer;transition:.3s;position:relative;}
+.nav-dot:hover,.nav-dot.active{background:var(--a1);border-color:var(--a1);transform:scale(1.3);}
+.nav-dot::after{content:attr(data-label);position:absolute;right:18px;top:50%;transform:translateY(-50%);background:var(--surf2);color:var(--text);font-size:11px;padding:3px 8px;border-radius:4px;white-space:nowrap;opacity:0;pointer-events:none;transition:.2s;border:1px solid var(--bdr);}
+.nav-dot:hover::after{opacity:1;}
+
+/* HEADER */
+.hdr{position:relative;overflow:hidden;background:linear-gradient(135deg,#1a0e0a 0%,#1e1500 50%,#0e1520 100%);padding:70px 40px 50px;text-align:center;border-bottom:1px solid var(--bdr);}
+.hdr-particles{position:absolute;inset:0;pointer-events:none;}
+.particle{position:absolute;border-radius:50%;opacity:.18;animation:float linear infinite;}
+@keyframes float{0%{transform:translateY(0) scale(1);}50%{transform:translateY(-30px) scale(1.1);}100%{transform:translateY(0) scale(1);}}
+.hdr-badge{display:inline-block;background:rgba(245,166,35,.15);border:1px solid rgba(245,166,35,.4);color:var(--a1);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:5px 16px;border-radius:20px;margin-bottom:18px;}
+.hdr h1{font-family:'Crimson Pro',serif;font-size:clamp(2rem,5vw,3.4rem);font-weight:700;color:#fff;line-height:1.2;margin-bottom:12px;}
+.hdr h1 span{background:linear-gradient(135deg,var(--a1),var(--a2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hdr-sub{font-size:14px;color:var(--muted);max-width:620px;margin:0 auto 20px;}
+.hdr-meta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+.hdr-chip{background:rgba(255,255,255,.05);border:1px solid var(--bdr);border-radius:6px;padding:5px 12px;font-size:12px;color:var(--muted);}
+
+/* TOC */
+.toc{background:var(--surf);border-bottom:1px solid var(--bdr);padding:20px 40px;}
+.toc-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin-bottom:12px;}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;}
+.toc-link{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:6px;text-decoration:none;color:var(--text);font-size:13px;border:1px solid var(--bdr);background:var(--surf2);transition:.2s;}
+.toc-link:hover{border-color:var(--a1);color:var(--a1);transform:translateX(3px);}
+.toc-link .sn-sm{font-size:10px;background:var(--a1);color:#000;padding:1px 6px;border-radius:3px;font-weight:700;}
+
+/* MAIN */
+.main{max-width:960px;margin:0 auto;padding:40px 24px 80px;}
+
+/* SECTION TITLE */
+.stitle{display:flex;align-items:center;gap:14px;margin:48px 0 22px;}
+.sn{min-width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;font-family:var(--mono);}
+.sn.gold{background:rgba(245,166,35,.2);color:var(--a1);border:2px solid rgba(245,166,35,.4);}
+.sn.green{background:rgba(67,201,151,.2);color:var(--a2);border:2px solid rgba(67,201,151,.4);}
+.sn.blue{background:rgba(79,142,247,.2);color:var(--a3);border:2px solid rgba(79,142,247,.4);}
+.sn.red{background:rgba(224,92,110,.2);color:var(--a4);border:2px solid rgba(224,92,110,.4);}
+.sn.purp{background:rgba(185,124,248,.2);color:var(--a5);border:2px solid rgba(185,124,248,.4);}
+.stitle h2{font-family:'Crimson Pro',serif;font-size:1.9rem;font-weight:700;color:#fff;}
+
+/* CONCEPT BOXES */
+.cb{border-radius:12px;padding:18px 22px;margin:12px 0;border:1px solid var(--bdr);}
+.cb.blue{background:var(--lblue);border-color:rgba(79,142,247,.3);}
+.cb.green{background:var(--lgreen);border-color:rgba(67,201,151,.3);}
+.cb.red{background:var(--lred);border-color:rgba(224,92,110,.3);}
+.cb.gold{background:var(--lyel);border-color:rgba(245,166,35,.3);}
+.cb.purp{background:var(--lpurp);border-color:rgba(185,124,248,.3);}
+.cb.brn{background:var(--lbrn);border-color:rgba(180,130,80,.3);}
+.cb h3{font-family:'Crimson Pro',serif;font-size:1.2rem;font-weight:700;margin-bottom:8px;}
+.cb.blue h3{color:var(--a3);}
+.cb.green h3{color:var(--a2);}
+.cb.gold h3{color:var(--a1);}
+.cb.red h3{color:var(--a4);}
+.cb.purp h3{color:var(--a5);}
+.cb.brn h3{color:#d4a55e;}
+.cb p{font-size:14px;color:#cdd3e8;line-height:1.7;}
+.cb ul{margin:8px 0 0 18px;}
+.cb ul li{font-size:14px;color:#cdd3e8;margin-bottom:5px;line-height:1.6;}
+.cb ul li strong{color:var(--text);}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+@media(max-width:680px){.g2,.g3{grid-template-columns:1fr;}}
+
+/* ANALOGY */
+.analogy{background:linear-gradient(135deg,#fffbea,#fff3cd);border:1.5px solid #f5c518;border-radius:10px;padding:14px 18px;margin:10px 0 16px;box-shadow:0 3px 12px rgba(245,197,24,.15);transition:transform .2s,box-shadow .2s;}
+.analogy:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(245,197,24,.22);}
+.analogy-tag{display:inline-flex;align-items:center;gap:5px;background:#f5c518;color:#3a2800;font-size:10.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:3px 9px;border-radius:3px;margin-bottom:8px;}
+.analogy h5{font-size:13.5px;font-weight:700;color:#7a4f00;margin-bottom:6px;}
+.analogy p{font-size:13.5px;color:#5a3c00;line-height:1.65;}
+.analogy .ex-row{display:flex;gap:12px;margin-top:10px;flex-wrap:wrap;}
+.analogy .ex-item{flex:1;min-width:155px;background:rgba(255,255,255,.8);border-radius:6px;padding:8px 12px;border:1px solid #f0d060;}
+.analogy .ex-item strong{display:block;color:#7a4f00;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;font-weight:700;}
+.analogy .ex-item span{font-size:13px;color:#5a3c00;line-height:1.5;}
+
+/* FLOWBOX */
+.fbox{background:var(--surf);border:1px solid var(--bdr);border-radius:12px;padding:18px;margin:14px 0;overflow-x:auto;}
+.fbox h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-bottom:12px;}
+
+/* BAR CHARTS */
+.bar-wrap{margin:12px 0;}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:9px;}
+.bar-label{font-size:12px;color:var(--muted);min-width:160px;text-align:right;}
+.bar-track{flex:1;height:22px;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden;}
+.bar-fill{height:100%;width:0%;border-radius:4px;transition:width 1.2s cubic-bezier(.4,0,.2,1);display:flex;align-items:center;padding-left:8px;}
+.bar-fill span{font-size:11px;color:rgba(255,255,255,.9);font-weight:700;white-space:nowrap;}
+
+/* COLLAPSIBLE */
+.collapsible{background:var(--surf);border:1px solid var(--bdr);border-radius:10px;margin:10px 0;overflow:hidden;}
+.coll-header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;cursor:pointer;user-select:none;transition:.2s;}
+.coll-header:hover{background:var(--surf2);}
+.coll-header h4{font-size:15px;font-weight:600;color:var(--text);}
+.coll-arrow{font-size:12px;color:var(--muted);transition:transform .3s;}
+.collapsible.open .coll-arrow{transform:rotate(180deg);}
+.coll-body{max-height:0;overflow:hidden;transition:max-height .45s ease;}
+.collapsible.open .coll-body{max-height:4000px;}
+.coll-inner{padding:4px 18px 18px;}
+
+/* STAGE CARDS */
+.stage-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:12px 0;}
+.stage-card{background:var(--surf2);border:1px solid var(--bdr);border-radius:10px;padding:14px 16px;cursor:pointer;transition:.25s;text-align:center;}
+.stage-card:hover,.stage-card.active{border-color:var(--a1);background:rgba(245,166,35,.1);}
+.stage-card .sc-icon{font-size:2rem;margin-bottom:6px;}
+.stage-card .sc-title{font-size:13px;font-weight:700;color:var(--text);}
+.stage-card .sc-sub{font-size:11px;color:var(--muted);margin-top:3px;}
+.stage-detail-panel{display:none;background:rgba(245,166,35,.08);border:1px solid rgba(245,166,35,.3);border-radius:10px;padding:16px 20px;margin:8px 0;animation:slideDown .3s ease;}
+@keyframes slideDown{from{opacity:0;transform:translateY(-8px);}to{opacity:1;transform:translateY(0);}}
+.stage-detail-panel p{font-size:14px;color:#cdd3e8;line-height:1.7;margin-bottom:8px;}
+.stage-detail-panel ul{margin:0 0 0 18px;}
+.stage-detail-panel ul li{font-size:14px;color:#cdd3e8;margin-bottom:4px;}
+.stage-detail-panel h5{color:var(--a1);font-size:14px;margin-bottom:6px;font-weight:700;}
+
+/* TABS */
+.tab-bar{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 0;}
+.rtab{padding:8px 16px;border-radius:6px;border:1px solid var(--bdr);font-size:13px;cursor:pointer;color:var(--muted);background:var(--surf);transition:.2s;}
+.rtab.active{background:var(--a1);color:#000;border-color:var(--a1);font-weight:700;}
+.rtab-panel{display:none;margin-top:10px;}
+.rtab-panel.show{display:block;}
+
+/* TABLE */
+.styled-table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0;}
+.styled-table th{background:rgba(245,166,35,.18);color:var(--a1);padding:10px 14px;text-align:left;font-weight:700;border-bottom:2px solid rgba(245,166,35,.3);}
+.styled-table td{padding:9px 14px;border-bottom:1px solid rgba(255,255,255,.06);color:#cdd3e8;}
+.styled-table tr:hover td{background:rgba(255,255,255,.03);}
+
+/* CHECKLIST */
+.checklist{list-style:none;margin:10px 0;}
+.checklist li{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);cursor:pointer;font-size:14px;color:#cdd3e8;transition:.2s;}
+.checklist li:hover{color:var(--text);}
+.check-box{min-width:18px;height:18px;border-radius:4px;border:2px solid var(--bdr);display:inline-flex;align-items:center;justify-content:center;transition:.2s;margin-top:2px;}
+.checklist li.checked{color:var(--muted);text-decoration:line-through;}
+.checklist li.checked .check-box{background:var(--a2);border-color:var(--a2);color:#fff;}
+.checklist li.checked .check-box::after{content:'✓';font-size:11px;}
+
+/* HIGHLIGHT BOX */
+.hbox{background:linear-gradient(135deg,rgba(245,166,35,.15),rgba(67,201,151,.1));border-left:4px solid var(--a1);border-radius:0 8px 8px 0;padding:12px 16px;margin:10px 0;}
+.hbox p{font-size:13.5px;color:#cdd3e8;}
+.hbox strong{color:var(--a1);}
+
+/* STAT CARDS */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0;}
+.stat-card{background:var(--surf2);border:1px solid var(--bdr);border-radius:10px;padding:14px;text-align:center;}
+.stat-num{font-size:1.7rem;font-weight:800;font-family:var(--mono);}
+.stat-label{font-size:11px;color:var(--muted);margin-top:3px;}
+
+/* TIMELINE */
+.timeline{margin:14px 0;padding-left:24px;border-left:2px solid var(--a1);}
+.tl-item{position:relative;margin-bottom:20px;padding-left:20px;}
+.tl-dot{position:absolute;left:-31px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--a1);border:2px solid var(--bg);}
+.tl-year{font-family:var(--mono);font-size:11px;color:var(--a1);font-weight:700;margin-bottom:3px;}
+.tl-text{font-size:14px;color:#cdd3e8;line-height:1.6;}
+.tl-text strong{color:var(--text);}
+
+/* QUIZ */
+.quiz-wrap{background:var(--surf);border:1px solid var(--bdr);border-radius:14px;padding:24px;margin-top:16px;}
+.quiz-q{margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--bdr);}
+.quiz-q p{font-size:15px;color:var(--text);font-weight:600;margin-bottom:10px;}
+.quiz-opts label{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:6px;cursor:pointer;font-size:14px;color:#cdd3e8;border:1px solid transparent;transition:.2s;margin-bottom:6px;}
+.quiz-opts label:hover{background:var(--surf2);border-color:var(--bdr);}
+.quiz-opts input[type=radio]{accent-color:var(--a1);}
+.quiz-feedback{font-size:13px;margin-top:8px;padding:8px 12px;border-radius:6px;display:none;}
+.quiz-feedback.correct{background:rgba(67,201,151,.15);border:1px solid rgba(67,201,151,.4);color:var(--a2);}
+.quiz-feedback.wrong{background:rgba(224,92,110,.15);border:1px solid rgba(224,92,110,.4);color:var(--a4);}
+.quiz-btn{background:linear-gradient(135deg,var(--a1),var(--a2));color:#000;border:none;padding:12px 32px;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;transition:.2s;margin-top:8px;}
+.quiz-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(245,166,35,.35);}
+.quiz-score{margin-top:16px;font-size:1.2rem;font-weight:700;text-align:center;}
+
+/* LPG SPECIAL CARDS */
+.lpg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:14px 0;}
+.lpg-card{border-radius:14px;padding:20px 18px;border:2px solid;text-align:center;transition:.3s;cursor:default;}
+.lpg-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);}
+.lpg-card .lpg-letter{font-size:3rem;font-weight:900;font-family:'Crimson Pro',serif;line-height:1;}
+.lpg-card .lpg-word{font-size:1rem;font-weight:700;margin:4px 0;}
+.lpg-card .lpg-def{font-size:12px;color:var(--muted);line-height:1.5;}
+@media(max-width:600px){.lpg-grid{grid-template-columns:1fr;}}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease;}
+.reveal-left{opacity:0;transform:translateX(-28px);transition:opacity .6s ease,transform .6s ease;}
+.reveal-right{opacity:0;transform:translateX(28px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.visible,.reveal-left.visible,.reveal-right.visible{opacity:1;transform:none;}
+
+/* FOOTER */
+.footer{text-align:center;padding:30px;color:var(--muted);font-size:12px;border-top:1px solid var(--bdr);margin-top:48px;}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--bdr),transparent);margin:32px 0;}
+.tag{display:inline-block;background:rgba(245,166,35,.15);border:1px solid rgba(245,166,35,.3);border-radius:4px;padding:1px 7px;font-size:12px;font-family:var(--mono);color:var(--a1);margin:2px;}
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<nav id="side-nav">
+  <div class="nav-dot" data-label="1991 Crisis" onclick="jumpTo('s1')"></div>
+  <div class="nav-dot" data-label="LPG Reforms" onclick="jumpTo('s2')"></div>
+  <div class="nav-dot" data-label="Liberalisation" onclick="jumpTo('s3')"></div>
+  <div class="nav-dot" data-label="Privatisation" onclick="jumpTo('s4')"></div>
+  <div class="nav-dot" data-label="Globalisation" onclick="jumpTo('s5')"></div>
+  <div class="nav-dot" data-label="WTO" onclick="jumpTo('s6')"></div>
+  <div class="nav-dot" data-label="Impact & Critics" onclick="jumpTo('s7')"></div>
+  <div class="nav-dot" data-label="Quiz" onclick="jumpTo('s8')"></div>
+</nav>
+
+<header class="hdr">
+  <div class="hdr-particles" id="hdr-particles"></div>
+  <div class="hdr-badge">📗 NCERT Economics · Part 2 of 3</div>
+  <h1>Economic <span>Reforms &amp; Globalisation</span></h1>
+  <p class="hdr-sub">1991 Crisis · LPG Reforms · Liberalisation · Privatisation · Globalisation · WTO · Balance of Payments — NCERT Class 12 + Standard Sources</p>
+  <div class="hdr-meta">
+    <span class="hdr-chip">🏦 1991 Crisis</span>
+    <span class="hdr-chip">🔓 Liberalisation</span>
+    <span class="hdr-chip">🏭 Privatisation</span>
+    <span class="hdr-chip">🌐 Globalisation</span>
+    <span class="hdr-chip">⚖️ WTO</span>
+    <span class="hdr-chip">📊 BoP</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="toc-title">📑 Table of Contents — Part 2</div>
+  <div class="toc-grid">
+    <a class="toc-link" href="#s1"><span class="sn-sm">S1</span>Economic Crisis of 1991</a>
+    <a class="toc-link" href="#s2"><span class="sn-sm">S2</span>LPG Reforms — Overview</a>
+    <a class="toc-link" href="#s3"><span class="sn-sm">S3</span>Liberalisation</a>
+    <a class="toc-link" href="#s4"><span class="sn-sm">S4</span>Privatisation</a>
+    <a class="toc-link" href="#s5"><span class="sn-sm">S5</span>Globalisation</a>
+    <a class="toc-link" href="#s6"><span class="sn-sm">S6</span>WTO &amp; International Trade</a>
+    <a class="toc-link" href="#s7"><span class="sn-sm">S7</span>Impact, Critics &amp; Balance of Payments</a>
+    <a class="toc-link" href="#s8"><span class="sn-sm">SQ</span>Self-Test Quiz</a>
+  </div>
+</nav>
+
+<div class="main">
+
+<!-- ======= S1: 1991 CRISIS ======= -->
+<div id="s1" class="stitle reveal">
+  <div class="sn gold">S1</div>
+  <h2>The Economic Crisis of 1991 — Why India Opened Up</h2>
+</div>
+
+<div class="cb red reveal">
+  <h3>🚨 The 1991 Balance of Payments Crisis</h3>
+  <p>By 1990–91, India faced its <strong>worst economic crisis since independence</strong>. Foreign exchange reserves had fallen so low that India could only pay for <strong>2 weeks of imports</strong>. India was on the verge of defaulting on its international loans — a humiliation no sovereign nation wants.</p>
+  <ul>
+    <li><strong>Foreign Exchange Reserves:</strong> Fell to $1.2 billion (barely 2 weeks of imports)</li>
+    <li><strong>Fiscal Deficit:</strong> 8.4% of GDP — government was spending far more than it earned</li>
+    <li><strong>Inflation:</strong> Rose to 16.7% in 1991 — prices spiralling</li>
+    <li><strong>Gulf War (1990–91):</strong> Oil prices doubled; Indian workers in Gulf sent less remittances</li>
+    <li><strong>Gold Pledge:</strong> India had to <strong>physically airlift 47 tonnes of gold</strong> to Bank of England and Bank of Japan as collateral for emergency loans</li>
+    <li><strong>IMF Bailout:</strong> India approached IMF and World Bank for a $7 billion loan with conditions</li>
+  </ul>
+</div>
+
+<div class="analogy reveal">
+  <span class="analogy-tag">💡 Daily Life Analogy</span>
+  <h5>1991 Crisis = A Family That Pledged Its Gold at a Pawnshop</h5>
+  <p>Imagine a large joint family that spent more than it earned for years — borrowed heavily for festivals, built an expensive house on loan, and suddenly the breadwinner lost his Gulf job (oil shock). The family's bank balance can't even pay next month's rent. Desperately, they take the gold mangalsutra and bangles to a pawnshop for emergency cash. That was India in 1991 — literally flying its gold reserves to London and Tokyo to survive.</p>
+  <div class="ex-row">
+    <div class="ex-item"><strong>Gold Pledge</strong><span>47 tonnes of gold airlifted — like pawning the family's ancestral jewellery to avoid a debt default.</span></div>
+    <div class="ex-item"><strong>IMF Conditions</strong><span>Like a moneylender saying "I'll lend, but you must stop buying foreign cars, open your shop to competition, and sell some property." That was structural adjustment.</span></div>
+    <div class="ex-item"><strong>Fiscal Deficit</strong><span>Like a shopkeeper whose monthly expenses are ₹10,000 but income is only ₹6,000 — borrowing ₹4,000 every month to survive.</span></div>
+  </div>
+</div>
+
+<div class="fbox reveal">
+  <h4>📅 Timeline: Road to the 1991 Crisis</h4>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1950s–1980s</div><div class="tl-text"><strong>Licence Raj:</strong> Businesses needed government licences for everything. Massive red tape, inefficiency, and corruption. Economy growing at "Hindu rate of growth" (~3.5%).</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1985–89</div><div class="tl-text"><strong>Rajiv Gandhi's partial reforms</strong> — computer imports eased, some liberalisation, but insufficient. Fiscal deficit widened as spending rose.</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1990</div><div class="tl-text"><strong>Gulf War:</strong> Oil prices spiked. 1 lakh Indian workers returned from Gulf. Remittances fell sharply. Political instability — three PMs in 2 years.</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">Jan–Jun 1991</div><div class="tl-text"><strong>Crisis peak:</strong> Credit rating downgraded. Foreign banks stopped lending. Reserves hit rock bottom. Gold pledged abroad. India approached IMF.</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">July 1991</div><div class="tl-text"><strong>New Economic Policy (NEP) 1991:</strong> PM Narasimha Rao + FM Dr. Manmohan Singh announced landmark LPG reforms — opening India to the world.</div></div>
+  </div>
+</div>
+
+<div class="hbox reveal">
+  <p><strong>Famous Quote:</strong> Dr. Manmohan Singh, presenting the 1991 budget, quoted Victor Hugo: <em>"No power on earth can stop an idea whose time has come."</em> He said India's integration with the global economy was that idea.</p>
+</div>
+
+<div class="g2 reveal">
+  <div class="cb gold">
+    <h3>😓 Pre-Reform Problems ("Licence Raj")</h3>
+    <ul>
+      <li><strong>Industrial Licensing:</strong> Every factory needed a licence — years of delay</li>
+      <li><strong>MRTP Act:</strong> Monopolies restricted — large firms couldn't grow freely</li>
+      <li><strong>Import Substitution:</strong> High tariffs blocked foreign competition</li>
+      <li><strong>Public Sector Dominance:</strong> PSUs inefficient, loss-making</li>
+      <li><strong>Capital Controls:</strong> Foreign investment tightly restricted</li>
+      <li><strong>"Hindu Rate of Growth":</strong> Economist Raj Krishna's term for India's ~3.5% growth (1950–1980)</li>
+    </ul>
+  </div>
+  <div class="cb green">
+    <h3>🎯 IMF Conditionalities (Structural Adjustment)</h3>
+    <ul>
+      <li>Reduce fiscal deficit — cut government spending</li>
+      <li>Devalue the rupee to boost exports</li>
+      <li>Remove import restrictions</li>
+      <li>Reduce subsidies</li>
+      <li>Privatise public sector enterprises</li>
+      <li>Open economy to foreign investment</li>
+      <li>These conditions triggered India's LPG reforms</li>
+    </ul>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ======= S2: LPG OVERVIEW ======= -->
+<div id="s2" class="stitle reveal">
+  <div class="sn green">S2</div>
+  <h2>New Economic Policy 1991 — LPG Reforms</h2>
+</div>
+
+<div class="lpg-grid reveal">
+  <div class="lpg-card" style="background:rgba(79,142,247,.12);border-color:rgba(79,142,247,.4);">
+    <div class="lpg-letter" style="color:#4f8ef7;">L</div>
+    <div class="lpg-word" style="color:#4f8ef7;">Liberalisation</div>
+    <div class="lpg-def">Removing government restrictions and controls from the economy. Dismantling the Licence Raj. Letting markets operate freely.</div>
+  </div>
+  <div class="lpg-card" style="background:rgba(67,201,151,.12);border-color:rgba(67,201,151,.4);">
+    <div class="lpg-letter" style="color:#43c997;">P</div>
+    <div class="lpg-word" style="color:#43c997;">Privatisation</div>
+    <div class="lpg-def">Transferring ownership/management of public sector to private sector. Disinvestment of government stakes in PSUs.</div>
+  </div>
+  <div class="lpg-card" style="background:rgba(245,166,35,.12);border-color:rgba(245,166,35,.4);">
+    <div class="lpg-letter" style="color:#f5a623;">G</div>
+    <div class="lpg-word" style="color:#f5a623;">Globalisation</div>
+    <div class="lpg-def">Integrating India's economy with the world economy. Opening to foreign trade, investment, technology, and ideas.</div>
+  </div>
+</div>
+
+<div class="analogy reveal">
+  <span class="analogy-tag">💡 Daily Life Analogy</span>
+  <h5>LPG = Transforming a Closed Colony into an Open Market</h5>
+  <p>Imagine a colony where all shops needed the secretary's permission (Licence Raj). Only colony members could run shops. Foreign items were banned. Then one day the rules changed: L — anyone can open any shop without permission. P — the colony's common hall is sold to a private event company. G — outsiders can bring their goods and open shops too. The colony transforms into a bustling open bazaar. That's what LPG did to India's economy in 1991.</p>
+  <div class="ex-row">
+    <div class="ex-item"><strong>L — Liberalisation</strong><span>Like removing the "permission slip" rule — Ambani no longer needs to ask Delhi before building a new refinery.</span></div>
+    <div class="ex-item"><strong>P — Privatisation</strong><span>Like selling the colony's common generator to a private company that runs it more efficiently.</span></div>
+    <div class="ex-item"><strong>G — Globalisation</strong><span>Like allowing Amazon and Flipkart to deliver in the colony — competition from outside brings better goods at lower prices.</span></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ======= S3: LIBERALISATION ======= -->
+<div id="s3" class="stitle reveal">
+  <div class="sn blue">S3</div>
+  <h2>Liberalisation — Breaking the Licence Raj</h2>
+</div>
+
+<div class="cb blue reveal">
+  <h3>🔓 What is Liberalisation?</h3>
+  <p>Liberalisation refers to the <strong>removal of unnecessary controls and restrictions</strong> on economic activity. It means giving <strong>freedom to businesses and markets</strong> to operate without excessive government intervention. In 1991, India dismantled the elaborate "Licence-Permit-Quota Raj."</p>
+</div>
+
+<!-- Liberalisation components — clickable stage cards -->
+<div class="fbox reveal">
+  <h4>🔑 Key Components of Liberalisation — Click Each to Expand</h4>
+  <div class="stage-grid">
+    <div class="stage-card" onclick="toggleStage('L1')"><div class="sc-icon">📜</div><div class="sc-title">Industrial Licensing</div><div class="sc-sub">Abolished for most industries</div></div>
+    <div class="stage-card" onclick="toggleStage('L2')"><div class="sc-icon">🏦</div><div class="sc-title">Financial Sector</div><div class="sc-sub">Banking & capital market reforms</div></div>
+    <div class="stage-card" onclick="toggleStage('L3')"><div class="sc-icon">💱</div><div class="sc-title">Tax Reforms</div><div class="sc-sub">Rationalisation of direct & indirect taxes</div></div>
+    <div class="stage-card" onclick="toggleStage('L4')"><div class="sc-icon">🌐</div><div class="sc-title">Foreign Exchange</div><div class="sc-sub">FERA → FEMA; rupee convertibility</div></div>
+    <div class="stage-card" onclick="toggleStage('L5')"><div class="sc-icon">📦</div><div class="sc-title">Trade Policy</div><div class="sc-sub">Tariff reduction; QR removal</div></div>
+    <div class="stage-card" onclick="toggleStage('L6')"><div class="sc-icon">🏢</div><div class="sc-title">MRTP Reforms</div><div class="sc-sub">End of monopoly restrictions</div></div>
+  </div>
+  <div id="stage-detail-L1" class="stage-detail-panel">
+    <h5>🔓 Industrial De-licensing</h5>
+    <p>Before 1991: Businesses needed a government licence to produce goods. After 1991: Industrial licensing <strong>abolished for all except 6 industries</strong> (related to security, hazardous substances, environmental concerns). These include: arms & ammunition, atomic energy, alcohol, cigarettes, hazardous chemicals, aerospace & defence electronics.</p>
+    <ul><li>Public sector monopoly reduced — only 2 industries reserved for PSUs (atomic energy, railways)</li><li>Small Scale Industries (SSI) reservation list reduced from 800+ to 20 items</li><li>MRTP (Monopolies and Restrictive Trade Practices) Act replaced by Competition Act 2002</li></ul>
+  </div>
+  <div id="stage-detail-L2" class="stage-detail-panel">
+    <h5>🏦 Financial Sector Reforms</h5>
+    <ul>
+      <li><strong>RBI's role changed:</strong> From controller to regulator — more autonomy to commercial banks</li>
+      <li><strong>Interest rates deregulated:</strong> Banks can set their own lending rates (earlier fixed by RBI)</li>
+      <li><strong>Private banks allowed:</strong> HDFC Bank, ICICI Bank, Axis Bank entered the scene post-1994</li>
+      <li><strong>Foreign banks permitted</strong> to open branches in India</li>
+      <li><strong>SEBI strengthened:</strong> Capital market regulator given statutory powers (1992)</li>
+      <li><strong>Mutual Funds:</strong> Private mutual funds allowed; UTI monopoly ended</li>
+      <li><strong>SLR &amp; CRR reduced</strong> — banks freed to lend more</li>
+    </ul>
+  </div>
+  <div id="stage-detail-L3" class="stage-detail-panel">
+    <h5>💱 Tax Reforms (Chellaiah Committee)</h5>
+    <ul>
+      <li>Personal income tax rates <strong>reduced from 56% to 30%</strong> — incentivise compliance</li>
+      <li>Corporate tax reduced — boost investment</li>
+      <li>Customs duties reduced — encourage imports of capital goods</li>
+      <li>Introduction of <strong>GST (2017)</strong> — unified indirect tax ("One Nation One Tax")</li>
+      <li>Minimum Alternate Tax (MAT) introduced to tax zero-tax companies</li>
+      <li>Tax administration modernised — PAN, e-filing, faceless assessment</li>
+    </ul>
+  </div>
+  <div id="stage-detail-L4" class="stage-detail-panel">
+    <h5>💰 Foreign Exchange Reforms</h5>
+    <ul>
+      <li><strong>FERA (1973) replaced by FEMA (1999):</strong> Foreign Exchange Management Act — civil offence instead of criminal</li>
+      <li><strong>Rupee made convertible</strong> on Current Account (1994) — can exchange rupee for trade purposes freely</li>
+      <li><strong>Market-determined exchange rate</strong> — rupee value set by demand-supply (Liberalised Exchange Rate Management System — LERMS 1992)</li>
+      <li><strong>Rupee devalued in 1991:</strong> By 18–19% to boost exports and reduce imports</li>
+    </ul>
+  </div>
+  <div id="stage-detail-L5" class="stage-detail-panel">
+    <h5>📦 Trade Policy Liberalisation</h5>
+    <ul>
+      <li>Import licensing abolished for most goods</li>
+      <li><strong>Quantitative Restrictions (QRs)</strong> on imports removed</li>
+      <li>Custom duty rates slashed dramatically: peak rate from 150% → 10% (now)</li>
+      <li>Export promotion — SEZs, Export Oriented Units (EOUs)</li>
+      <li>WTO commitments honoured — phased reduction of trade barriers</li>
+      <li>Free Trade Agreements (FTAs) signed with ASEAN, Korea, Japan, UAE</li>
+    </ul>
+  </div>
+  <div id="stage-detail-L6" class="stage-detail-panel">
+    <h5>🏢 MRTP Reforms & Competition Law</h5>
+    <ul>
+      <li><strong>MRTP Act 1969 abolished</strong> — it prevented large companies from growing (asset limit ₹100 crore)</li>
+      <li>Companies like Tata, Birla, Reliance could now expand freely</li>
+      <li><strong>Competition Act 2002 + Competition Commission of India (CCI)</strong> — now focuses on anti-competitive behaviour, not size</li>
+      <li>Mergers and acquisitions regulated by CCI for market dominance</li>
+    </ul>
+  </div>
+</div>
+
+<div class="analogy reveal">
+  <span class="analogy-tag">💡 Daily Life Analogy</span>
+  <h5>Liberalisation = Removing Traffic Signals on an Open Highway</h5>
+  <p>The Licence Raj was like having a traffic signal at every 100 metres on a National Highway — every truck (business) had to stop and get a stamp of approval before moving forward. Liberalisation removed 90% of those signals, letting businesses cruise at their own speed. But CCI (Competition Commission) acts like traffic police — you can drive fast, but no reckless driving (monopoly abuse) allowed.</p>
+  <div class="ex-row">
+    <div class="ex-item"><strong>Industrial Licensing</strong><span>Like removing the requirement to get an NOC from 12 offices before opening a manufacturing unit — now you just register and start.</span></div>
+    <div class="ex-item"><strong>Private Banks</strong><span>Before 1994, only PSU banks existed. Post-reform, HDFC Bank was like a new, faster private courier service competing with India Post.</span></div>
+    <div class="ex-item"><strong>Tax Reform</strong><span>Reducing income tax from 56% to 30% is like a landlord reducing rent — more tenants come in, total rent collected rises.</span></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ======= S4: PRIVATISATION ======= -->
+<div id="s4" class="stitle reveal">
+  <div class="sn red">S4</div>
+  <h2>Privatisation — PSUs and Disinvestment</h2>
+</div>
+
+<div class="cb green reveal">
+  <h3>🏭 What is Privatisation?</h3>
+  <p>Privatisation means <strong>transferring ownership or management</strong> of government (public) enterprises to the private sector. It can be:</p>
+  <ul>
+    <li><strong>Full Privatisation:</strong> Government sells 100% of its stake (e.g., Videsh Sanchar Nigam Limited — VSNL sold to Tata in 2002)</li>
+    <li><strong>Partial Privatisation (Disinvestment):</strong> Government retains majority but sells some shares (e.g., LIC IPO 2022 — GoI diluted 3.5% stake)</li>
+    <li><strong>Denationalisation:</strong> Reverse of nationalisation — rare</li>
+    <li><strong>Contractualisation:</strong> Private firms manage PSUs under contract</li>
+  </ul>
+</div>
+
+<div class="analogy reveal">
+  <span class="analogy-tag">💡 Daily Life Analogy</span>
+  <h5>Privatisation = Handing the Colony's Ration Shop to a Private Grocer</h5>
+  <p>The colony's ration shop (PSU) was run by a government-appointed manager — shelves were half-empty, staff was lethargic, and you waited 2 hours in a queue. The colony decided to sell the shop to a private grocer (privatisation). Now it's a 24/7 supermarket — better stock, air conditioning, UPI payment. But critics say: the grocer now charges market rates, so the poorest residents can't afford the goods anymore.</p>
+  <div class="ex-row">
+    <div class="ex-item"><strong>Disinvestment</strong><span>Like the colony selling 30% of the ration shop to a private party but keeping 70% control — profits shared but management improves.</span></div>
+    <div class="ex-item"><strong>Strategic Sale</strong><span>Like selling 51%+ to a private firm that takes management control — Air India sold to Tata Sons in 2022 is a perfect example.</span></div>
+    <div class="ex-item"><strong>Maharatna PSUs</strong><span>Like keeping the best shops under colony control — ONGC, SAIL, BHEL still government-owned because they're strategic.</span></div>
+  </div>
+</div>
+
+<div class="fbox reveal">
+  <h4>📊 India's Disinvestment — Key Cases</h4>
+  <div class="bar-wrap">
+    <div class="bar-row"><span class="bar-label">VSNL → Tata (2002)</span><div class="bar-track"><div class="bar-fill" data-w="100" style="background:#e05c6e;"><span>Full Strategic Sale</span></div></div></div>
+    <div class="bar-row"><span class="bar-label">BALCO → Vedanta (2001)</span><div class="bar-track"><div class="bar-fill" data-w="51" style="background:#f5a623;"><span>51% sold</span></div></div></div>
+    <div class="bar-row"><span class="bar-label">Air India → Tata (2022)</span><div class="bar-track"><div class="bar-fill" data-w="100" style="background:#43c997;"><span>Full privatisation ✈️</span></div></div></div>
+    <div class="bar-row"><span class="bar-label">LIC IPO (2022)</span><div class="bar-track"><div class="bar-fill" data-w="35" style="background:#4f8ef7;"><span>3.5% stake diluted</span></div></div></div>
+    <div class="bar-row"><span class="bar-label">IDBI Bank (proposed)</span><div class="bar-track"><div class="bar-fill" data-w="60" style="background:#b97cf8;"><span>Strategic disinvestment ongoing</span></div></div></div>
+  </div>
+</div>
+
+<div class="g2 reveal">
+  <div class="cb gold">
+    <h3>✅ Rationale FOR Privatisation</h3>
+    <ul>
+      <li>PSUs are often <strong>inefficient, overstaffed and loss-making</strong></li>
+      <li>Reduces burden on government budget</li>
+      <li>Improves productivity and service quality</li>
+      <li>Private firms bring in capital, technology, management expertise</li>
+      <li>Generates revenue for the government (disinvestment proceeds)</li>
+      <li>Allows government to focus on governance, not business</li>
+    </ul>
+  </div>
+  <div class="cb red">
+    <h3>❌ Arguments AGAINST Privatisation</h3>
+    <ul>
+      <li>Private firms motivated by profit — may ignore social goals</li>
+      <li>Monopoly privatisation can harm consumers (price rise)</li>
+      <li>Workers may face job losses, wage cuts</li>
+      <li>Strategic sectors (defence, energy) may risk national security</li>
+      <li>Undervaluation of PSUs — public assets sold cheap</li>
+      <li>Regional disparities may worsen</li>
+    </ul>
+  </div>
+</div>
+
+<div class="cb blue reveal">
+  <h3>🏆 Categories of PSUs in India</h3>
+  <div style="overflow-x:auto;">
+  <table class="styled-table">
+    <tr><th>Category</th><th>Net Worth/Turnover Criteria</th><th>Privileges</th><th>Examples</th></tr>
+    <tr><td><strong>Maharatna</strong></td><td>Net profit ₹5,000 cr avg; turnover ₹25,000 cr</td><td>Can invest ₹5,000 cr independently</td><td>ONGC, NTPC, SAIL, BHEL, Coal India, IOC</td></tr>
+    <tr><td><strong>Navratna</strong></td><td>Score 60/100 on parameters</td><td>Can invest ₹1,000 cr independently</td><td>HPCL, BPCL, MTNL, HAL, BEL</td></tr>
+    <tr><td><strong>Miniratna</strong></td><td>Net profit for 3 consecutive years</td><td>Limited autonomy</td><td>AAI, BEML, IRCON, MMTC</td></tr>
+  </table>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ======= S5: GLOBALISATION ======= -->
+<div id="s5" class="stitle reveal">
+  <div class="sn purp">S5</div>
+  <h2>Globalisation — Integrating with the World Economy</h2>
+</div>
+
+<div class="cb purp reveal">
+  <h3>🌐 What is Globalisation?</h3>
+  <p>Globalisation is the process of <strong>rapid integration and interconnection</strong> of different countries through trade, investment, technology, and people. It means treating the whole world as a single market. The International Monetary Fund defines it as "the growing economic interdependence of countries worldwide."</p>
+  <ul>
+    <li><strong>Foreign Trade:</strong> Export and import of goods and services across borders</li>
+    <li><strong>Foreign Investment:</strong> FDI (direct) and FII/FPI (portfolio) capital flows</li>
+    <li><strong>Technology Transfer:</strong> Sharing of technology, patents, and knowledge</li>
+    <li><strong>Labour Migration:</strong> Movement of skilled and unskilled workers across countries</li>
+    <li><strong>Cultural Globalisation:</strong> Spread of ideas, culture, media, language</li>
+  </ul>
+</div>
+
+<div class="analogy reveal">
+  <span class="analogy-tag">💡 Daily Life Analogy</span>
+  <h5>Globalisation = Your Varanasi Breakfast Goes International</h5>
+  <p>Think about your morning routine: You wake up to a Samsung (Korean) alarm, brush with Colgate (American) toothpaste, drink Nescafé (Swiss) coffee, scroll Instagram (American app), wear a Zara (Spanish) t-shirt, and hail an Ola cab (Indian-SoftBank) to a job at an IBM (American) office. Meanwhile, a silk saree woven in Varanasi is being sold in a boutique in Paris. This two-way flow of products, companies, jobs, and culture is globalisation.</p>
+  <div class="ex-row">
+    <div class="ex-item"><strong>FDI (Direct Investment)</strong><span>Samsung building a phone factory in Noida — bringing jobs, technology, capital directly into India.</span></div>
+    <div class="ex-item"><strong>FII (Portfolio Investment)</strong><span>A US pension fund buying Reliance shares on NSE — foreign money flows in but no physical factory built.</span></div>
+    <div class="ex-item"><strong>Outsourcing</strong><span>American companies sending call centre work to Bengaluru — India exports services, earns dollars, creates IT jobs.</span></div>
+    <div class="ex-item"><strong>BPO/IT Boom</strong><span>Infosys, TCS, Wipro became global firms because globalisation allowed them to serve clients worldwide without moving abroad.</span></div>
+  </div>
+</div>
+
+<div class="fbox reveal">
+  <h4>📊 India's Trade & FDI Growth after 1991 (Key Indicators)</h4>
+  <div class="bar-wrap">
+    <div class="bar-row"><span class="bar-label">Exports (% of GDP)</span><div class="bar-track"><div class="bar-fill" data-w="52" style="background:#43c997;"><span>~21% (2022) vs 7% (1991)</span></div></div></div>
+    <div class="bar-row"><span class="bar-label">FDI Inflow (2022-23)</span><div class="bar-track"><div class="bar-fill" data-w="83" style="background:#f5a623;"><span>$71 billion</span></div></div></div>
+    <div class="bar-row"><span class="bar-label">IT/BPO Exports</span><div class="bar-track"><div class="bar-fill" data-w="90" style="background:#4f8ef7;"><span>$245 billion (2022-23)</span></div></div></div>
+    <div class="bar-row"><span class="bar-label">Forex Reserves</span><div class="bar-track"><div class="bar-fill" data-w="95" style="background:#b97cf8;"><span>$600+ billion (2024) vs $1.2 bn (1991)</span></div></div></div>
+    <div class="bar-row"><span class="bar-label">GDP Growth (avg post-91)</span><div class="bar-track"><div class="bar-fill" data-w="70" style="background:#e05c6e;"><span>~6.5% per year</span></div></div></div>
+  </div>
+</div>
+
+<div class="cb gold reveal">
+  <h3>📥 FDI vs FII — Key Differences</h3>
+  <div style="overflow-x:auto;">
+  <table class="styled-table">
+    <tr><th>Aspect</th><th>FDI (Foreign Direct Investment)</th><th>FII/FPI (Foreign Portfolio Investment)</th></tr>
+    <tr><td>Definition</td><td>Investment in physical assets — factories, companies</td><td>Investment in stocks, bonds, securities</td></tr>
+    <tr><td>Control</td><td>Investor has management control</td><td>No management control</td></tr>
+    <tr><td>Stability</td><td>Long-term, stable</td><td>Short-term, volatile ("hot money")</td></tr>
+    <tr><td>Job Creation</td><td>Yes — direct employment</td><td>Indirect only</td></tr>
+    <tr><td>Example</td><td>Samsung factory in Noida, Walmart in India</td><td>US fund buying Infosys shares on NSE</td></tr>
+    <tr><td>Risk</td><td>Lower risk of sudden outflow</td><td>Can exit overnight — currency risk</td></tr>
+  </table>
+  </div>
+</div>
+
+<div class="collapsible reveal" id="coll-glob">
+  <div class="coll-header" onclick="toggleColl('glob')">
+    <h4>🔍 Outsourcing, BPO & India's Services Revolution — Expand</h4>
+    <span class="coll-arrow">▼</span>
+  </div>
+  <div class="coll-body">
+    <div class="coll-inner">
+      <div class="cb blue" style="margin:6px 0;">
+        <h3>💻 India's IT & Services Globalisation</h3>
+        <p>One of globalisation's biggest gifts to India was the <strong>outsourcing revolution</strong>. Companies in USA, UK, and Europe found they could save 60–70% of costs by routing back-office work, software development, customer support, and financial services to India.</p>
+        <ul>
+          <li><strong>BPO (Business Process Outsourcing):</strong> Call centres, data entry, HR processing</li>
+          <li><strong>KPO (Knowledge Process Outsourcing):</strong> Legal research, financial analysis, medical transcription</li>
+          <li><strong>IT Services:</strong> Software development, cloud management, cybersecurity</li>
+          <li><strong>India's advantage:</strong> Large English-speaking workforce, cheaper wages, time-zone overlap</li>
+          <li>India's IT sector employs 5.4 million people directly and 15 million indirectly (NASSCOM 2023)</li>
+        </ul>
+      </div>
+      <div class="cb green" style="margin:6px 0;">
+        <h3>🌍 Multinational Corporations (MNCs) in India</h3>
+        <p>MNCs are companies that operate in more than one country. They bring capital, technology, jobs and global management practices. Examples in India:</p>
+        <ul>
+          <li><strong>Manufacturing:</strong> Samsung, Apple suppliers, Maruti-Suzuki, Hyundai, Boeing</li>
+          <li><strong>Services:</strong> Google, Microsoft, Amazon, Goldman Sachs India</li>
+          <li><strong>Retail:</strong> IKEA, Decathlon, H&M</li>
+          <li><strong>Concerns:</strong> MNCs may repatriate profits, exploit weak labour laws, crowd out domestic firms, transfer pricing</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ======= S6: WTO ======= -->
+<div id="s6" class="stitle reveal">
+  <div class="sn gold">S6</div>
+  <h2>World Trade Organisation (WTO) &amp; International Trade</h2>
+</div>
+
+<div class="cb gold reveal">
+  <h3>⚖️ World Trade Organisation (WTO)</h3>
+  <p>The <span class="tag">WTO</span> was established on <strong>1 January 1995</strong>, replacing GATT (General Agreement on Tariffs and Trade, 1948). It is the <strong>global watchdog for international trade rules</strong> — ensuring trade flows smoothly, fairly, and predictably.</p>
+  <ul>
+    <li><strong>Headquarters:</strong> Geneva, Switzerland</li>
+    <li><strong>Members:</strong> 164 countries (as of 2024) — covering 98% of world trade</li>
+    <li><strong>India:</strong> Founding member of WTO (1 January 1995)</li>
+    <li><strong>Dispute Settlement:</strong> Countries can bring trade disputes to the WTO for binding rulings</li>
+    <li><strong>Current DG:</strong> Ngozi Okonjo-Iweala (Nigeria) — first African and first woman DG</li>
+  </ul>
+</div>
+
+<div class="analogy reveal">
+  <span class="analogy-tag">💡 Daily Life Analogy</span>
+  <h5>WTO = The Supreme Court of Global Trade</h5>
+  <p>Imagine every country is a shopkeeper in a massive international bazaar. WTO is the bazaar's management committee and Supreme Court combined. It sets the rules: "No shopkeeper can charge foreigners more than locals" (MFN principle). "You can't block foreign goods without reason" (free trade principle). And if two shopkeepers fight — say, India says "USA is dumping cheap solar panels" — they take the case to WTO's dispute panel for a binding verdict, like going to court.</p>
+  <div class="ex-row">
+    <div class="ex-item"><strong>MFN Principle</strong><span>Most Favoured Nation — whatever trade terms you give your best partner, you must give all WTO members. No secret deals with one country.</span></div>
+    <div class="ex-item"><strong>Dispute Settlement</strong><span>Like a court — India vs USA on steel tariffs: both present arguments, WTO panel rules. Losers must comply or face retaliation.</span></div>
+    <div class="ex-item"><strong>TRIPS</strong><span>Trade-Related IPR Agreement — like trademark law for the whole world. A pharma company's patent is protected in all 164 countries.</span></div>
+  </div>
+</div>
+
+<div class="fbox reveal">
+  <h4>📋 Key WTO Agreements — Click to Read Details</h4>
+  <div class="stage-grid">
+    <div class="stage-card" onclick="toggleStage('W1')"><div class="sc-icon">📦</div><div class="sc-title">GATT</div><div class="sc-sub">Goods Trade Agreement</div></div>
+    <div class="stage-card" onclick="toggleStage('W2')"><div class="sc-icon">🛎️</div><div class="sc-title">GATS</div><div class="sc-sub">Services Trade Agreement</div></div>
+    <div class="stage-card" onclick="toggleStage('W3')"><div class="sc-icon">💡</div><div class="sc-title">TRIPS</div><div class="sc-sub">Intellectual Property Rights</div></div>
+    <div class="stage-card" onclick="toggleStage('W4')"><div class="sc-icon">🌾</div><div class="sc-title">AoA</div><div class="sc-sub">Agreement on Agriculture</div></div>
+    <div class="stage-card" onclick="toggleStage('W5')"><div class="sc-icon">🔗</div><div class="sc-title">TRIMS</div><div class="sc-sub">Trade-Related Investment Measures</div></div>
+    <div class="stage-card" onclick="toggleStage('W6')"><div class="sc-icon">🤝</div><div class="sc-title">Special & Diff. Treatment</div><div class="sc-sub">Concessions for developing nations</div></div>
+  </div>
+  <div id="stage-detail-W1" class="stage-detail-panel">
+    <h5>GATT — General Agreement on Tariffs and Trade (Goods)</h5>
+    <p>Core WTO agreement covering trade in <strong>physical goods</strong>. Key principles:</p>
+    <ul>
+      <li><strong>MFN (Most Favoured Nation):</strong> Equal treatment for all trading partners</li>
+      <li><strong>National Treatment:</strong> Imported goods treated same as domestic goods (once inside)</li>
+      <li><strong>Tariff Binding:</strong> Countries commit to maximum tariff rates ("bound rates")</li>
+      <li><strong>Anti-Dumping:</strong> Countries can impose extra duties if foreign goods are being sold below cost price</li>
+    </ul>
+  </div>
+  <div id="stage-detail-W2" class="stage-detail-panel">
+    <h5>GATS — General Agreement on Trade in Services</h5>
+    <p>Covers trade in <strong>services</strong> — education, banking, telecom, healthcare, tourism. Services trade is growing faster than goods trade globally.</p>
+    <ul>
+      <li>India benefits hugely — IT, software, financial services, medical tourism</li>
+      <li>Mode 4 (movement of people) — allows Indian IT professionals to work abroad temporarily</li>
+      <li>India pushes for easier visa norms under Mode 4 negotiations</li>
+    </ul>
+  </div>
+  <div id="stage-detail-W3" class="stage-detail-panel">
+    <h5>TRIPS — Trade-Related Intellectual Property Rights</h5>
+    <p>Sets <strong>minimum standards for patents, copyrights, trademarks, geographical indications</strong> (like Basmati rice, Darjeeling tea, Varanasi silk).</p>
+    <ul>
+      <li><strong>India vs USA on Basmati Rice:</strong> India successfully defended Basmati as a GI product — US company RiceTec could not patent "Basmati" globally</li>
+      <li><strong>TRIPS & Pharma:</strong> Controversial — allows compulsory licensing of patented medicines in health emergencies (India used this for HIV drugs)</li>
+      <li>Patent protection: 20 years minimum</li>
+    </ul>
+  </div>
+  <div id="stage-detail-W4" class="stage-detail-panel">
+    <h5>AoA — Agreement on Agriculture</h5>
+    <p>Most <strong>controversial WTO agreement for India</strong>. Requires countries to reduce agricultural subsidies and open farm markets to competition.</p>
+    <ul>
+      <li><strong>India's concern:</strong> India's 1.4 billion poor depend on cheap food — MSP and PDS involve large subsidies</li>
+      <li><strong>"Peace Clause" (Bali Package 2013):</strong> India negotiated immunity from subsidy-limit violations for food security purposes</li>
+      <li>India along with G33 group (developing countries) pushes for a permanent solution on public stockholding for food security</li>
+    </ul>
+  </div>
+  <div id="stage-detail-W5" class="stage-detail-panel">
+    <h5>TRIMS — Trade-Related Investment Measures</h5>
+    <p>Prohibits certain domestic policies that distort trade. Countries cannot:</p>
+    <ul>
+      <li>Force foreign investors to use local inputs (local content requirements)</li>
+      <li>Restrict foreign exchange for import payments</li>
+      <li>Require export performance from foreign firms</li>
+      <li>Impact on India: Cannot mandate 100% local sourcing for foreign-funded companies</li>
+    </ul>
+  </div>
+  <div id="stage-detail-W6" class="stage-detail-panel">
+    <h5>Special and Differential Treatment (S&DT) for Developing Countries</h5>
+    <ul>
+      <li>Developing countries get <strong>longer timeframes</strong> to implement WTO commitments</li>
+      <li><strong>GSP (Generalised System of Preferences):</strong> Developed countries give lower tariffs to developing country exports</li>
+      <li>USA withdrew GSP benefits for India in 2019 — India's exports affected</li>
+      <li>India advocates for "development round" to ensure WTO rules benefit poorer nations</li>
+    </ul>
+  </div>
+</div>
+
+<div class="cb red reveal">
+  <h3>🇮🇳 India and WTO — Key Positions</h3>
+  <div class="tab-bar">
+    <div class="rtab active" onclick="showRtab('wto1')">India's Wins</div>
+    <div class="rtab" onclick="showRtab('wto2')">India's Challenges</div>
+    <div class="rtab" onclick="showRtab('wto3')">Doha Round</div>
+  </div>
+  <div id="rt-wto1" class="rtab-panel show">
+    <ul>
+      <li>✅ <strong>Basmati Rice GI:</strong> Protected from foreign patent claims</li>
+      <li>✅ <strong>Compulsory Licensing of Drugs:</strong> India can produce generic HIV/Cancer drugs</li>
+      <li>✅ <strong>Peace Clause (2013):</strong> Temporary exemption from food subsidy limits — protects PDS, MSP</li>
+      <li>✅ <strong>IT Agreement:</strong> Zero tariff on IT products — boosts Indian tech exports</li>
+      <li>✅ <strong>Solar Panel dispute vs USA (2016):</strong> India won — domestic content requirement ruled as non-violation</li>
+      <li>✅ <strong>Services mode 4:</strong> Indian IT professionals can work on short-term contracts abroad</li>
+    </ul>
+  </div>
+  <div id="rt-wto2" class="rtab-panel">
+    <ul>
+      <li>⚠️ <strong>Agriculture subsidies under pressure:</strong> AoA limits India's farm support — threat to MSP system</li>
+      <li>⚠️ <strong>TRIPS pharma patents:</strong> Longer patent protection delays cheap generic drug availability</li>
+      <li>⚠️ <strong>E-commerce moratorium:</strong> India opposes permanent moratorium on customs duties on electronic transmissions (digital goods)</li>
+      <li>⚠️ <strong>Services liberalisation pressure:</strong> India must open banking, insurance, retail further</li>
+      <li>⚠️ <strong>GSP withdrawal by USA (2019):</strong> Lost preferential market access for Indian goods</li>
+    </ul>
+  </div>
+  <div id="rt-wto3" class="rtab-panel">
+    <ul>
+      <li><strong>Doha Development Round (2001-present):</strong> Launched to make trade rules fairer for developing nations — agriculture, services, IP</li>
+      <li>Called "Development Round" — supposed to address poor country concerns</li>
+      <li><strong>DEADLOCKED since 2008:</strong> USA vs India-China on agriculture subsidies</li>
+      <li>Bali Package (2013): Trade Facilitation Agreement — partial success</li>
+      <li>MC13 (2024, Abu Dhabi): Doha Round officially abandoned — new plurilateral approach adopted</li>
+      <li>India leads G33 group (47 developing countries) in pushing food security agenda</li>
+    </ul>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ======= S7: IMPACT & CRITICS ======= -->
+<div id="s7" class="stitle reveal">
+  <div class="sn blue">S7</div>
+  <h2>Impact of Reforms, Critics &amp; Balance of Payments</h2>
+</div>
+
+<div class="fbox reveal">
+  <h4>📊 India's Economic Transformation — Before vs After 1991</h4>
+  <div style="overflow-x:auto;">
+  <table class="styled-table">
+    <tr><th>Indicator</th><th>Pre-Reform (1991)</th><th>Post-Reform (2023-24)</th><th>Change</th></tr>
+    <tr><td>GDP Growth Rate</td><td>~3.5% ('Hindu rate')</td><td>7–8% avg</td><td style="color:#43c997;">⬆️ Doubled+</td></tr>
+    <tr><td>GDP (nominal)</td><td>$266 billion</td><td>$3.7 trillion</td><td style="color:#43c997;">⬆️ 14x increase</td></tr>
+    <tr><td>Per Capita Income</td><td>~$300</td><td>~$2,600</td><td style="color:#43c997;">⬆️ 8x increase</td></tr>
+    <tr><td>Forex Reserves</td><td>$1.2 billion</td><td>$600+ billion</td><td style="color:#43c997;">⬆️ 500x increase</td></tr>
+    <tr><td>Poverty Rate</td><td>~55%</td><td>~11.9% (MPI 2023)</td><td style="color:#43c997;">⬇️ Dramatic fall</td></tr>
+    <tr><td>FDI Inflow</td><td>Negligible</td><td>$71 billion (2022-23)</td><td style="color:#43c997;">⬆️ Massive rise</td></tr>
+    <tr><td>IT Exports</td><td>Negligible</td><td>$245 billion</td><td style="color:#43c997;">⬆️ Brand new sector</td></tr>
+    <tr><td>Mobile subscribers</td><td>0</td><td>1.17 billion</td><td style="color:#43c997;">⬆️ New industry</td></tr>
+  </table>
+  </div>
+</div>
+
+<div class="g2 reveal">
+  <div class="cb green">
+    <h3>✅ Positive Impacts of LPG Reforms</h3>
+    <ul>
+      <li>GDP growth accelerated — India became world's 5th largest economy</li>
+      <li>Poverty declined dramatically — 415 million lifted out in 15 years</li>
+      <li>IT/BPO sector created — largest services exporter</li>
+      <li>Consumer choice exploded — 1991: one phone brand (BSNL); now hundreds</li>
+      <li>Foreign exchange reserves surged — from ₹2 weeks to ₹1 year of import cover</li>
+      <li>Financial inclusion expanded — banks, mobile banking in remote areas</li>
+      <li>Middle class grew from 80 million (1990) to 350 million (2022)</li>
+    </ul>
+  </div>
+  <div class="cb red">
+    <h3>❌ Criticisms of LPG Reforms</h3>
+    <ul>
+      <li><strong>Rising Inequality:</strong> Gini coefficient increased — rich got richer faster</li>
+      <li><strong>Jobless Growth:</strong> GDP grew but not enough quality jobs — especially for unskilled workers</li>
+      <li><strong>Agricultural Crisis:</strong> Farmer suicides, declining terms of trade for agriculture</li>
+      <li><strong>Deindustrialisation of MSMEs:</strong> Small industries crushed by cheap Chinese imports</li>
+      <li><strong>Urban bias:</strong> Benefits concentrated in cities — rural areas lagged</li>
+      <li><strong>Environmental degradation:</strong> Industrial expansion without adequate regulation</li>
+    </ul>
+  </div>
+</div>
+
+<div class="cb brn reveal">
+  <h3>📊 Balance of Payments (BoP) — Understanding India's External Accounts</h3>
+  <p>The <strong>Balance of Payments</strong> is a systematic record of all economic transactions between residents of a country and the rest of the world during a given period.</p>
+  <ul>
+    <li><strong>Current Account:</strong> Trade in goods (visible/merchandise trade) + Services + Income + Transfers</li>
+    <li><strong>Capital Account:</strong> FDI, FII, External Borrowings, Banking capital</li>
+    <li><strong>Current Account Deficit (CAD):</strong> Imports > Exports — India typically runs a CAD</li>
+    <li><strong>India CAD (2022-23):</strong> 2.0% of GDP — manageable; financed by capital account surplus</li>
+    <li><strong>Remittances:</strong> India is world's top recipient — $125 billion in 2023 (World Bank)</li>
+    <li><strong>Trade Deficit:</strong> Merchandise imports exceed exports — oil, gold, electronics are main imports</li>
+  </ul>
+</div>
+
+<div class="analogy reveal">
+  <span class="analogy-tag">💡 Daily Life Analogy</span>
+  <h5>Balance of Payments = A Family's Complete Financial Statement</h5>
+  <p>Current Account = your monthly income vs expenditure (salary vs groceries, rent, petrol). If you spend more than you earn, you have a "current account deficit" — like India buying more oil and gold than it exports. Capital Account = your savings, FDs, loans taken (like FDI = someone investing in your business; FII = someone lending you money). As long as your "capital account" receives enough loans and investments, your household can sustain a monthly spending deficit without going broke.</p>
+  <div class="ex-row">
+    <div class="ex-item"><strong>Current Account Deficit</strong><span>Like spending ₹50,000/month while earning ₹40,000 — deficit of ₹10,000 funded by savings or borrowing.</span></div>
+    <div class="ex-item"><strong>Remittances</strong><span>Like an NRI son sending ₹20,000 from Dubai every month — reduces India's CAD significantly ($125 bn/year).</span></div>
+    <div class="ex-item"><strong>FDI inflow</strong><span>Like a businessman investing in your shop — brings in capital to cover your monthly shortfall.</span></div>
+  </div>
+</div>
+
+<div class="checklist-section reveal">
+  <div class="cb gold">
+    <h3>✅ Quick Revision Checklist — Part 2</h3>
+    <ul class="checklist">
+      <li onclick="toggleCheck(this)"><span class="check-box"></span>1991 crisis: Foreign reserves = only $1.2 bn (2 weeks of imports)</li>
+      <li onclick="toggleCheck(this)"><span class="check-box"></span>India pledged 47 tonnes of gold to Bank of England & Bank of Japan</li>
+      <li onclick="toggleCheck(this)"><span class="check-box"></span>LPG = Liberalisation + Privatisation + Globalisation (NEP 1991)</li>
+      <li onclick="toggleCheck(this)"><span class="check-box"></span>PM Narasimha Rao + FM Dr. Manmohan Singh launched 1991 reforms</li>
+      <li onclick="toggleCheck(this)"><span class="check-box"></span>Industrial licensing abolished for all except 6 sensitive industries</li>
+      <li onclick="toggleCheck(this)"><span class="check-box"></span>FERA (1973) replaced by FEMA (1999)</li>
+      <li onclick="toggleCheck(this)"><span class="check-box"></span>Air India sold to Tata Sons in 2022 — full privatisation</li>
+      <li onclick="toggleCheck(this)"><span class="check-box"></span>WTO established 1 January 1995, HQ Geneva, 164 members</li>
+      <li onclick="toggleCheck(this)"><span class="check-box"></span>TRIPS protects Basmati rice, Darjeeling tea as Geographical Indications</li>
+      <li onclick="toggleCheck(this)"><span class="check-box"></span>India is world's top remittance recipient — $125 billion (2023)</li>
+      <li onclick="toggleCheck(this)"><span class="check-box"></span>FDI = long-term, management control; FII = short-term, portfolio, volatile</li>
+      <li onclick="toggleCheck(this)"><span class="check-box"></span>India's forex reserves grew from $1.2 bn (1991) to $600+ bn (2024)</li>
+    </ul>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ======= QUIZ ======= -->
+<div id="s8" class="stitle reveal">
+  <div class="sn gold">SQ</div>
+  <h2>Self-Test Quiz — Part 2</h2>
+</div>
+
+<div class="quiz-wrap reveal">
+  <div class="quiz-q">
+    <p>1. In 1991, India's foreign exchange reserves could cover imports for approximately how long?</p>
+    <div class="quiz-opts">
+      <label><input type="radio" name="q1" value="a"> A) 2 months</label>
+      <label><input type="radio" name="q1" value="b"> B) 6 weeks</label>
+      <label><input type="radio" name="q1" value="c"> C) 2 weeks</label>
+      <label><input type="radio" name="q1" value="d"> D) 6 months</label>
+    </div>
+    <div class="quiz-feedback" id="qf1"></div>
+  </div>
+
+  <div class="quiz-q">
+    <p>2. The New Economic Policy of 1991 was announced under which Prime Minister-Finance Minister combination?</p>
+    <div class="quiz-opts">
+      <label><input type="radio" name="q2" value="a"> A) Rajiv Gandhi + Pranab Mukherjee</label>
+      <label><input type="radio" name="q2" value="b"> B) P.V. Narasimha Rao + Manmohan Singh</label>
+      <label><input type="radio" name="q2" value="c"> C) Atal Bihari Vajpayee + Yashwant Sinha</label>
+      <label><input type="radio" name="q2" value="d"> D) V.P. Singh + Madhu Dandavate</label>
+    </div>
+    <div class="quiz-feedback" id="qf2"></div>
+  </div>
+
+  <div class="quiz-q">
+    <p>3. After 1991 liberalisation, industrial licensing was retained ONLY for how many specific industries?</p>
+    <div class="quiz-opts">
+      <label><input type="radio" name="q3" value="a"> A) 2</label>
+      <label><input type="radio" name="q3" value="b"> B) 4</label>
+      <label><input type="radio" name="q3" value="c"> C) 6</label>
+      <label><input type="radio" name="q3" value="d"> D) 10</label>
+    </div>
+    <div class="quiz-feedback" id="qf3"></div>
+  </div>
+
+  <div class="quiz-q">
+    <p>4. WTO replaced which earlier trade agreement and when?</p>
+    <div class="quiz-opts">
+      <label><input type="radio" name="q4" value="a"> A) IMF, 1990</label>
+      <label><input type="radio" name="q4" value="b"> B) GATT, 1 January 1995</label>
+      <label><input type="radio" name="q4" value="c"> C) UNCTAD, 2000</label>
+      <label><input type="radio" name="q4" value="d"> D) GATT, 1 January 1991</label>
+    </div>
+    <div class="quiz-feedback" id="qf4"></div>
+  </div>
+
+  <div class="quiz-q">
+    <p>5. Which WTO agreement is most controversial for India and covers agricultural subsidies?</p>
+    <div class="quiz-opts">
+      <label><input type="radio" name="q5" value="a"> A) GATS</label>
+      <label><input type="radio" name="q5" value="b"> B) TRIPS</label>
+      <label><input type="radio" name="q5" value="c"> C) TRIMS</label>
+      <label><input type="radio" name="q5" value="d"> D) Agreement on Agriculture (AoA)</label>
+    </div>
+    <div class="quiz-feedback" id="qf5"></div>
+  </div>
+
+  <div class="quiz-q">
+    <p>6. What is the key difference between FDI and FII?</p>
+    <div class="quiz-opts">
+      <label><input type="radio" name="q6" value="a"> A) FDI is from developing countries, FII from developed countries</label>
+      <label><input type="radio" name="q6" value="b"> B) FDI involves management control and is long-term; FII is portfolio investment, short-term and volatile</label>
+      <label><input type="radio" name="q6" value="c"> C) FDI is only in agriculture; FII is only in industry</label>
+      <label><input type="radio" name="q6" value="d"> D) Both are identical — just different names</label>
+    </div>
+    <div class="quiz-feedback" id="qf6"></div>
+  </div>
+
+  <div class="quiz-q">
+    <p>7. India is the world's top recipient of remittances. Approximately how much did India receive in 2023?</p>
+    <div class="quiz-opts">
+      <label><input type="radio" name="q7" value="a"> A) $45 billion</label>
+      <label><input type="radio" name="q7" value="b"> B) $80 billion</label>
+      <label><input type="radio" name="q7" value="c"> C) $125 billion</label>
+      <label><input type="radio" name="q7" value="d"> D) $200 billion</label>
+    </div>
+    <div class="quiz-feedback" id="qf7"></div>
+  </div>
+
+  <button class="quiz-btn" onclick="submitQuiz()">📝 Submit Answers</button>
+  <div class="quiz-score" id="quiz-score"></div>
+</div>
+
+<div class="footer">
+  <p>📗 <strong>Economic &amp; Sustainable Development — Part 2 of 3</strong></p>
+  <p style="margin-top:6px;">Sources: NCERT Economics Class 12 · RBI Annual Report · WTO Official Website · MoF India · NASSCOM 2023 · World Bank Remittances Report 2023</p>
+  <p style="margin-top:10px;">⬅️ Part 1: Indian Economy &amp; Planning &nbsp;|&nbsp; ➡️ <strong>Part 3: Sustainable Development · Environment · Union Budget 2024-25</strong></p>
+</div>
+
+</div><!-- /main -->
+
+<script>
+// PROGRESS BAR
+window.addEventListener('scroll',()=>{
+  const s=document.documentElement;
+  const pct=(s.scrollTop/(s.scrollHeight-s.clientHeight))*100;
+  document.getElementById('progress-bar').style.width=pct+'%';
+  updateNavDots();
+});
+
+// NAV DOTS
+const sections=['s1','s2','s3','s4','s5','s6','s7','s8'];
+function updateNavDots(){
+  const dots=document.querySelectorAll('.nav-dot');
+  sections.forEach((id,i)=>{
+    const el=document.getElementById(id);
+    if(!el)return;
+    const r=el.getBoundingClientRect();
+    if(r.top<=200&&r.bottom>0)dots[i].classList.add('active');
+    else dots[i].classList.remove('active');
+  });
+}
+function jumpTo(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'});}
+
+// PARTICLES
+(function(){
+  const c=document.getElementById('hdr-particles');
+  const colors=['#f5a623','#43c997','#4f8ef7','#e05c6e','#b97cf8'];
+  for(let i=0;i<18;i++){
+    const d=document.createElement('div');
+    d.className='particle';
+    const sz=Math.random()*60+20;
+    d.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;background:${colors[i%5]};animation-duration:${Math.random()*6+5}s;animation-delay:${Math.random()*4}s;`;
+    c.appendChild(d);
+  }
+})();
+
+// REVEAL
+const revObs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');});},{threshold:0.08});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>revObs.observe(el));
+
+// BAR CHARTS
+const barObs=new IntersectionObserver(e=>{
+  e.forEach(x=>{if(x.isIntersecting)x.target.querySelectorAll('.bar-fill').forEach(b=>{b.style.width=b.dataset.w+'%';});});
+},{threshold:0.2});
+document.querySelectorAll('.bar-wrap').forEach(el=>barObs.observe(el));
+
+// COLLAPSIBLE
+function toggleColl(id){document.getElementById('coll-'+id).classList.toggle('open');}
+
+// STAGE CARDS — generic by string id
+function toggleStage(n){
+  const allPanels=document.querySelectorAll('.stage-detail-panel');
+  const allCards=document.querySelectorAll('.stage-card');
+  const pid='stage-detail-'+n;
+  allPanels.forEach(p=>{
+    if(p.id===pid){
+      const open=p.style.display==='block';
+      p.style.display=open?'none':'block';
+    } else p.style.display='none';
+  });
+  // highlight the clicked card
+  allCards.forEach(c=>{
+    if(c.getAttribute('onclick')==="toggleStage('"+n+"')"||c.getAttribute('onclick')==="toggleStage('"+n+"')") {
+      // toggle
+    }
+    c.classList.remove('active');
+  });
+}
+
+// TABS
+function showRtab(id){
+  document.querySelectorAll('.rtab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.rtab-panel').forEach(p=>p.classList.remove('show'));
+  event.currentTarget.classList.add('active');
+  document.getElementById('rt-'+id).classList.add('show');
+}
+
+// CHECKLIST
+function toggleCheck(li){li.classList.toggle('checked');}
+
+// QUIZ
+const answers={q1:'c',q2:'b',q3:'c',q4:'b',q5:'d',q6:'b',q7:'c'};
+const explanations={
+  q1:'In June 1991, India\'s forex reserves had fallen to just $1.2 billion — enough to cover only about 2 weeks of imports. This crisis forced India to pledge gold abroad and approach the IMF.',
+  q2:'P.V. Narasimha Rao as PM and Dr. Manmohan Singh as Finance Minister announced the landmark 1991 New Economic Policy (LPG reforms). Manmohan Singh presented the Union Budget on July 24, 1991.',
+  q3:'After liberalisation, industrial licensing was abolished for all industries EXCEPT 6 sensitive sectors: arms & ammunition, atomic energy, alcohol, cigarettes, hazardous chemicals, and aerospace/defence electronics.',
+  q4:'WTO (World Trade Organisation) replaced GATT (General Agreement on Tariffs and Trade) on 1 January 1995. It has 164 member countries and is headquartered in Geneva, Switzerland.',
+  q5:'The Agreement on Agriculture (AoA) is most controversial for India. It requires countries to reduce farm subsidies, threatening India\'s MSP system and food security programmes like PDS. India negotiated the "Peace Clause" in 2013.',
+  q6:'FDI (Foreign Direct Investment) involves management control and is long-term stable (e.g., Samsung building a factory). FII/FPI is portfolio investment in stocks/bonds — short-term and volatile ("hot money" that can exit rapidly).',
+  q7:'India received approximately $125 billion in remittances in 2023 according to the World Bank\'s Migration and Development Brief, making it the world\'s largest remittance recipient — ahead of Mexico and China.'
+};
+function submitQuiz(){
+  let score=0;
+  Object.keys(answers).forEach((q,i)=>{
+    const n=i+1;
+    const sel=document.querySelector(`input[name="${q}"]:checked`);
+    const fb=document.getElementById('qf'+n);
+    fb.style.display='block';
+    if(sel&&sel.value===answers[q]){score++;fb.className='quiz-feedback correct';fb.textContent='✅ Correct! '+explanations[q];}
+    else{fb.className='quiz-feedback wrong';fb.textContent='❌ Incorrect. '+explanations[q];}
+  });
+  const emojis=['📖 Keep studying!','📖 Keep going!','💪 Getting there!','👍 Good effort!','🎯 Almost perfect!','🏆 Excellent!','🏆 Perfect score!','🏆 Outstanding!'];
+  document.getElementById('quiz-score').innerHTML=`<span style="color:var(--a1)">${emojis[score]}</span><br/>You scored <strong style="color:var(--a2);font-size:1.5rem;">${score}/7</strong>`;
+}
+</script>
+</body>
+</html>

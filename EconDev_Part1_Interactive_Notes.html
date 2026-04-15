@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Economic Development — Part 1 | Indian Economy & Planning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Barlow:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"/>
+<style>
+:root{
+  --bg:#0f1117;--surf:#181c27;--surf2:#1f2436;--bdr:#2a3050;
+  --a1:#4f8ef7;--a2:#43c997;--a3:#f5a623;--a4:#e05c6e;--a5:#b97cf8;
+  --lgreen:rgba(67,201,151,.12);--lblue:rgba(79,142,247,.12);
+  --lred:rgba(224,92,110,.12);--lpurp:rgba(185,124,248,.12);
+  --lyel:rgba(245,166,35,.12);--lbrn:rgba(180,130,80,.12);
+  --text:#e8eaf6;--muted:#8892b0;
+  --mono:'JetBrains Mono',monospace;
+  --shadow:0 4px 20px rgba(0,0,0,.35);
+  --shadow-lg:0 8px 40px rgba(0,0,0,.5);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden;}
+#progress-bar{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3));z-index:9999;transition:width .1s linear;}
+#side-nav{position:fixed;right:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:999;}
+.nav-dot{width:10px;height:10px;border-radius:50%;background:var(--bdr);border:2px solid var(--bdr);cursor:pointer;transition:.3s;position:relative;}
+.nav-dot:hover,.nav-dot.active{background:var(--a1);border-color:var(--a1);transform:scale(1.3);}
+.nav-dot::after{content:attr(data-label);position:absolute;right:18px;top:50%;transform:translateY(-50%);background:var(--surf2);color:var(--text);font-size:11px;padding:3px 8px;border-radius:4px;white-space:nowrap;opacity:0;pointer-events:none;transition:.2s;border:1px solid var(--bdr);}
+.nav-dot:hover::after{opacity:1;}
+
+/* HEADER */
+.hdr{position:relative;overflow:hidden;background:linear-gradient(135deg,#0a0e1a 0%,#0f1a2e 50%,#0e1520 100%);padding:70px 40px 50px;text-align:center;border-bottom:1px solid var(--bdr);}
+.hdr-particles{position:absolute;inset:0;pointer-events:none;}
+.particle{position:absolute;border-radius:50%;opacity:.18;animation:float linear infinite;}
+@keyframes float{0%{transform:translateY(0) scale(1);}50%{transform:translateY(-30px) scale(1.1);}100%{transform:translateY(0) scale(1);}}
+.hdr-badge{display:inline-block;background:rgba(79,142,247,.15);border:1px solid rgba(79,142,247,.4);color:var(--a1);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:5px 16px;border-radius:20px;margin-bottom:18px;}
+.hdr h1{font-family:'Crimson Pro',serif;font-size:clamp(2rem,5vw,3.4rem);font-weight:700;color:#fff;line-height:1.2;margin-bottom:12px;}
+.hdr h1 span{background:linear-gradient(135deg,var(--a1),var(--a2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hdr-sub{font-size:14px;color:var(--muted);max-width:600px;margin:0 auto 20px;}
+.hdr-meta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+.hdr-chip{background:rgba(255,255,255,.05);border:1px solid var(--bdr);border-radius:6px;padding:5px 12px;font-size:12px;color:var(--muted);}
+
+/* TOC */
+.toc{background:var(--surf);border-bottom:1px solid var(--bdr);padding:20px 40px;}
+.toc-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin-bottom:12px;}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;}
+.toc-link{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:6px;text-decoration:none;color:var(--text);font-size:13px;border:1px solid var(--bdr);background:var(--surf2);transition:.2s;}
+.toc-link:hover{border-color:var(--a1);color:var(--a1);transform:translateX(3px);}
+.toc-link .sn-sm{font-size:10px;background:var(--a1);color:#fff;padding:1px 6px;border-radius:3px;font-weight:700;}
+
+/* MAIN */
+.main{max-width:960px;margin:0 auto;padding:40px 24px 80px;}
+
+/* SECTION TITLE */
+.stitle{display:flex;align-items:center;gap:14px;margin:48px 0 22px;}
+.sn{min-width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;font-family:var(--mono);}
+.sn.blue{background:rgba(79,142,247,.2);color:var(--a1);border:2px solid rgba(79,142,247,.4);}
+.sn.green{background:rgba(67,201,151,.2);color:var(--a2);border:2px solid rgba(67,201,151,.4);}
+.sn.gold{background:rgba(245,166,35,.2);color:var(--a3);border:2px solid rgba(245,166,35,.4);}
+.sn.red{background:rgba(224,92,110,.2);color:var(--a4);border:2px solid rgba(224,92,110,.4);}
+.sn.purp{background:rgba(185,124,248,.2);color:var(--a5);border:2px solid rgba(185,124,248,.4);}
+.stitle h2{font-family:'Crimson Pro',serif;font-size:1.9rem;font-weight:700;color:#fff;}
+
+/* CONCEPT BOXES */
+.cb{border-radius:12px;padding:18px 22px;margin:12px 0;border:1px solid var(--bdr);}
+.cb.blue{background:var(--lblue);border-color:rgba(79,142,247,.3);}
+.cb.green{background:var(--lgreen);border-color:rgba(67,201,151,.3);}
+.cb.red{background:var(--lred);border-color:rgba(224,92,110,.3);}
+.cb.gold{background:var(--lyel);border-color:rgba(245,166,35,.3);}
+.cb.purp{background:var(--lpurp);border-color:rgba(185,124,248,.3);}
+.cb.brn{background:var(--lbrn);border-color:rgba(180,130,80,.3);}
+.cb h3{font-family:'Crimson Pro',serif;font-size:1.2rem;font-weight:700;margin-bottom:8px;}
+.cb.blue h3{color:var(--a1);}
+.cb.green h3{color:var(--a2);}
+.cb.gold h3{color:var(--a3);}
+.cb.red h3{color:var(--a4);}
+.cb.purp h3{color:var(--a5);}
+.cb.brn h3{color:#d4a55e;}
+.cb p{font-size:14px;color:#cdd3e8;line-height:1.7;}
+.cb ul{margin:8px 0 0 18px;}
+.cb ul li{font-size:14px;color:#cdd3e8;margin-bottom:5px;line-height:1.6;}
+.cb ul li strong{color:var(--text);}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+@media(max-width:680px){.g2,.g3{grid-template-columns:1fr;}}
+
+/* ANALOGY */
+.analogy{background:linear-gradient(135deg,#fffbea,#fff3cd);border:1.5px solid #f5c518;border-radius:10px;padding:14px 18px;margin:10px 0 16px;box-shadow:0 3px 12px rgba(245,197,24,.15);transition:transform .2s,box-shadow .2s;}
+.analogy:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(245,197,24,.22);}
+.analogy-tag{display:inline-flex;align-items:center;gap:5px;background:#f5c518;color:#3a2800;font-size:10.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:3px 9px;border-radius:3px;margin-bottom:8px;}
+.analogy h5{font-size:13.5px;font-weight:700;color:#7a4f00;margin-bottom:6px;}
+.analogy p{font-size:13.5px;color:#5a3c00;line-height:1.65;}
+.analogy .ex-row{display:flex;gap:12px;margin-top:10px;flex-wrap:wrap;}
+.analogy .ex-item{flex:1;min-width:155px;background:rgba(255,255,255,.8);border-radius:6px;padding:8px 12px;border:1px solid #f0d060;}
+.analogy .ex-item strong{display:block;color:#7a4f00;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;font-weight:700;}
+.analogy .ex-item span{font-size:13px;color:#5a3c00;line-height:1.5;}
+
+/* FLOWBOX */
+.fbox{background:var(--surf);border:1px solid var(--bdr);border-radius:12px;padding:18px;margin:14px 0;overflow-x:auto;}
+.fbox h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-bottom:12px;}
+
+/* BAR CHARTS */
+.bar-wrap{margin:12px 0;}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:9px;}
+.bar-label{font-size:12px;color:var(--muted);min-width:150px;text-align:right;}
+.bar-track{flex:1;height:22px;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden;}
+.bar-fill{height:100%;width:0%;border-radius:4px;transition:width 1.2s cubic-bezier(.4,0,.2,1);display:flex;align-items:center;padding-left:8px;}
+.bar-fill span{font-size:11px;color:rgba(255,255,255,.85);font-weight:700;white-space:nowrap;}
+
+/* COLLAPSIBLE */
+.collapsible{background:var(--surf);border:1px solid var(--bdr);border-radius:10px;margin:10px 0;overflow:hidden;}
+.coll-header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;cursor:pointer;user-select:none;transition:.2s;}
+.coll-header:hover{background:var(--surf2);}
+.coll-header h4{font-size:15px;font-weight:600;color:var(--text);}
+.coll-arrow{font-size:12px;color:var(--muted);transition:transform .3s;}
+.collapsible.open .coll-arrow{transform:rotate(180deg);}
+.coll-body{max-height:0;overflow:hidden;transition:max-height .45s ease;}
+.collapsible.open .coll-body{max-height:3000px;}
+.coll-inner{padding:4px 18px 18px;}
+
+/* STAGE CARDS */
+.stage-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:12px 0;}
+.stage-card{background:var(--surf2);border:1px solid var(--bdr);border-radius:10px;padding:14px 16px;cursor:pointer;transition:.25s;text-align:center;}
+.stage-card:hover,.stage-card.active{border-color:var(--a1);background:rgba(79,142,247,.1);}
+.stage-card .sc-icon{font-size:2rem;margin-bottom:6px;}
+.stage-card .sc-title{font-size:13px;font-weight:700;color:var(--text);}
+.stage-card .sc-sub{font-size:11px;color:var(--muted);margin-top:3px;}
+.stage-detail-panel{display:none;background:rgba(79,142,247,.08);border:1px solid rgba(79,142,247,.3);border-radius:10px;padding:16px 20px;margin:8px 0;animation:slideDown .3s ease;}
+@keyframes slideDown{from{opacity:0;transform:translateY(-8px);}to{opacity:1;transform:translateY(0);}}
+.stage-detail-panel p{font-size:14px;color:#cdd3e8;line-height:1.7;}
+.stage-detail-panel ul{margin:8px 0 0 18px;}
+.stage-detail-panel ul li{font-size:14px;color:#cdd3e8;margin-bottom:4px;}
+
+/* TABS */
+.tab-bar{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 0;}
+.rtab{padding:8px 16px;border-radius:6px;border:1px solid var(--bdr);font-size:13px;cursor:pointer;color:var(--muted);background:var(--surf);transition:.2s;}
+.rtab.active{background:var(--a1);color:#fff;border-color:var(--a1);}
+.rtab-panel{display:none;margin-top:10px;}
+.rtab-panel.show{display:block;}
+
+/* TABLE */
+.styled-table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0;}
+.styled-table th{background:rgba(79,142,247,.18);color:var(--a1);padding:10px 14px;text-align:left;font-weight:700;border-bottom:2px solid rgba(79,142,247,.3);}
+.styled-table td{padding:9px 14px;border-bottom:1px solid rgba(255,255,255,.06);color:#cdd3e8;}
+.styled-table tr:hover td{background:rgba(255,255,255,.03);}
+
+/* CHECKLIST */
+.checklist{list-style:none;margin:10px 0;}
+.checklist li{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);cursor:pointer;font-size:14px;color:#cdd3e8;transition:.2s;}
+.checklist li:hover{color:var(--text);}
+.check-box{min-width:18px;height:18px;border-radius:4px;border:2px solid var(--bdr);display:inline-flex;align-items:center;justify-content:center;transition:.2s;margin-top:2px;}
+.checklist li.checked{color:var(--muted);text-decoration:line-through;}
+.checklist li.checked .check-box{background:var(--a2);border-color:var(--a2);color:#fff;}
+.checklist li.checked .check-box::after{content:'✓';font-size:11px;}
+
+/* KEY TERM */
+.kterm{display:inline-flex;align-items:center;gap:5px;background:rgba(245,166,35,.12);border:1px solid rgba(245,166,35,.3);border-radius:4px;padding:1px 7px;font-size:12px;font-family:var(--mono);color:var(--a3);margin:2px;}
+
+/* HIGHLIGHT BOX */
+.hbox{background:linear-gradient(135deg,rgba(79,142,247,.15),rgba(67,201,151,.1));border-left:4px solid var(--a1);border-radius:0 8px 8px 0;padding:12px 16px;margin:10px 0;}
+.hbox p{font-size:13.5px;color:#cdd3e8;}
+.hbox strong{color:var(--a1);}
+
+/* STAT CARDS */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:14px 0;}
+.stat-card{background:var(--surf2);border:1px solid var(--bdr);border-radius:10px;padding:14px;text-align:center;}
+.stat-num{font-size:1.8rem;font-weight:800;font-family:var(--mono);}
+.stat-label{font-size:11px;color:var(--muted);margin-top:3px;}
+
+/* QUIZ */
+.quiz-wrap{background:var(--surf);border:1px solid var(--bdr);border-radius:14px;padding:24px;margin-top:16px;}
+.quiz-q{margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--bdr);}
+.quiz-q p{font-size:15px;color:var(--text);font-weight:600;margin-bottom:10px;}
+.quiz-opts label{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:6px;cursor:pointer;font-size:14px;color:#cdd3e8;border:1px solid transparent;transition:.2s;margin-bottom:6px;}
+.quiz-opts label:hover{background:var(--surf2);border-color:var(--bdr);}
+.quiz-opts input[type=radio]{accent-color:var(--a1);}
+.quiz-feedback{font-size:13px;margin-top:8px;padding:8px 12px;border-radius:6px;display:none;}
+.quiz-feedback.correct{background:rgba(67,201,151,.15);border:1px solid rgba(67,201,151,.4);color:var(--a2);}
+.quiz-feedback.wrong{background:rgba(224,92,110,.15);border:1px solid rgba(224,92,110,.4);color:var(--a4);}
+.quiz-btn{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;border:none;padding:12px 32px;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;transition:.2s;margin-top:8px;}
+.quiz-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(79,142,247,.35);}
+.quiz-score{margin-top:16px;font-size:1.2rem;font-weight:700;text-align:center;}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease;}
+.reveal-left{opacity:0;transform:translateX(-28px);transition:opacity .6s ease,transform .6s ease;}
+.reveal-right{opacity:0;transform:translateX(28px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.visible,.reveal-left.visible,.reveal-right.visible{opacity:1;transform:none;}
+
+/* FOOTER */
+.footer{text-align:center;padding:30px;color:var(--muted);font-size:12px;border-top:1px solid var(--bdr);margin-top:48px;}
+.footer a{color:var(--a1);text-decoration:none;}
+
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--bdr),transparent);margin:32px 0;}
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<nav id="side-nav">
+  <div class="nav-dot" data-label="Indian Economy" onclick="jumpTo('s1')"></div>
+  <div class="nav-dot" data-label="Economic Planning" onclick="jumpTo('s2')"></div>
+  <div class="nav-dot" data-label="Poverty" onclick="jumpTo('s3')"></div>
+  <div class="nav-dot" data-label="Human Development" onclick="jumpTo('s4')"></div>
+  <div class="nav-dot" data-label="Employment" onclick="jumpTo('s5')"></div>
+  <div class="nav-dot" data-label="Quiz" onclick="jumpTo('s6')"></div>
+</nav>
+
+<header class="hdr">
+  <div class="hdr-particles" id="hdr-particles"></div>
+  <div class="hdr-badge">📘 NCERT Economics · Part 1 of 3</div>
+  <h1>Economic &amp; <span>Sustainable Development</span></h1>
+  <p class="hdr-sub">Indian Economy · Economic Planning · Poverty · Human Development · Employment — Class 11 &amp; 12 NCERT + Standard Sources</p>
+  <div class="hdr-meta">
+    <span class="hdr-chip">📖 NCERT Class 11 &amp; 12</span>
+    <span class="hdr-chip">🏛️ Planning Commission</span>
+    <span class="hdr-chip">📊 Five Year Plans</span>
+    <span class="hdr-chip">🌍 HDI &amp; Poverty</span>
+    <span class="hdr-chip">🇮🇳 Indian Context</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="toc-title">📑 Table of Contents — Part 1</div>
+  <div class="toc-grid">
+    <a class="toc-link" href="#s1"><span class="sn-sm">S1</span>Indian Economy at Independence</a>
+    <a class="toc-link" href="#s2"><span class="sn-sm">S2</span>Economic Planning &amp; Five Year Plans</a>
+    <a class="toc-link" href="#s3"><span class="sn-sm">S3</span>Poverty — Concepts &amp; Measurement</a>
+    <a class="toc-link" href="#s4"><span class="sn-sm">S4</span>Human Development</a>
+    <a class="toc-link" href="#s5"><span class="sn-sm">S5</span>Employment &amp; Labour</a>
+    <a class="toc-link" href="#s6"><span class="sn-sm">SQ</span>Self-Test Quiz</a>
+  </div>
+</nav>
+
+<div class="main">
+
+<!-- ======== S1: INDIAN ECONOMY AT INDEPENDENCE ======== -->
+<div id="s1" class="stitle reveal">
+  <div class="sn blue">S1</div>
+  <h2>Indian Economy at Independence (1947)</h2>
+</div>
+
+<div class="cb blue reveal">
+  <h3>🌏 State of the Economy in 1947</h3>
+  <p>When India gained independence on 15 August 1947, the economy was in a <strong>colonial, backward, and agrarian state</strong>. Two centuries of British rule had systematically de-industrialised India, drained its wealth, and left it dependent on agriculture.</p>
+  <ul>
+    <li><strong>Per Capita Income:</strong> Extremely low — ₹230 per year (1947-48)</li>
+    <li><strong>Literacy Rate:</strong> Only about 16% of the population was literate</li>
+    <li><strong>Life Expectancy:</strong> Merely 32 years at birth</li>
+    <li><strong>Agriculture:</strong> 70–75% of the workforce was engaged in agriculture</li>
+    <li><strong>Industry:</strong> Negligible industrial base; mostly cottage/small industries</li>
+    <li><strong>Partition:</strong> Led to economic disruption — fertile Punjab and jute-growing East Bengal were separated</li>
+  </ul>
+</div>
+
+<div class="analogy reveal">
+  <span class="analogy-tag">💡 Daily Life Analogy</span>
+  <h5>India in 1947 = A Farmhouse that was looted and abandoned</h5>
+  <p>Imagine a large joint family that owned fertile farmland, skilled craftsmen, and thriving trades — but for 200 years, outsiders took all the profits, broke the looms, and sent every valuable commodity abroad. When the family regained the house, they found broken tools, illiterate children, and empty granaries. That was India in 1947.</p>
+  <div class="ex-row">
+    <div class="ex-item"><strong>Drain of Wealth</strong><span>Like a shopkeeper whose landlord takes 60% of profit every day — no savings left for investment.</span></div>
+    <div class="ex-item"><strong>De-industrialisation</strong><span>British destroyed India's textile industry — like closing every powerloom in Varanasi's Banaras silk cluster to force buying Manchester cloth.</span></div>
+    <div class="ex-item"><strong>Partition Impact</strong><span>Like splitting a thali between two families — one gets the rice farm, the other the dal fields. Both suffer incomplete nutrition.</span></div>
+  </div>
+</div>
+
+<div class="g2 reveal">
+  <div class="cb gold">
+    <h3>🏭 Colonial Economic Policies</h3>
+    <ul>
+      <li><strong>Drain of Wealth Theory:</strong> Dadabhai Naoroji explained how surplus wealth was exported to Britain</li>
+      <li><strong>Land Revenue System:</strong> Zamindari, Ryotwari, Mahalwari — exploitative land systems</li>
+      <li><strong>Export of Raw Materials:</strong> India supplied cotton, jute, indigo, spices</li>
+      <li><strong>Import of British Goods:</strong> Manufactured goods flooded Indian markets</li>
+    </ul>
+  </div>
+  <div class="cb green">
+    <h3>📊 Economic Data at Independence</h3>
+    <ul>
+      <li>Population: ~350 million</li>
+      <li>Agriculture share in GDP: ~55%</li>
+      <li>Industry share in GDP: ~15%</li>
+      <li>Infant Mortality Rate: 218 per 1000 live births</li>
+      <li>Poverty Rate: ~80% of population</li>
+      <li>Stagnant per capita income (unchanged for 50 years)</li>
+    </ul>
+  </div>
+</div>
+
+<div class="cb purp reveal">
+  <h3>🎯 Goals Set at Independence — The 'Commanding Heights'</h3>
+  <p>India had to choose an <strong>economic model</strong>. The key debate was between capitalism and socialism. India opted for a <strong>Mixed Economy</strong> — combining features of both.</p>
+  <ul>
+    <li><strong>Mixed Economy:</strong> Public sector + Private sector coexist</li>
+    <li><strong>Socialism:</strong> State controls key industries (steel, railways, power)</li>
+    <li><strong>Planning:</strong> Centralised Five Year Plans to direct resources</li>
+    <li><strong>Self-Reliance:</strong> Reduce dependence on imports (Swadeshi spirit)</li>
+    <li><strong>Social Justice:</strong> Reduce inequality, end poverty, universal education</li>
+  </ul>
+</div>
+
+<div class="analogy reveal">
+  <span class="analogy-tag">💡 Daily Life Analogy</span>
+  <h5>Mixed Economy = A Joint Family Business</h5>
+  <p>In a joint family, the father manages the main property (public sector = railways, defence, steel), the sons run their own shops freely (private sector = textiles, trade), but a family council makes annual plans (Five Year Plans) deciding how much to invest in what. Nobody is completely free, and nobody is completely controlled. That's India's Mixed Economy.</p>
+  <div class="ex-row">
+    <div class="ex-item"><strong>Public Sector</strong><span>Like IRCTC — everyone depends on it, too important to leave to private profit motive alone.</span></div>
+    <div class="ex-item"><strong>Private Sector</strong><span>Like local kirana shops and roadside dhabas — free to operate, serve local demand.</span></div>
+    <div class="ex-item"><strong>Five Year Plan</strong><span>Like the family's annual budget meeting — decides: new house this year? education fund? medical emergency buffer?</span></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ======== S2: ECONOMIC PLANNING ======== -->
+<div id="s2" class="stitle reveal">
+  <div class="sn green">S2</div>
+  <h2>Economic Planning &amp; Five Year Plans</h2>
+</div>
+
+<div class="cb green reveal">
+  <h3>🏛️ Planning Commission of India</h3>
+  <p>The <strong>Planning Commission</strong> was established on <strong>15 March 1950</strong> by a resolution of the Union Cabinet. It was a non-constitutional, non-statutory body chaired by the Prime Minister. It formulated Five Year Plans to direct India's economic development.</p>
+  <ul>
+    <li><strong>First Plan:</strong> 1951–56 | Focus: Agriculture, rehabilitation of refugees</li>
+    <li><strong>Replaced by NITI Aayog:</strong> 1 January 2015 (Modi government)</li>
+    <li>NITI Aayog = National Institution for Transforming India</li>
+    <li>NITI Aayog is a <em>think tank</em> — advises, does NOT allocate funds</li>
+  </ul>
+</div>
+
+<div class="analogy reveal">
+  <span class="analogy-tag">💡 Daily Life Analogy</span>
+  <h5>Planning Commission = Head of a Large Colony's Welfare Society</h5>
+  <p>The Planning Commission was like a colony's welfare committee that decided: this year we build a water tank (agriculture), next 5 years we build roads (infrastructure), after that we focus on a school (education). Every household (state) got a plan allocation based on need. NITI Aayog is like replacing that committee with a group of expert consultants who advise but don't control the colony's budget.</p>
+  <div class="ex-row">
+    <div class="ex-item"><strong>Five Year Plan</strong><span>Like a 5-year SIP investment plan — commit to a goal, invest regularly, review at the end.</span></div>
+    <div class="ex-item"><strong>Plan Allocation</strong><span>Like Aadhaar-linked subsidies — each state gets a share based on population and backwardness.</span></div>
+    <div class="ex-item"><strong>NITI Aayog</strong><span>Like a management consultant hired by the family — gives advice but doesn't control the bank account.</span></div>
+  </div>
+</div>
+
+<!-- Five Year Plans clickable cards -->
+<div class="fbox reveal">
+  <h4>🗂️ Five Year Plans at a Glance — Click to Explore</h4>
+  <div class="stage-grid">
+    <div class="stage-card" onclick="toggleStage(1)"><div class="sc-icon">🌾</div><div class="sc-title">1st Plan (1951–56)</div><div class="sc-sub">Agriculture & Rehabilitation</div></div>
+    <div class="stage-card" onclick="toggleStage(2)"><div class="sc-icon">🏭</div><div class="sc-title">2nd Plan (1956–61)</div><div class="sc-sub">Heavy Industry (Mahalanobis)</div></div>
+    <div class="stage-card" onclick="toggleStage(3)"><div class="sc-icon">🍚</div><div class="sc-title">3rd Plan (1961–66)</div><div class="sc-sub">Agriculture & Self-Reliance</div></div>
+    <div class="stage-card" onclick="toggleStage(4)"><div class="sc-icon">🟩</div><div class="sc-title">4th–5th (1969–79)</div><div class="sc-sub">Green Revolution & Garibi Hatao</div></div>
+    <div class="stage-card" onclick="toggleStage(5)"><div class="sc-icon">🔋</div><div class="sc-title">6th–8th (1980–97)</div><div class="sc-sub">Modernisation & Reforms</div></div>
+    <div class="stage-card" onclick="toggleStage(6)"><div class="sc-icon">💡</div><div class="sc-title">9th–12th (1997–2017)</div><div class="sc-sub">Growth with Equity & End of Plans</div></div>
+  </div>
+  <div id="stage-detail-1" class="stage-detail-panel">
+    <p><strong>1st Five Year Plan (1951–56):</strong> Target Growth: 2.1% | Achieved: 3.6%. Focus on agriculture, price stability, refugee rehabilitation after Partition. Damodar Valley Project initiated. <strong>Highly successful plan</strong> — surplus food production achieved.</p>
+  </div>
+  <div id="stage-detail-2" class="stage-detail-panel">
+    <p><strong>2nd Five Year Plan (1956–61):</strong> Target: 4.5% | Achieved: 4.3%. Based on <strong>P.C. Mahalanobis Model</strong> — focus on Heavy and Basic Industries (steel plants at Bhilai, Durgapur, Rourkela). Accepted the socialistic pattern of society. Industrial Development and Regulation Act 1951.</p>
+  </div>
+  <div id="stage-detail-3" class="stage-detail-panel">
+    <p><strong>3rd Five Year Plan (1961–66):</strong> Target: 5.6% | Achieved: 2.4%. Called a "SICK PLAN" — failed due to Indo-China War (1962) and Indo-Pak War (1965). Severe drought. Three Annual Plans (Plan Holidays) followed: 1966–69.</p>
+  </div>
+  <div id="stage-detail-4" class="stage-detail-panel">
+    <p><strong>4th Plan (1969–74):</strong> "Garibi Hatao" slogan by Indira Gandhi. Bank nationalisation (1969). Green Revolution deepened. <strong>5th Plan (1974–79):</strong> Minimum Needs Programme; 20-Point Programme. Emphasis on poverty removal. Plan terminated early by Janata Government (1977).</p>
+  </div>
+  <div id="stage-detail-5" class="stage-detail-panel">
+    <p><strong>6th Plan (1980–85):</strong> IRDP, NREP launched. Focus on poverty alleviation. <strong>7th Plan (1985–90):</strong> "Food, Work, Productivity" focus. <strong>8th Plan (1992–97):</strong> Post-LPG reforms era. Human Development given priority. Narasimha Rao/Manmohan Singh era of liberalisation.</p>
+  </div>
+  <div id="stage-detail-6" class="stage-detail-panel">
+    <p><strong>9th Plan (1997–2002):</strong> "Growth with Justice and Equity". <strong>10th Plan (2002–07):</strong> 8% growth target; rural development focus. <strong>11th Plan (2007–12):</strong> "Faster and More Inclusive Growth" — 9% target. <strong>12th Plan (2012–17):</strong> "Faster, More Inclusive and Sustainable Growth". Last Five Year Plan. Replaced by NITI Aayog's 3-year action plans.</p>
+  </div>
+</div>
+
+<div class="cb red reveal">
+  <h3>📐 Mahalanobis Model (2nd Plan Framework)</h3>
+  <p>The <strong>Prasanta Chandra Mahalanobis Model</strong> argued that to achieve rapid industrialisation, India should invest heavily in <strong>capital goods (heavy industries)</strong> — even at the cost of consumer goods production in the short run. Like planting seeds now to harvest abundantly later.</p>
+  <ul>
+    <li>Sector I: Capital/Heavy goods (steel, machinery) — high priority</li>
+    <li>Sector II: Consumer goods (cloth, food) — lower priority initially</li>
+    <li>Criticism: Neglected agriculture and created urban-rural imbalance</li>
+    <li>Legacy: PSUs like SAIL, BHEL, ONGC, HAL were products of this vision</li>
+  </ul>
+</div>
+
+<div class="analogy reveal">
+  <span class="analogy-tag">💡 Daily Life Analogy</span>
+  <h5>Mahalanobis Model = Buying a Dough-Making Machine Before Selling Rotis</h5>
+  <p>Imagine you want to run a big roti business. You could spend all your money buying flour and selling rotis today (consumer goods). OR you invest first in an industrial chapati-making machine (capital goods), even if it means eating less now. The machine will produce 1000 rotis/hour in future. Mahalanobis said: "India must buy the machine first." The heavy steel plants were India's chapati machines.</p>
+  <div class="ex-row">
+    <div class="ex-item"><strong>Heavy Industry</strong><span>Steel plant = the machine that makes all other machines. One steel plant enables 100 downstream industries.</span></div>
+    <div class="ex-item"><strong>Short-term Sacrifice</strong><span>Like not buying a new phone for 2 years to save for a house — delayed gratification for bigger future gain.</span></div>
+    <div class="ex-item"><strong>Public Sector</strong><span>Government built these because private investors wouldn't risk their money in industries with 20-year payback periods.</span></div>
+  </div>
+</div>
+
+<div class="fbox reveal">
+  <h4>📊 Five Year Plan Growth Targets vs Achievement</h4>
+  <div class="bar-wrap">
+    <div class="bar-row"><span class="bar-label">1st Plan (51-56)</span><div class="bar-track"><div class="bar-fill" data-w="72" style="background:#43c997;"><span>3.6% / 2.1% target</span></div></div></div>
+    <div class="bar-row"><span class="bar-label">2nd Plan (56-61)</span><div class="bar-track"><div class="bar-fill" data-w="86" style="background:#4f8ef7;"><span>4.3% / 4.5% target</span></div></div></div>
+    <div class="bar-row"><span class="bar-label">3rd Plan (61-66)</span><div class="bar-track"><div class="bar-fill" data-w="28" style="background:#e05c6e;"><span>2.4% / 5.6% target ❌</span></div></div></div>
+    <div class="bar-row"><span class="bar-label">6th Plan (80-85)</span><div class="bar-track"><div class="bar-fill" data-w="65" style="background:#b97cf8;"><span>5.4%</span></div></div></div>
+    <div class="bar-row"><span class="bar-label">8th Plan (92-97)</span><div class="bar-track"><div class="bar-fill" data-w="80" style="background:#f5a623;"><span>6.8%</span></div></div></div>
+    <div class="bar-row"><span class="bar-label">11th Plan (07-12)</span><div class="bar-track"><div class="bar-fill" data-w="78" style="background:#43c997;"><span>8.0% / 9% target</span></div></div></div>
+  </div>
+</div>
+
+<div class="cb gold reveal">
+  <h3>🆕 NITI Aayog vs Planning Commission</h3>
+  <div style="overflow-x:auto;">
+  <table class="styled-table">
+    <tr><th>Aspect</th><th>Planning Commission</th><th>NITI Aayog</th></tr>
+    <tr><td>Established</td><td>1950</td><td>2015</td></tr>
+    <tr><td>Nature</td><td>Executive body with fund allocation</td><td>Think Tank / Advisory</td></tr>
+    <tr><td>Approach</td><td>Top-down planning</td><td>Bottom-up, cooperative federalism</td></tr>
+    <tr><td>Plans</td><td>Five Year Plans</td><td>3-Year Action Plans, 7-Year Strategy</td></tr>
+    <tr><td>States</td><td>Limited state involvement</td><td>States as equal partners</td></tr>
+    <tr><td>Funds</td><td>Allocated plan funds</td><td>Does NOT allocate funds</td></tr>
+  </table>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ======== S3: POVERTY ======== -->
+<div id="s3" class="stitle reveal">
+  <div class="sn gold">S3</div>
+  <h2>Poverty — Concepts, Measurement &amp; Alleviation</h2>
+</div>
+
+<div class="cb gold reveal">
+  <h3>📖 What is Poverty?</h3>
+  <p>Poverty is a state where people lack the <strong>minimum income and resources</strong> necessary to meet basic needs of food, clothing, shelter, education, and healthcare. It is both <strong>absolute</strong> (failing to meet a defined minimum standard) and <strong>relative</strong> (being worse off compared to others in society).</p>
+  <ul>
+    <li><strong>Absolute Poverty:</strong> Below a defined minimum threshold (poverty line)</li>
+    <li><strong>Relative Poverty:</strong> Poorer than the average — income inequality measure</li>
+    <li><strong>Human Poverty:</strong> Deprivation of capabilities — health, literacy, longevity (Amartya Sen's view)</li>
+  </ul>
+</div>
+
+<div class="analogy reveal">
+  <span class="analogy-tag">💡 Daily Life Analogy</span>
+  <h5>Poverty Line = Minimum Thali Price at a Dhaba</h5>
+  <p>Imagine the government says: a minimum dal-rice-roti thali costs ₹35 per day per person. Anyone earning less than this cannot afford basic nutrition. That income level becomes the "poverty line." If you earn ₹30/day, you're below the line. If you earn ₹200/day but your neighbour earns ₹2000/day, you're "relatively poor." Amartya Sen would add: even at ₹200/day, if you can't read or access a doctor, you're still poor in human terms.</p>
+  <div class="ex-row">
+    <div class="ex-item"><strong>Absolute Poverty</strong><span>Like not being able to afford even the cheapest meal at a dhaba — below survival minimum.</span></div>
+    <div class="ex-item"><strong>Relative Poverty</strong><span>Like comparing your neighbour's AC flat to your rented single room — you're not starving, but clearly disadvantaged.</span></div>
+    <div class="ex-item"><strong>Capability Poverty</strong><span>Like having ₹500 but no doctor in your village and no school within 10km — money alone isn't enough.</span></div>
+  </div>
+</div>
+
+<div class="g2 reveal">
+  <div class="cb blue">
+    <h3>📏 Poverty Line in India</h3>
+    <ul>
+      <li><strong>Calorie-based:</strong> 2400 kcal/day (rural), 2100 kcal/day (urban)</li>
+      <li><strong>Tendulkar Committee (2009):</strong> ₹27/day rural, ₹33/day urban (2011-12 prices)</li>
+      <li><strong>Rangarajan Committee (2014):</strong> ₹32/day rural, ₹47/day urban (revised upward)</li>
+      <li><strong>World Bank:</strong> $2.15/day (PPP) — international extreme poverty line</li>
+      <li><strong>UNDP MPI:</strong> Multidimensional Poverty Index — 10 indicators across health, education, living standards</li>
+    </ul>
+  </div>
+  <div class="cb red">
+    <h3>📉 Poverty Trends in India</h3>
+    <ul>
+      <li>1973-74: ~55% of population in poverty</li>
+      <li>1993-94: ~36% (significant decline)</li>
+      <li>2004-05: ~27.5% (Tendulkar)</li>
+      <li>2011-12: ~21.9% (Tendulkar) — 270 million poor</li>
+      <li>2022-23: ~11.9% (MPI 2023 — UNDP/Oxford)</li>
+      <li><strong>415 million Indians escaped poverty in 15 years (2005-21)</strong></li>
+    </ul>
+  </div>
+</div>
+
+<div class="stat-grid reveal">
+  <div class="stat-card"><div class="stat-num" style="color:var(--a1)">21.9%</div><div class="stat-label">Poverty Rate (2011-12)</div></div>
+  <div class="stat-card"><div class="stat-num" style="color:var(--a2)">415M</div><div class="stat-label">Escaped poverty (2005-21)</div></div>
+  <div class="stat-card"><div class="stat-num" style="color:var(--a3)">2400</div><div class="stat-label">kcal/day Rural Minimum</div></div>
+  <div class="stat-card"><div class="stat-num" style="color:var(--a4)">$2.15</div><div class="stat-label">World Bank Poverty Line/day</div></div>
+</div>
+
+<div class="fbox reveal">
+  <h4>📊 Causes of Poverty — Key Factors</h4>
+  <div class="g2">
+    <div class="cb brn" style="margin:0;">
+      <h3>🔄 Historical Causes</h3>
+      <ul>
+        <li>Colonial drain of wealth</li>
+        <li>De-industrialisation — artisan unemployment</li>
+        <li>Zamindari system — exploitative land ownership</li>
+        <li>Low investment in human capital by British</li>
+      </ul>
+    </div>
+    <div class="cb purp" style="margin:0;">
+      <h3>📍 Contemporary Causes</h3>
+      <ul>
+        <li>High population growth rate</li>
+        <li>Low agricultural productivity</li>
+        <li>Unemployment and underemployment</li>
+        <li>Social factors: caste discrimination, gender inequality</li>
+        <li>Lack of access to education and healthcare</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="cb green reveal">
+  <h3>🛡️ Poverty Alleviation Programmes</h3>
+  <div class="tab-bar">
+    <div class="rtab active" onclick="showRtab('pov1')">Rural Employment</div>
+    <div class="rtab" onclick="showRtab('pov2')">Food Security</div>
+    <div class="rtab" onclick="showRtab('pov3')">Social Security</div>
+    <div class="rtab" onclick="showRtab('pov4')">Recent Schemes</div>
+  </div>
+  <div id="rt-pov1" class="rtab-panel show">
+    <ul>
+      <li><strong>MGNREGA (2005):</strong> Mahatma Gandhi National Rural Employment Guarantee Act — 100 days guaranteed wage employment per year per rural household; ₹267/day (2023-24)</li>
+      <li><strong>PMGSY:</strong> Pradhan Mantri Gram Sadak Yojana — rural road connectivity</li>
+      <li><strong>NRLM/DAY-NRLM:</strong> National Rural Livelihood Mission — SHG formation</li>
+      <li><strong>SGRY, NREP:</strong> Earlier schemes merged into MGNREGA</li>
+    </ul>
+  </div>
+  <div id="rt-pov2" class="rtab-panel">
+    <ul>
+      <li><strong>National Food Security Act (NFSA) 2013:</strong> 5 kg grain/person/month at ₹1-3/kg to 81.35 crore people</li>
+      <li><strong>PMGKAY:</strong> PM Garib Kalyan Anna Yojana — free ration extended through 2028</li>
+      <li><strong>ICDS:</strong> Integrated Child Development Services — nutrition for children &lt;6 years</li>
+      <li><strong>Mid-Day Meal Scheme / PM POSHAN:</strong> School nutrition programme</li>
+      <li><strong>PDS:</strong> Public Distribution System — ration shops across India</li>
+    </ul>
+  </div>
+  <div id="rt-pov3" class="rtab-panel">
+    <ul>
+      <li><strong>PMJDY:</strong> Jan Dhan Yojana — financial inclusion (50 crore accounts opened)</li>
+      <li><strong>PM Jeevan Jyoti Bima Yojana:</strong> ₹2 lakh life insurance at ₹436/year</li>
+      <li><strong>PM Suraksha Bima Yojana:</strong> Accident cover ₹2 lakh at ₹20/year</li>
+      <li><strong>Atal Pension Yojana:</strong> Pension scheme for unorganised sector workers</li>
+      <li><strong>PM Awas Yojana:</strong> Affordable housing for urban and rural poor</li>
+    </ul>
+  </div>
+  <div id="rt-pov4" class="rtab-panel">
+    <ul>
+      <li><strong>PM-KISAN:</strong> ₹6000/year direct benefit transfer to farmers</li>
+      <li><strong>Ayushman Bharat (PMJAY):</strong> ₹5 lakh health insurance to 50 crore poor (world's largest health scheme)</li>
+      <li><strong>Ujjwala Yojana:</strong> Free LPG connections to BPL women (10 crore connections)</li>
+      <li><strong>Stand-Up India, Start-Up India:</strong> Entrepreneurship for SC/ST/Women</li>
+      <li><strong>Aspirational Districts Programme:</strong> Focus on 112 most backward districts</li>
+    </ul>
+  </div>
+</div>
+
+<div class="analogy reveal">
+  <span class="analogy-tag">💡 Daily Life Analogy</span>
+  <h5>MGNREGA = Government as Employer of Last Resort</h5>
+  <p>Imagine your local municipality guarantees: "If you have no work for 100 days in a year, come dig a pond or build a road — we'll pay you daily wages." This is MGNREGA. It's like a jal mitra emergency employment counter. The government becomes the employer when the market fails to provide jobs, ensuring a minimum income floor for rural households and creating public assets simultaneously.</p>
+  <div class="ex-row">
+    <div class="ex-item"><strong>100 Days Guarantee</strong><span>Like a landlord guaranteeing a tenant 100 days of farm work — they won't starve even in off-season.</span></div>
+    <div class="ex-item"><strong>Wage Payment</strong><span>₹267/day directly to bank account — no middleman, no corruption through DBT (Direct Benefit Transfer).</span></div>
+    <div class="ex-item"><strong>Asset Creation</strong><span>Ponds, canals, roads built as side-effect — poverty relief that also builds village infrastructure.</span></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ======== S4: HUMAN DEVELOPMENT ======== -->
+<div id="s4" class="stitle reveal">
+  <div class="sn red">S4</div>
+  <h2>Human Development</h2>
+</div>
+
+<div class="cb red reveal">
+  <h3>🌟 The Human Development Approach</h3>
+  <p>Human Development is about <strong>enlarging people's choices</strong> — not just raising incomes. The concept was developed by <strong>Mahbub ul Haq</strong> (Pakistan) and <strong>Amartya Sen</strong> (India) and adopted by the UNDP in its annual Human Development Reports from 1990.</p>
+  <ul>
+    <li><strong>Mahbub ul Haq's Core Idea:</strong> "The real wealth of nations is its people"</li>
+    <li><strong>Amartya Sen's Capability Approach:</strong> Development = expanding capabilities (freedom to live a good life)</li>
+    <li><strong>HDI:</strong> Human Development Index — composite measure of three dimensions</li>
+  </ul>
+</div>
+
+<div class="analogy reveal">
+  <span class="analogy-tag">💡 Daily Life Analogy</span>
+  <h5>Human Development = More Than a Fat Wallet</h5>
+  <p>A person may earn ₹50,000/month but if they're sick and bedridden, illiterate, and live in fear — they're not truly developed. Amartya Sen (India's Nobel-winning economist from Bengal) said: development means the freedom to live a long, healthy, educated life and participate in society. It's like saying a smartphone with money-wallet app is useless if it has no battery, no screen, and no signal — you need ALL functions working together.</p>
+  <div class="ex-row">
+    <div class="ex-item"><strong>Long Life</strong><span>Like a phone with long battery life — what's the point of features if it dies at 2pm?</span></div>
+    <div class="ex-item"><strong>Knowledge</strong><span>Like a phone with a good screen — you can read, watch, learn, communicate.</span></div>
+    <div class="ex-item"><strong>Decent Standard of Living</strong><span>Like having a data plan — all the phone's features are useful only with connectivity (income).</span></div>
+  </div>
+</div>
+
+<div class="fbox reveal">
+  <h4>📐 HDI — Human Development Index (UNDP)</h4>
+  <svg viewBox="0 0 800 250" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:800px;">
+    <!-- Central HDI box -->
+    <rect x="320" y="90" width="160" height="70" rx="10" fill="rgba(224,92,110,0.25)" stroke="#e05c6e" stroke-width="2"/>
+    <text x="400" y="122" text-anchor="middle" fill="#e05c6e" font-size="15" font-weight="bold" font-family="Barlow,sans-serif">HDI</text>
+    <text x="400" y="142" text-anchor="middle" fill="#cdd3e8" font-size="11" font-family="Barlow,sans-serif">Composite Index</text>
+    <!-- Health box -->
+    <rect x="60" y="20" width="180" height="80" rx="8" fill="rgba(67,201,151,0.2)" stroke="#43c997" stroke-width="1.5"/>
+    <text x="150" y="48" text-anchor="middle" fill="#43c997" font-size="13" font-weight="bold" font-family="Barlow,sans-serif">HEALTH</text>
+    <text x="150" y="65" text-anchor="middle" fill="#cdd3e8" font-size="10" font-family="Barlow,sans-serif">Life Expectancy at Birth</text>
+    <text x="150" y="82" text-anchor="middle" fill="#cdd3e8" font-size="10" font-family="Barlow,sans-serif">Max 85 yrs | Min 20 yrs</text>
+    <!-- Education box -->
+    <rect x="60" y="150" width="180" height="80" rx="8" fill="rgba(79,142,247,0.2)" stroke="#4f8ef7" stroke-width="1.5"/>
+    <text x="150" y="178" text-anchor="middle" fill="#4f8ef7" font-size="13" font-weight="bold" font-family="Barlow,sans-serif">EDUCATION</text>
+    <text x="150" y="195" text-anchor="middle" fill="#cdd3e8" font-size="10" font-family="Barlow,sans-serif">Mean Yrs Schooling</text>
+    <text x="150" y="212" text-anchor="middle" fill="#cdd3e8" font-size="10" font-family="Barlow,sans-serif">+ Expected Yrs Schooling</text>
+    <!-- Income box -->
+    <rect x="560" y="90" width="180" height="80" rx="8" fill="rgba(245,166,35,0.2)" stroke="#f5a623" stroke-width="1.5"/>
+    <text x="650" y="123" text-anchor="middle" fill="#f5a623" font-size="13" font-weight="bold" font-family="Barlow,sans-serif">INCOME</text>
+    <text x="650" y="140" text-anchor="middle" fill="#cdd3e8" font-size="10" font-family="Barlow,sans-serif">GNI per capita (PPP $)</text>
+    <text x="650" y="157" text-anchor="middle" fill="#cdd3e8" font-size="10" font-family="Barlow,sans-serif">Max $75k | Min $100</text>
+    <!-- Arrows -->
+    <line x1="240" y1="60" x2="320" y2="115" stroke="#43c997" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <polygon points="318,120 315,107 325,112" fill="#43c997"/>
+    <line x1="240" y1="190" x2="320" y2="145" stroke="#4f8ef7" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <polygon points="318,140 315,153 325,148" fill="#4f8ef7"/>
+    <line x1="480" y1="125" x2="560" y2="130" stroke="#f5a623" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <polygon points="558,135 555,122 565,127" fill="#f5a623"/>
+    <!-- Score range -->
+    <text x="400" y="220" text-anchor="middle" fill="#8892b0" font-size="11" font-family="Barlow,sans-serif">Score: 0 (lowest) to 1 (highest) | HDI ≥ 0.800 = Very High Human Development</text>
+  </svg>
+</div>
+
+<div class="g3 reveal">
+  <div class="cb blue" style="text-align:center;">
+    <h3>🇮🇳 India's HDI Rank</h3>
+    <p><strong style="font-size:2rem;color:var(--a1);">134</strong><br/>out of 193 countries<br/><span style="font-size:12px;color:var(--muted);">HDR 2023-24<br/>Score: 0.644</span></p>
+  </div>
+  <div class="cb green" style="text-align:center;">
+    <h3>🥇 Top HDI Country</h3>
+    <p><strong style="font-size:1.5rem;color:var(--a2);">Switzerland</strong><br/>HDI Score: 0.967<br/><span style="font-size:12px;color:var(--muted);">Norway, Iceland also top</span></p>
+  </div>
+  <div class="cb gold" style="text-align:center;">
+    <h3>📈 India's Progress</h3>
+    <p>HDI improved from <strong style="color:var(--a3);">0.434 (1990)</strong> to <strong style="color:var(--a3);">0.644 (2022)</strong><br/><span style="font-size:12px;color:var(--muted);">48% improvement in 3 decades</span></p>
+  </div>
+</div>
+
+<div class="collapsible reveal" id="coll-hdi">
+  <div class="coll-header" onclick="toggleColl('hdi')">
+    <h4>📊 Other Human Development Indices (UNDP) — Expand to Read</h4>
+    <span class="coll-arrow">▼</span>
+  </div>
+  <div class="coll-body">
+    <div class="coll-inner">
+      <div class="g2">
+        <div class="cb purp" style="margin:4px 0;">
+          <h3>GDI — Gender Development Index</h3>
+          <p>Measures HDI separately for women and men. Ratio of female HDI to male HDI. India GDI: 0.874 (2022) — showing significant gender gap.</p>
+        </div>
+        <div class="cb red" style="margin:4px 0;">
+          <h3>GII — Gender Inequality Index</h3>
+          <p>Captures gender-based disadvantages in three dimensions: Reproductive Health, Empowerment (parliament seats, education), Labour Market. India rank: 108/166 (2022).</p>
+        </div>
+        <div class="cb blue" style="margin:4px 0;">
+          <h3>IHDI — Inequality-adjusted HDI</h3>
+          <p>Discounts HDI for inequality within each dimension. India's IHDI: 0.475 vs HDI 0.644 — huge loss due to inequality (26.3% loss).</p>
+        </div>
+        <div class="cb green" style="margin:4px 0;">
+          <h3>MPI — Multidimensional Poverty Index</h3>
+          <p>Jointly developed by UNDP and Oxford Poverty & Human Development Initiative (OPHI). 10 indicators: nutrition, child mortality, years of schooling, school attendance, cooking fuel, sanitation, drinking water, electricity, housing, assets.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="cb brn reveal">
+  <h3>🌏 Comparison: India vs China vs Pakistan (HDI 2023)</h3>
+  <div style="overflow-x:auto;">
+  <table class="styled-table">
+    <tr><th>Country</th><th>HDI Score</th><th>Global Rank</th><th>Life Expectancy</th><th>Mean Yrs Schooling</th><th>GNI per capita (PPP)</th></tr>
+    <tr><td>🇮🇳 India</td><td>0.644</td><td>134</td><td>67.7 yrs</td><td>6.6 yrs</td><td>$8,475</td></tr>
+    <tr><td>🇨🇳 China</td><td>0.788</td><td>75</td><td>78.2 yrs</td><td>8.1 yrs</td><td>$21,291</td></tr>
+    <tr><td>🇧🇩 Bangladesh</td><td>0.670</td><td>129</td><td>73.6 yrs</td><td>6.7 yrs</td><td>$6,542</td></tr>
+    <tr><td>🇵🇰 Pakistan</td><td>0.544</td><td>164</td><td>66.1 yrs</td><td>5.2 yrs</td><td>$4,402</td></tr>
+    <tr><td>🇱🇰 Sri Lanka</td><td>0.780</td><td>78</td><td>76.4 yrs</td><td>10.9 yrs</td><td>$12,578</td></tr>
+  </table>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ======== S5: EMPLOYMENT ======== -->
+<div id="s5" class="stitle reveal">
+  <div class="sn purp">S5</div>
+  <h2>Employment &amp; Labour in India</h2>
+</div>
+
+<div class="cb purp reveal">
+  <h3>👷 Types of Employment</h3>
+  <div class="g2">
+    <ul>
+      <li><strong>Formal/Organised Sector:</strong> Regular employment, fixed hours, social security (EPF, ESI). Covers only ~10% of workforce.</li>
+      <li><strong>Informal/Unorganised Sector:</strong> No job security, no social protection. Covers ~90% of workforce.</li>
+    </ul>
+    <ul>
+      <li><strong>Open Unemployment:</strong> Person willing and able to work but finds no work</li>
+      <li><strong>Disguised Unemployment:</strong> More workers than needed — marginal product = zero (mainly agriculture)</li>
+      <li><strong>Seasonal Unemployment:</strong> Work only during specific seasons (agriculture, tourism)</li>
+      <li><strong>Structural Unemployment:</strong> Mismatch between skills of workers and jobs available</li>
+    </ul>
+  </div>
+</div>
+
+<div class="analogy reveal">
+  <span class="analogy-tag">💡 Daily Life Analogy</span>
+  <h5>Disguised Unemployment = Too Many Cooks in One Kitchen</h5>
+  <p>Imagine a dhaba that needs only 2 cooks to serve 100 customers, but 6 family members are working in the kitchen. Even if 4 of them leave, output won't fall — those 4 are "disguisedly unemployed." This is exactly India's agricultural situation: if 50% of farm workers left for industry, farm output wouldn't fall much — because marginal productivity of many farm workers is virtually zero.</p>
+  <div class="ex-row">
+    <div class="ex-item"><strong>Disguised Unemployment</strong><span>Like 3 people holding one pole — remove 2, the pole is still held. All are employed, none is truly productive.</span></div>
+    <div class="ex-item"><strong>Seasonal Unemployment</strong><span>Like a mango vendor with no mango in winter — employment tied to kharif/rabi harvest seasons.</span></div>
+    <div class="ex-item"><strong>Structural Unemployment</strong><span>Like a typist in the age of computers — skills exist but demand has vanished; retraining needed.</span></div>
+  </div>
+</div>
+
+<div class="g2 reveal">
+  <div class="cb blue">
+    <h3>📊 Employment Data (PLFS 2022-23)</h3>
+    <ul>
+      <li>Labour Force Participation Rate: 57.9% (overall)</li>
+      <li>Male LFPR: 78.5% | Female LFPR: 37.0%</li>
+      <li>Unemployment Rate: 3.2% (PLFS 2022-23)</li>
+      <li>Youth Unemployment: ~10% (15-29 years)</li>
+      <li>Agriculture: ~45% of workforce, ~15% of GDP</li>
+      <li>Services: ~55% of GDP, ~30% of workforce</li>
+    </ul>
+  </div>
+  <div class="cb green">
+    <h3>🎯 Employment Initiatives</h3>
+    <ul>
+      <li><strong>Skill India Mission:</strong> Targeting 400 million skilled workers by 2022</li>
+      <li><strong>PMKVY:</strong> PM Kaushal Vikas Yojana — short-term skill training</li>
+      <li><strong>Make in India:</strong> Manufacturing job creation</li>
+      <li><strong>Startup India:</strong> Entrepreneurship as employment</li>
+      <li><strong>PM Vishwakarma:</strong> Traditional artisan skill & credit support</li>
+      <li><strong>Apprenticeship Act:</strong> Structured on-job training</li>
+    </ul>
+  </div>
+</div>
+
+<div class="hbox reveal">
+  <p><strong>Key Exam Fact:</strong> India has a <strong>demographic dividend</strong> — 65% of population under 35 years. This is both an opportunity (large workforce) and a challenge (must create 10-12 million jobs/year). The window is open until approximately 2055.</p>
+</div>
+
+<div class="checklist-section reveal">
+  <div class="cb gold">
+    <h3>✅ Quick Revision Checklist — Mark as You Study</h3>
+    <ul class="checklist">
+      <li onclick="toggleCheck(this)"><span class="check-box"></span>India's literacy rate at independence: 16%</li>
+      <li onclick="toggleCheck(this)"><span class="check-box"></span>Planning Commission established: 15 March 1950</li>
+      <li onclick="toggleCheck(this)"><span class="check-box"></span>Mahalanobis Model: Focus on heavy/capital goods (2nd Plan)</li>
+      <li onclick="toggleCheck(this)"><span class="check-box"></span>3rd Plan failed due to Indo-China (1962) & Indo-Pak (1965) wars</li>
+      <li onclick="toggleCheck(this)"><span class="check-box"></span>NITI Aayog replaced Planning Commission on 1 Jan 2015</li>
+      <li onclick="toggleCheck(this)"><span class="check-box"></span>Poverty Line (Tendulkar): ₹27/day rural, ₹33/day urban (2011-12)</li>
+      <li onclick="toggleCheck(this)"><span class="check-box"></span>MGNREGA: 100 days guaranteed employment, ₹267/day wage</li>
+      <li onclick="toggleCheck(this)"><span class="check-box"></span>HDI has 3 dimensions: Health, Education, Income</li>
+      <li onclick="toggleCheck(this)"><span class="check-box"></span>India HDI Rank: 134/193 (HDR 2023-24)</li>
+      <li onclick="toggleCheck(this)"><span class="check-box"></span>Disguised unemployment = marginal product of labour = zero</li>
+      <li onclick="toggleCheck(this)"><span class="check-box"></span>Ayushman Bharat: ₹5 lakh health cover to 50 crore poor</li>
+      <li onclick="toggleCheck(this)"><span class="check-box"></span>Amartya Sen: Capability Approach to development (Nobel 1998)</li>
+    </ul>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ======== QUIZ ======== -->
+<div id="s6" class="stitle reveal">
+  <div class="sn blue">SQ</div>
+  <h2>Self-Test Quiz — Part 1</h2>
+</div>
+
+<div class="quiz-wrap reveal">
+  <div class="quiz-q">
+    <p>1. The Mahalanobis Model formed the basis for which Five Year Plan?</p>
+    <div class="quiz-opts">
+      <label><input type="radio" name="q1" value="a"> A) First Plan (1951-56)</label>
+      <label><input type="radio" name="q1" value="b"> B) Second Plan (1956-61)</label>
+      <label><input type="radio" name="q1" value="c"> C) Third Plan (1961-66)</label>
+      <label><input type="radio" name="q1" value="d"> D) Fourth Plan (1969-74)</label>
+    </div>
+    <div class="quiz-feedback" id="qf1"></div>
+  </div>
+
+  <div class="quiz-q">
+    <p>2. What is the calorie requirement used for defining the rural poverty line in India?</p>
+    <div class="quiz-opts">
+      <label><input type="radio" name="q2" value="a"> A) 1800 kcal/day</label>
+      <label><input type="radio" name="q2" value="b"> B) 2100 kcal/day</label>
+      <label><input type="radio" name="q2" value="c"> C) 2400 kcal/day</label>
+      <label><input type="radio" name="q2" value="d"> D) 3000 kcal/day</label>
+    </div>
+    <div class="quiz-feedback" id="qf2"></div>
+  </div>
+
+  <div class="quiz-q">
+    <p>3. The Human Development Index (HDI) was developed by which organisation and first published in which year?</p>
+    <div class="quiz-opts">
+      <label><input type="radio" name="q3" value="a"> A) World Bank, 1980</label>
+      <label><input type="radio" name="q3" value="b"> B) UNDP, 1990</label>
+      <label><input type="radio" name="q3" value="c"> C) IMF, 1995</label>
+      <label><input type="radio" name="q3" value="d"> D) UN General Assembly, 2000</label>
+    </div>
+    <div class="quiz-feedback" id="qf3"></div>
+  </div>
+
+  <div class="quiz-q">
+    <p>4. Which type of unemployment refers to a situation where the marginal product of labour is zero?</p>
+    <div class="quiz-opts">
+      <label><input type="radio" name="q4" value="a"> A) Seasonal Unemployment</label>
+      <label><input type="radio" name="q4" value="b"> B) Structural Unemployment</label>
+      <label><input type="radio" name="q4" value="c"> C) Disguised Unemployment</label>
+      <label><input type="radio" name="q4" value="d"> D) Frictional Unemployment</label>
+    </div>
+    <div class="quiz-feedback" id="qf4"></div>
+  </div>
+
+  <div class="quiz-q">
+    <p>5. NITI Aayog replaced the Planning Commission on which date?</p>
+    <div class="quiz-opts">
+      <label><input type="radio" name="q5" value="a"> A) 15 August 2014</label>
+      <label><input type="radio" name="q5" value="b"> B) 26 January 2015</label>
+      <label><input type="radio" name="q5" value="c"> C) 1 January 2015</label>
+      <label><input type="radio" name="q5" value="d"> D) 15 March 2015</label>
+    </div>
+    <div class="quiz-feedback" id="qf5"></div>
+  </div>
+
+  <div class="quiz-q">
+    <p>6. Under MGNREGA, how many days of guaranteed wage employment are provided per household per year?</p>
+    <div class="quiz-opts">
+      <label><input type="radio" name="q6" value="a"> A) 50 days</label>
+      <label><input type="radio" name="q6" value="b"> B) 75 days</label>
+      <label><input type="radio" name="q6" value="c"> C) 100 days</label>
+      <label><input type="radio" name="q6" value="d"> D) 150 days</label>
+    </div>
+    <div class="quiz-feedback" id="qf6"></div>
+  </div>
+
+  <div class="quiz-q">
+    <p>7. Which economist is associated with the 'Capability Approach' to development?</p>
+    <div class="quiz-opts">
+      <label><input type="radio" name="q7" value="a"> A) P.C. Mahalanobis</label>
+      <label><input type="radio" name="q7" value="b"> B) Mahbub ul Haq</label>
+      <label><input type="radio" name="q7" value="c"> C) Amartya Sen</label>
+      <label><input type="radio" name="q7" value="d"> D) Manmohan Singh</label>
+    </div>
+    <div class="quiz-feedback" id="qf7"></div>
+  </div>
+
+  <button class="quiz-btn" onclick="submitQuiz()">📝 Submit Answers</button>
+  <div class="quiz-score" id="quiz-score"></div>
+</div>
+
+<div class="footer">
+  <p>📘 <strong>Economic &amp; Sustainable Development — Part 1 of 3</strong></p>
+  <p style="margin-top:6px;">Sources: NCERT Economics Class 11 &amp; 12 · UNDP HDR 2023-24 · Planning Commission Archives · MoSPI India · PLFS 2022-23</p>
+  <p style="margin-top:6px;color:#555;">➡️ Part 2: Economic Reforms · LPG · Globalisation · WTO &nbsp;|&nbsp; Part 3: Sustainable Development · Budget 2024-25</p>
+</div>
+
+</div><!-- /main -->
+
+<script>
+// PROGRESS BAR
+window.addEventListener('scroll',()=>{
+  const s=document.documentElement;
+  const pct=(s.scrollTop/(s.scrollHeight-s.clientHeight))*100;
+  document.getElementById('progress-bar').style.width=pct+'%';
+  updateNavDots();
+});
+
+// NAV DOTS
+const sections=['s1','s2','s3','s4','s5','s6'];
+function updateNavDots(){
+  const dots=document.querySelectorAll('.nav-dot');
+  sections.forEach((id,i)=>{
+    const el=document.getElementById(id);
+    if(!el)return;
+    const r=el.getBoundingClientRect();
+    if(r.top<=200&&r.bottom>0)dots[i].classList.add('active');
+    else dots[i].classList.remove('active');
+  });
+}
+function jumpTo(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'});}
+
+// PARTICLES
+(function(){
+  const c=document.getElementById('hdr-particles');
+  const colors=['#4f8ef7','#43c997','#f5a623','#e05c6e','#b97cf8'];
+  for(let i=0;i<18;i++){
+    const d=document.createElement('div');
+    d.className='particle';
+    const sz=Math.random()*60+20;
+    d.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;background:${colors[i%5]};animation-duration:${Math.random()*6+5}s;animation-delay:${Math.random()*4}s;`;
+    c.appendChild(d);
+  }
+})();
+
+// REVEAL OBSERVER
+const revObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:0.08});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>revObs.observe(el));
+
+// BAR CHART OBSERVER
+const barObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.bar-fill').forEach(b=>{
+        b.style.width=b.dataset.w+'%';
+      });
+    }
+  });
+},{threshold:0.2});
+document.querySelectorAll('.bar-wrap').forEach(el=>barObs.observe(el));
+
+// COLLAPSIBLE
+function toggleColl(id){document.getElementById('coll-'+id).classList.toggle('open');}
+
+// STAGE CARDS
+function toggleStage(n){
+  for(let i=1;i<=6;i++){
+    const p=document.getElementById('stage-detail-'+i);
+    const c=document.querySelectorAll('.stage-card')[i-1];
+    if(i===n){
+      const open=p.style.display==='block';
+      p.style.display=open?'none':'block';
+      c.classList.toggle('active',!open);
+    } else {
+      p.style.display='none';
+      c.classList.remove('active');
+    }
+  }
+}
+
+// TABS — poverty schemes
+function showRtab(id){
+  document.querySelectorAll('.rtab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.rtab-panel').forEach(p=>p.classList.remove('show'));
+  document.querySelector(`[onclick="showRtab('${id}')"]`).classList.add('active');
+  document.getElementById('rt-'+id).classList.add('show');
+}
+
+// CHECKLIST
+function toggleCheck(li){li.classList.toggle('checked');}
+
+// QUIZ
+const answers={q1:'b',q2:'c',q3:'b',q4:'c',q5:'c',q6:'c',q7:'c'};
+const explanations={
+  q1:'The Mahalanobis Model was the basis for the 2nd Five Year Plan (1956-61). P.C. Mahalanobis emphasized heavy/capital goods industries to build a strong industrial base.',
+  q2:'The rural poverty line uses 2400 kcal/day. For urban areas, 2100 kcal/day is used, since urban people are less physically active.',
+  q3:'UNDP (United Nations Development Programme) first published the Human Development Report with the HDI in 1990. It was developed by Mahbub ul Haq and Amartya Sen.',
+  q4:'Disguised unemployment is where marginal product of labour = zero. Removing these workers would not reduce output. Highly prevalent in Indian agriculture.',
+  q5:'NITI Aayog was established on 1 January 2015 by Prime Minister Narendra Modi\'s government, replacing the Planning Commission.',
+  q6:'MGNREGA (2005) guarantees 100 days of wage employment per rural household per year. The current wage rate is approximately ₹267/day (2023-24).',
+  q7:'Amartya Sen (Nobel Prize winner 1998, from Bengal) developed the Capability Approach. Mahbub ul Haq used this concept to create the HDI framework.'
+};
+function submitQuiz(){
+  let score=0;
+  Object.keys(answers).forEach((q,i)=>{
+    const n=i+1;
+    const sel=document.querySelector(`input[name="${q}"]:checked`);
+    const fb=document.getElementById('qf'+n);
+    fb.style.display='block';
+    if(sel&&sel.value===answers[q]){
+      score++;
+      fb.className='quiz-feedback correct';
+      fb.textContent='✅ Correct! '+explanations[q];
+    } else {
+      fb.className='quiz-feedback wrong';
+      fb.textContent='❌ Incorrect. '+explanations[q];
+    }
+  });
+  const emojis=['📖 Keep studying!','📖 Keep going!','💪 Getting there!','👍 Good effort!','🎯 Almost perfect!','🏆 Excellent!','🏆 Perfect score!'];
+  const sd=document.getElementById('quiz-score');
+  sd.innerHTML=`<span style="color:var(--a1)">${emojis[score]}</span><br/>You scored <strong style="color:var(--a2);font-size:1.5rem;">${score}/7</strong>`;
+}
+</script>
+</body>
+</html>
